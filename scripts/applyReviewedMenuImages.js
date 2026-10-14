@@ -21,6 +21,11 @@ const generatedBatchReviews = Object.fromEntries(generatedImageBatch.map((item) 
 ]));
 
 const reviews = {
+  "top-007": {
+    imageUrl: "./assets/menu-reviewed/spicy-galbijjim-20261014.jpg",
+    reviewedAt: "2026-10-14",
+    reason: "두툼한 뼈 붙은 갈빗살과 윤기 있는 붉은 양념, 떡과 감자가 음식 중심으로 보이는 매운갈비찜 사진",
+  },
   "kr-004": {
     imageUrl: "./assets/menu-reviewed/budae-jjigae.jpg",
     reason: "햄과 소시지, 두부, 라면 사리가 밝게 보이는 부대찌개 대표 사진",

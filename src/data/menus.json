@@ -17832,7 +17832,7 @@
     ],
     "rating": 4.4,
     "baseLikes": 270,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/%EB%A7%A4%EC%9A%B4%EA%B0%88%EB%B9%84%EC%B0%9C_%EC%9B%90%EC%A3%BC_10_4_13.JPG/960px-%EB%A7%A4%EC%9A%B4%EA%B0%88%EB%B9%84%EC%B0%9C_%EC%9B%90%EC%A3%BC_10_4_13.JPG",
+    "imageUrl": "./assets/menu-reviewed/spicy-galbijjim-20261014.jpg",
     "spiceLevel": 3,
     "soupLevel": 0,
     "heaviness": 2,
@@ -17860,8 +17860,7 @@
     "imageSearchKeywords": [
       "매운갈비찜",
       "매운갈비찜 음식 사진",
-      "매운갈비찜 점심 메뉴",
-      "Korean lunch food"
+      "매운갈비찜 점심 메뉴"
     ],
     "keywords": [
       "팀점심",
@@ -17875,14 +17874,28 @@
       "입맛 깨우기"
     ],
     "budget_tag": "오늘은 써도 됨",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:%EB%A7%A4%EC%9A%B4%EA%B0%88%EB%B9%84%EC%B0%9C_%EC%9B%90%EC%A3%BC_10_4_13.JPG",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "매운갈비찜 원주 10 4 13.JPG",
-    "imageAuthor": "Dalgial",
-    "imageLicense": "CC BY-SA 3.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "매운갈비찜 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급날"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/spicy-galbijjim-20261014.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "매운갈비찜 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-10-14",
+      "reason": "두툼한 뼈 붙은 갈빗살과 윤기 있는 붉은 양념, 떡과 감자가 음식 중심으로 보이는 매운갈비찜 사진"
+    }
   },
   {
     "id": "top-008",

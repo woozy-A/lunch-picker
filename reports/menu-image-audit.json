@@ -3343,13 +3343,19 @@
     "name": "매운갈비찜",
     "category": "한식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/%EB%A7%A4%EC%9A%B4%EA%B0%88%EB%B9%84%EC%B0%9C_%EC%9B%90%EC%A3%BC_10_4_13.JPG/960px-%EB%A7%A4%EC%9A%B4%EA%B0%88%EB%B9%84%EC%B0%9C_%EC%9B%90%EC%A3%BC_10_4_13.JPG",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EB%A7%A4%EC%9A%B4%EA%B0%88%EB%B9%84%EC%B0%9C_%EC%9B%90%EC%A3%BC_10_4_13.JPG",
-      "title": "매운갈비찜 원주 10 4 13.JPG"
+      "url": "./assets/menu-reviewed/spicy-galbijjim-20261014.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "매운갈비찜 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-14",
+      "reason": "두툼한 뼈 붙은 갈빗살과 윤기 있는 붉은 양념, 떡과 감자가 음식 중심으로 보이는 매운갈비찜 사진"
+    },
     "manualReview": null
   },
   {

@@ -1,3 +1,5 @@
+import MenuPhoto from "./MenuPhoto.jsx";
+import { RotateCw, ChevronLeft, ChevronRight, Download, Check, MapPin, SlidersHorizontal, CalendarDays, Utensils, X, Undo2, Trash2 } from "lucide-react";
 import {
   getAvailableCandidates,
   getCandidateMenus as buildCandidateMenus,
@@ -566,15 +568,6 @@ import {
     return [...new Set([...(menu.keywords || []), ...fallbackKeywords].filter(Boolean))].slice(0, limit);
   }
 
-  function getMenuImage(menu) {
-    return app.images?.getMenuImageInfo(menu)?.url || "./assets/lunch-spread.png";
-  }
-
-  function getImageCredit(imageInfo) {
-    if (!imageInfo) return "";
-    return app.images?.getImageCreditLabel(imageInfo) || "";
-  }
-
   function getFlowGuideCopy(flowStep, hasFilters) {
     if (flowStep === "done") {
       return {
@@ -587,8 +580,8 @@ import {
     if (flowStep === "restaurant") {
       return {
         eyebrow: "식당 기록",
-        heading: "마지막으로 어디로 정했는지만 남겨주세요",
-        reason: "식당 이름을 남기면 내 점심로그와 지역별 맛집 후보 데이터가 같이 쌓입니다.",
+        heading: "어디서 먹을까요?",
+        reason: "식당도 내 점심로그에 남겨두세요.",
       };
     }
 
@@ -603,17 +596,17 @@ import {
     if (flowStep === "decision") {
       return {
         eyebrow: hasFilters ? "조건 적용 중" : "아무거나 준비됨",
-        heading: hasFilters ? "지금 조건으로 골랐어요. 마음에 들면 결정하세요" : "아무거나로 골랐어요. 마음에 들면 결정하세요",
+        heading: hasFilters ? "입맛에 맞춰 골랐어요" : "오늘은 아무거나",
         reason: "다른 게 좋으면 오늘은 아님이나 다른 메뉴로 바로 다시 돌릴 수 있습니다.",
       };
     }
 
     return {
       eyebrow: hasFilters ? "조건 적용 중" : "아무거나 모드",
-      heading: hasFilters ? "지금 조건으로 오늘의 픽을 좁혔어요" : "먼저 입맛을 맞추면 추천이 더 선명해져요",
+      heading: hasFilters ? "입맛에 맞춰 골랐어요" : "오늘 입맛은?",
       reason: hasFilters
         ? "마음에 안 들면 오늘은 아님으로 빼고, 다른 메뉴로 바로 다시 고르면 됩니다."
-        : "입맛, 상황, 지갑을 누르면 후보가 좁아지고 결정한 메뉴는 점심로그에 남아요.",
+        : "",
     };
   }
 
@@ -697,6 +690,35 @@ import {
     );
   }
 
+  function PresetStrip({ presets, onSelect }) {
+    const rowRef = React.useRef(null);
+    const [edges, setEdges] = React.useState({ left: false, right: false });
+    React.useEffect(() => {
+      const row = rowRef.current;
+      const update = () => setEdges({ left: row.scrollLeft > 1, right: row.scrollLeft + row.clientWidth < row.scrollWidth - 1 });
+      const observer = new ResizeObserver(update);
+      observer.observe(row);
+      row.addEventListener("scroll", update);
+      update();
+      return () => { observer.disconnect(); row.removeEventListener("scroll", update); };
+    }, []);
+    function move(direction) {
+      rowRef.current.scrollBy({ left: direction * rowRef.current.clientWidth * 0.8,
+        behavior: global.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    }
+    return (
+      <div className="preset-scroll-box">
+        <div className="chip-row preset-row" ref={rowRef} id="lunch-presets" aria-label="추천 프리셋">
+          {presets.map((preset) => <button className="preset-chip" key={preset.id} onClick={() => onSelect(preset)}>{preset.question}</button>)}
+        </div>
+        <div className="preset-controls">
+          <button className="icon-button" title="이전 프리셋" aria-label="이전 프리셋" aria-controls="lunch-presets" disabled={!edges.left} onClick={() => move(-1)}><ChevronLeft size={18} /></button>
+          <button className="icon-button" title="다음 프리셋" aria-label="다음 프리셋" aria-controls="lunch-presets" disabled={!edges.right} onClick={() => move(1)}><ChevronRight size={18} /></button>
+        </div>
+      </div>
+    );
+  }
+
   function ProfileModal({ profile, promptContext = "", onSave, onClose }) {
     const [nickname, setNickname] = React.useState(profile?.nickname || "");
     const isAfterDecision = promptContext === "afterDecision";
@@ -731,7 +753,7 @@ import {
               </p>
             </div>
             <button className="close-btn" type="button" onClick={onClose} aria-label="닫기">
-              ×
+              <X size={20} aria-hidden="true" />
             </button>
           </header>
 
@@ -805,6 +827,7 @@ import {
     const [manualMenuName, setManualMenuName] = React.useState("");
     const [undoChange, setUndoChange] = React.useState(null);
     const [pendingDeleteDate, setPendingDeleteDate] = React.useState("");
+    const [mobileView, setMobileView] = React.useState("pick");
     const rollTimerRef = React.useRef(null);
     const rollEndTimerRef = React.useRef(null);
 
@@ -830,8 +853,7 @@ import {
     const selectedFeedback = selectedMenu ? app.api.getFeedback(selectedMenu.id) : { verdict: "" };
     const profileName = profile?.nickname || "익명 미식가";
     const profileLocationLabel = getProfileLocationLabel(profile);
-    const featuredImage = featured ? app.images?.getMenuImageInfo(featured, stampKey) : null;
-    const featuredImageCredit = getImageCredit(featuredImage);
+    const isFeaturedSaved = Boolean(featured && history.some((record) => record.date === getDateKey() && record.menuId === featured.id));
     const flowCopy = React.useMemo(() => getFlowGuideCopy(flowStep, hasFilters), [flowStep, hasFilters]);
     const isTasteStep = flowStep === "taste";
     const isDecisionStep = flowStep === "decision";
@@ -858,7 +880,7 @@ import {
       if (parsed) setCalendarCursor(new Date(parsed.getFullYear(), parsed.getMonth(), 1));
       setManualMenuName("");
       setFeedbackVersion((version) => version + 1);
-      setToast(message);
+      setToast("");
       return true;
     }
 
@@ -872,6 +894,8 @@ import {
       }
       refreshHistory();
       setSelectedCalendarDate(undoChange.date);
+      const date = parseDateKey(undoChange.date);
+      if (date) setCalendarCursor(new Date(date.getFullYear(), date.getMonth(), 1));
       setManualMenuName(undoChange.previousRecord?.name || "");
       if (undoChange.date === getDateKey()) closeRestaurantPrompt("decision");
       setUndoChange(null);
@@ -1265,7 +1289,6 @@ import {
       saveOptionalFeedback(menu.id, { verdict: "accepted" });
       if (selectedMenu?.id === menu.id) setSelectedMenu(null);
       setFlowStep("nearby");
-      setToast(`${menu.name}, 오늘 점심으로 기록했습니다.`);
       if (!profile) {
         setShowProfileNudge(true);
       }
@@ -1274,7 +1297,7 @@ import {
     function saveRestaurantChoice() {
       const trimmedRestaurantName = restaurantName.trim();
       if (!trimmedRestaurantName) {
-        setToast("식당 이름을 적어주면 맛집 후보로 저장할 수 있어요.");
+        setToast("식당 이름을 적어주면 내 점심로그에 함께 저장할 수 있어요.");
         return;
       }
       if (!restaurantPrompt) return;
@@ -1424,7 +1447,18 @@ import {
           </div>
         </header>
 
-        <div className="decision-layout">
+        {undoChange && (
+          <aside className="undo-notice" aria-label="기록 변경 되돌리기">
+            <span role="status">{undoChange.message}</span>
+            <button className="text-btn" onClick={undoHistoryChange}><Undo2 size={16} aria-hidden="true" />되돌리기</button>
+            <button className="icon-button" aria-label="되돌리기 안내 닫기" title="닫기" onClick={() => setUndoChange(null)}><X size={18} aria-hidden="true" /></button>
+          </aside>
+        )}
+        <nav className="mobile-view-switch" aria-label="화면 선택">
+          <button aria-pressed={mobileView === "pick"} onClick={() => setMobileView("pick")}><Utensils size={17} aria-hidden="true" />오늘 고르기</button>
+          <button aria-pressed={mobileView === "history"} onClick={() => setMobileView("history")}><CalendarDays size={17} aria-hidden="true" />내 기록</button>
+        </nav>
+        <div className="decision-layout" data-mobile-view={mobileView}>
           <section className={`state-guide ${hasFilters ? "is-active" : ""} ${isTasteStep ? "is-current-step" : "is-past-step"}`} aria-label="추천 조건">
             <div className="state-copy">
               <div className="state-heading">
@@ -1432,27 +1466,10 @@ import {
                 <span className="state-count">{lunchMenuCount}개 메뉴</span>
               </div>
               <h2>{flowCopy.heading}</h2>
-              <p className="state-reason">{flowCopy.reason}</p>
               {budgetRelaxationNotice && (
                 <p className="filter-relaxation-note" role="status">
                   {budgetRelaxationNotice}
                 </p>
-              )}
-              {!hasFilters && (
-                <div className="value-strip" aria-label="밥픽을 쓰는 이유">
-                  <span className="value-item">
-                    <strong>상태 반영</strong>
-                    <small>오늘 컨디션 기준</small>
-                  </span>
-                  <span className="value-item">
-                    <strong>반복 회피</strong>
-                    <small>최근 메뉴는 살짝 피함</small>
-                  </span>
-                  <span className="value-item">
-                    <strong>점심로그</strong>
-                    <small>먹은 기록 저장</small>
-                  </span>
-                </div>
               )}
               {activeLabels.length ? (
                 <div className="chip-row selected-chip-row">
@@ -1462,19 +1479,7 @@ import {
                     </span>
                   ))}
                 </div>
-              ) : (
-                <div className="preset-scroll-box">
-                  <div className="chip-row preset-row" aria-label="추천 프리셋. 옆으로 밀어 더 볼 수 있습니다.">
-                    {presetOptions.map((preset) => (
-                      <button className="preset-chip" type="button" key={preset.id} onClick={() => applyPreset(preset)}>
-                        {preset.question}
-                      </button>
-                    ))}
-                  </div>
-                  <span className="scroll-cue cue-desktop" aria-hidden="true">더 보기 →</span>
-                  <span className="scroll-cue cue-mobile" aria-hidden="true">옆으로 밀어 더 보기 →</span>
-                </div>
-              )}
+              ) : null}
             </div>
             <div className="state-panel">
               <div className="state-actions">
@@ -1486,6 +1491,7 @@ import {
                     setIsFilterOpen(true);
                   }}
                 >
+                  <SlidersHorizontal size={17} aria-hidden="true" />
                   {isTasteStep ? "입맛 맞추기" : "입맛 바꾸기"}
                 </button>
                 <button className="btn btn-ghost" type="button" onClick={resetFilters} disabled={isDeciding} aria-label="아무거나: 조건 초기화">
@@ -1493,86 +1499,52 @@ import {
                 </button>
               </div>
             </div>
+            {!activeLabels.length && <PresetStrip presets={presetOptions} onSelect={applyPreset} />}
           </section>
 
           {featured ? (
             <section className={`verdict-card ${isDecisionStep ? "is-current-step" : ""} ${isTasteStep ? "is-waiting-step" : ""}`} aria-label="오늘의 추천 메뉴">
-              <figure className="verdict-photo">
-                <img
-                  src={featuredImage?.url || getMenuImage(featured)}
-                  alt={`${featured.name} 사진`}
-                  loading="eager"
-                  onLoad={() => app.images?.recordImageUse(featured, featuredImage)}
-                  onError={(event) => {
-                    event.currentTarget.src = app.images?.FALLBACK_IMAGE || "./assets/lunch-spread.png";
-                  }}
-                />
-                <figcaption>
-                  <span>{featured.category}</span>
-                  {featuredImageCredit && featuredImage?.sourceUrl ? (
-                    <a href={featuredImage.sourceUrl} target="_blank" rel="noreferrer">
-                      사진: {featuredImageCredit}
-                    </a>
-                  ) : (
-                    <span>메뉴 사진</span>
-                  )}
-                  {featuredImage?.variantCount > 1 && <span className="image-count">{featuredImage.variantCount}장 중 선택</span>}
-                </figcaption>
-              </figure>
+              <MenuPhoto menu={featured} imageSeed={stampKey} className="verdict-photo" eager />
               <div className="verdict-copy">
                 <div className="verdict-card-head">
-                  <span className="recommend-pop">오늘의 픽</span>
+                  <span className="recommend-pop">오늘의 픽 <span className="verdict-stamp">PICK</span></span>
                   <span className="verdict-mode">{hasFilters ? `${activeLabels.length}개 조건 반영` : "아무거나 모드"}</span>
                 </div>
                 <div className={`verdict-machine ${isDeciding ? "is-deciding" : ""}`}>
                   <h1 className={`verdict-name ${getMenuNameSizeClass(isDeciding ? rollingName : featured.name)}`}>
                     {isDeciding ? rollingName : featured.name}
                   </h1>
-                  {!isDeciding && (
-                    <div className="pick-stack" key={stampKey}>
-                      <span className="verdict-stamp">PICK</span>
-                      <button className="reroll-button" type="button" onClick={() => recommend()} aria-label="다른 메뉴 돌리기">
-                        <span className="reroll-icon" aria-hidden="true">
-                          ↻
-                        </span>
-                        다른 메뉴
-                      </button>
-                    </div>
-                  )}
                 </div>
-                {isDeciding ? (
-                  <p className="verdict-reason">메뉴 서류를 섞는 중입니다. 잠깐만요.</p>
-                ) : (
-                  <React.Fragment>
-                    <p className="verdict-reason">{getMenuCatchphrase(featured)}</p>
-                    <p className="office-line">{getOfficeLine(featured, filters)}</p>
-                    <div className="spotlight-meta">
-                      {getDisplayKeywords(featured).map((keyword) => (
-                        <span className="meta-pill" key={keyword}>
-                          {keyword}
-                        </span>
-                      ))}
-                    </div>
-                  </React.Fragment>
-                )}
+                <p className="verdict-reason" role={isDeciding ? "status" : undefined}>
+                  {isDeciding ? "다른 메뉴 고르는 중..." : getMenuCatchphrase(featured)}
+                </p>
+                <div className={`spotlight-meta ${isDeciding ? "is-deciding" : ""}`} aria-hidden={isDeciding || undefined}>
+                  {getDisplayKeywords(featured).map((keyword) => (
+                    <span className="meta-pill" key={keyword}>{keyword}</span>
+                  ))}
+                </div>
                 <div className="button-row action-row">
-                  <button
-                    className={`btn ${isDecisionStep ? "btn-accent btn-next-action" : "btn-waiting-action"}`}
+                  {isFeaturedSaved ? <span className="decision-saved"><Check size={18} aria-hidden="true" />오늘 점심 저장됨</span> : <button
+                    className="btn btn-accent btn-next-action"
                     type="button"
                     onClick={() => decideMenu(featured)}
-                    disabled={isDeciding || isNearbyStep || flowStep === "done"}
+                    disabled={isDeciding}
                   >
-                    {isNearbyStep || flowStep === "done" ? "기록 완료" : "이걸로 결정!"}
-                  </button>
-                  <button className="btn" type="button" onClick={() => rejectMenu(featured)} disabled={isDeciding}>
+                    <Check size={18} aria-hidden="true" />이걸로 결정!
+                  </button>}
+                  <button className="btn reroll-button" type="button" onClick={() => recommend()} disabled={isDeciding} aria-label="다른 메뉴 돌리기"><RotateCw size={18} aria-hidden="true" />다른 메뉴</button>
+                </div>
+                <div className="secondary-actions">
+                  <button className="text-btn reject-action" type="button" onClick={() => rejectMenu(featured)} disabled={isDeciding}>
                     오늘은 아님
                   </button>
                   <button
-                    className={`btn ${isNearbyStep ? "btn-primary btn-route-action" : ""}`}
+                    className={`btn ${isFeaturedSaved ? "btn-primary btn-route-action" : "btn-ghost"}`}
                     type="button"
                     onClick={() => findNearby(featured)}
                     disabled={isDeciding || isFindingNearby}
                   >
+                    <MapPin size={16} aria-hidden="true" />
                     {isFindingNearby ? "위치 확인 중" : isNearbyStep ? "근처 식당 찾기" : "근처에서 찾기"}
                   </button>
                 </div>
@@ -1600,12 +1572,10 @@ import {
                 {restaurantPrompt && (
                   <section className={`restaurant-prompt ${isRestaurantStep ? "is-current-step" : ""}`} aria-label="식당 기록">
                     <div className="restaurant-prompt-copy">
-                      <span>맛집 데이터 쌓기</span>
+                      <span>내 식당 기록</span>
                       <h3>어디로 정했나요?</h3>
                       <p>
-                        {restaurantPrompt.locationLabel
-                          ? `${restaurantPrompt.locationLabel}에서 ${restaurantPrompt.menuName} 먹을 식당 이름을 남겨두면 나중에 지역별 맛집 후보가 됩니다.`
-                          : `${restaurantPrompt.menuName} 먹을 식당 이름을 남겨두면 나중에 맛집 후보가 됩니다.`}
+                        {restaurantPrompt.menuName} 먹을 식당을 내 점심로그에 남겨두세요.
                       </p>
                     </div>
                     <div className="restaurant-record-row">
@@ -1622,7 +1592,7 @@ import {
                       <button className="btn btn-accent btn-next-action" type="button" onClick={saveRestaurantChoice}>
                         기록
                       </button>
-                      <button className="btn" type="button" onClick={closeRestaurantPrompt}>
+                      <button className="btn" type="button" onClick={() => closeRestaurantPrompt()}>
                         건너뛰기
                       </button>
                     </div>
@@ -1656,8 +1626,8 @@ import {
                 <h2>내 점심로그</h2>
                 <p className="muted small">최근 2일은 추천에서 살짝 피해요.</p>
               </div>
-              <button className="btn btn-ghost btn-small download-action" type="button" onClick={exportHistoryCsv} aria-label="점심 기록 파일 내려받기">
-                기록 내려받기
+              <button className="icon-button download-action" type="button" onClick={exportHistoryCsv} aria-label="점심 기록 파일 내려받기" title="점심 기록 내려받기">
+                <Download size={19} aria-hidden="true" />
               </button>
             </div>
 
@@ -1683,11 +1653,11 @@ import {
             <section className="history-calendar" aria-label={`${historyCalendar.title} 점심 캘린더`}>
               <div className="calendar-head">
                 <button className="calendar-nav" type="button" onClick={() => setCalendarCursor((date) => shiftMonth(date, -1))} aria-label="이전 달">
-                  ‹
+                  <ChevronLeft size={19} aria-hidden="true" />
                 </button>
                 <h3>{historyCalendar.title}</h3>
                 <button className="calendar-nav" type="button" onClick={() => setCalendarCursor((date) => shiftMonth(date, 1))} aria-label="다음 달">
-                  ›
+                  <ChevronRight size={19} aria-hidden="true" />
                 </button>
               </div>
               <div className="calendar-weekdays" aria-hidden="true">
@@ -1762,10 +1732,11 @@ import {
                       <button className="text-btn" onClick={() => deleteHistory(selectedCalendarDate)}>삭제하기</button>
                       <button className="text-btn" onClick={() => setPendingDeleteDate("")}>취소</button>
                     </React.Fragment>
-                  ) : <button className="text-btn" onClick={() => setPendingDeleteDate(selectedCalendarDate)}>기록 삭제</button>}
+                  ) : <button className="text-btn" onClick={() => setPendingDeleteDate(selectedCalendarDate)}><Trash2 size={15} aria-hidden="true" />기록 삭제</button>}
                 </div>
               )}
             </section>
+            <p className="storage-note">이 브라우저에 저장돼요. 기기를 바꾸기 전 기록을 내려받아 주세요.</p>
           </aside>
         </div>
 
@@ -1806,13 +1777,6 @@ import {
           />
         )}
 
-        {undoChange && (
-          <aside className="undo-notice" aria-label="기록 변경 되돌리기">
-            <span>{undoChange.message}</span>
-            <button className="text-btn" onClick={undoHistoryChange}>되돌리기</button>
-            <button className="text-btn" aria-label="되돌리기 안내 닫기" onClick={() => setUndoChange(null)}>닫기</button>
-          </aside>
-        )}
         {toast && (
           <div className="toast" role="status">
             {toast}

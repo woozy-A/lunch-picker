@@ -1,3 +1,6 @@
+import MenuPhoto from "./MenuPhoto.jsx";
+import { X } from "lucide-react";
+
 (function attachDetailModal(global) {
   const app = (global.LunchApp = global.LunchApp || {});
 
@@ -6,8 +9,6 @@
       return null;
     }
 
-    const imageInfo = app.images?.getMenuImageInfo(menu, imageSeed) || { url: "./assets/lunch-spread.png", variantCount: 0 };
-    const creditLabel = app.images?.getImageCreditLabel(imageInfo) || "";
     const modalRef = app.modal.useModalFocus({ onClose });
 
     return (
@@ -29,30 +30,12 @@
               </p>
             </div>
             <button className="close-btn" type="button" onClick={onClose} aria-label="닫기">
-              ×
+              <X size={20} aria-hidden="true" />
             </button>
           </header>
 
           <div className="modal-body">
-            <figure className="detail-photo">
-              <img
-                src={imageInfo.url}
-                alt={`${menu.name} 사진`}
-                loading="lazy"
-                onLoad={() => app.images?.recordImageUse(menu, imageInfo)}
-                onError={(event) => {
-                  event.currentTarget.src = app.images?.FALLBACK_IMAGE || "./assets/lunch-spread.png";
-                }}
-              />
-              {creditLabel && imageInfo.sourceUrl && (
-                <figcaption>
-                  <a href={imageInfo.sourceUrl} target="_blank" rel="noreferrer">
-                    사진: {creditLabel}
-                  </a>
-                  {imageInfo.variantCount > 1 && <span>사진 {imageInfo.variantCount}장</span>}
-                </figcaption>
-              )}
-            </figure>
+            <MenuPhoto menu={menu} imageSeed={imageSeed} className="detail-photo" />
 
             <section className="decision-note">
               <span className="recommend-pop">점심 선언</span>
@@ -90,7 +73,7 @@
             <section className="feedback-box">
               <div>
                 <h3>오늘 이걸로?</h3>
-                <p className="muted small">다음 추천에 반영할 정도만 가볍게 기록합니다.</p>
+                <p className="muted small">마음에 들면 오늘 점심으로 남겨두세요.</p>
               </div>
               <div className="feedback-actions">
                 <button
@@ -98,7 +81,7 @@
                   type="button"
                   onClick={() => onFeedback("accepted")}
                 >
-                  먹었다
+                  이걸로 결정!
                 </button>
                 <button
                   className={`btn ${feedback.verdict === "rejected" ? "btn-primary" : ""}`}

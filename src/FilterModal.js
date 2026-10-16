@@ -1,3 +1,5 @@
+import { X } from "lucide-react";
+
 (function attachFilterModal(global) {
   const app = (global.LunchApp = global.LunchApp || {});
 
@@ -30,7 +32,7 @@
               <p className="muted small">입맛, 상황, 지갑 상태를 골라주세요.</p>
             </div>
             <button className="close-btn" type="button" onClick={onClose} aria-label="닫기">
-              ×
+              <X size={20} aria-hidden="true" />
             </button>
           </header>
 

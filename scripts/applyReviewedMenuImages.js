@@ -4,6 +4,7 @@ const generatedImageBatch = [
   ...require("./generatedImageBatch20260719"),
   ...require("./generatedImageQualityBatch20260721"),
   ...require("./generatedImagePolishBatch20260726"),
+  ...require("./generatedImageAuditBatch20261016"),
 ];
 
 const projectRoot = path.resolve(__dirname, "..");

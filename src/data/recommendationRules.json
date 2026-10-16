@@ -14,5 +14,34 @@
     "대게정식",
     "스페셜초밥",
     "참치회덮밥"
-  ]
+  ],
+  "lunchOverrides": {
+    "bs-004": {"enabled": false, "weight": 0, "reason": "튀김만으로 한 끼를 제안하지 않음. 떡튀순세트로 추천 가능."},
+    "ff-017": {"enabled": false, "weight": 0, "reason": "너겟 중심 사이드 구성은 단독 점심 자동 추천에서 제외."},
+    "top-028": {"enabled": false, "weight": 0, "reason": "샤브샤브 식후 마무리 음식. 샤브샤브를 대표 메뉴로 추천."},
+    "kr-026": {"enabled": false, "weight": 0, "reason": "백반정식과 같은 선택지를 중복 추첨하지 않음.", "replacementId": "kr-025"},
+    "bs-022": {"enabled": false, "weight": 0, "reason": "참치김밥과 같은 선택지를 중복 추첨하지 않음.", "replacementId": "bs-006"},
+    "ws-010": {"enabled": true, "weight": 0.25, "reason": "빵을 곁들이면 식사가 되지만 단독 점심 정식의 구성과 판매처 편차가 큼."},
+    "as-011": {"enabled": true, "weight": 0.25, "reason": "탄두리치킨 단품보다 커리·난·밥 세트가 한 끼로 명확함."},
+    "hl-010": {"enabled": true, "weight": 0.25, "reason": "렌틸수프 단품은 판매처와 식사 구성 확인이 필요한 별미."},
+    "hl-020": {"enabled": true, "weight": 0.25, "reason": "단호박수프 단품보다 샌드위치와 스프 세트를 우선 제안."},
+    "ff-008": {"enabled": true, "weight": 0.35, "reason": "핫도그는 간편식이지만 한 끼 분량과 구성 편차가 큼."},
+    "bs-003": {"enabled": true, "weight": 0.35, "reason": "순대 단품은 간식·사이드 성격도 있어 떡튀순세트보다 낮게 제안."},
+    "bs-018": {"enabled": true, "weight": 0.5, "reason": "고기만두 단품은 한 끼 분량 편차가 있어 국물·세트보다 낮게 제안."},
+    "bs-019": {"enabled": true, "weight": 0.5, "reason": "비빔만두는 분식 별미로 유지하되 한 끼 구성 편차를 반영."},
+    "ff-015": {"enabled": true, "weight": 0.5, "reason": "텐더 세트는 식사 가능하지만 사이드 성격도 있는 선택지."},
+    "cn-018": {"enabled": true, "weight": 0.5, "reason": "난자완스밥은 식당별 주문 가능 여부를 확인할 필요가 있는 중식 별미."},
+    "as-015": {"enabled": true, "weight": 0.5, "reason": "전문점형 닭고기밥. 비슷한 카오만가이와 합산 노출이 쏠리지 않게 조절."},
+    "as-016": {"enabled": true, "weight": 0.5, "reason": "태국식 닭고기밥. 비슷한 하이난치킨라이스와 합산 노출을 조절."},
+    "as-017": {"enabled": true, "weight": 0.5, "reason": "락사는 지역별 판매처 편차가 있는 전문점 별미로 유지."},
+    "as-020": {"enabled": true, "weight": 0.5, "reason": "분보후에는 일반 쌀국수와 구별되는 전문점 별미로 유지."},
+    "as-021": {"enabled": true, "weight": 0.5, "reason": "카오카무는 태국식 전문점에서 찾을 수 있는 별미로 유지."},
+    "hl-009": {"enabled": true, "weight": 0.5, "reason": "곤약면샐러드는 전문 식단 메뉴로 유지하되 판매처 편차를 반영."},
+    "hl-015": {"enabled": true, "weight": 0.5, "reason": "병아리콩 단독 샐러드보다 단백질과 곡물이 있는 일반 샐러드 선택지를 우선."},
+    "hl-021": {"enabled": true, "weight": 0.5, "reason": "두부면파스타는 대체면 식단 메뉴로 유지하되 판매처 편차를 반영."},
+    "top-030": {"enabled": true, "weight": 0.5, "restoreOnBudgets": ["월급날", "법카"], "reason": "장어덮밥은 특별한 점심으로 유지. 예산을 명시하면 기본 가중치로 복구."},
+    "top-031": {"enabled": true, "weight": 0.35, "restoreOnBudgets": ["월급날", "법카"], "reason": "한우구이정식은 접대·특별한 식사 맥락을 유지하고 일반 랜덤에서만 낮춤."},
+    "top-032": {"enabled": true, "weight": 0.15, "restoreOnBudgets": ["월급날", "법카"], "reason": "대게정식은 가격·시간 부담이 큰 특별식. 법카 등 명시적 예산 선택에서는 유지."},
+    "top-033": {"enabled": true, "weight": 0.5, "restoreOnBudgets": ["월급날", "법카"], "reason": "스페셜초밥은 일반 초밥세트와 구분되는 특별식으로 유지."}
+  }
 }

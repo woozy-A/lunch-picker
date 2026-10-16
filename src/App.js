@@ -5,6 +5,7 @@ import {
   hasTag,
   isColdMenu,
   isFastMenu,
+  isLunchRecommendationEnabled,
   matchesBudgetFilter,
   pickRecommendation,
   scoreMenu as calculateMenuScore,
@@ -458,9 +459,10 @@ import {
   function getBudgetRelaxationNotice(menus, filters) {
     if (filters.budget === "상관없음") return "";
 
+    const eligibleMenus = menus.filter(isLunchRecommendationEnabled);
     const categoryFiltered = filters.categories.length
-      ? menus.filter((menu) => filters.categories.includes(menu.category))
-      : menus;
+      ? eligibleMenus.filter((menu) => filters.categories.includes(menu.category))
+      : eligibleMenus;
     const hasBudgetMatch = categoryFiltered.some((menu) => matchesBudgetFilter(menu, filters.budget));
     if (hasBudgetMatch) return "";
 
@@ -805,7 +807,8 @@ import {
 
     const categories = React.useMemo(() => [...new Set(menus.map((menu) => menu.category))], [menus]);
     const candidates = React.useMemo(() => getCandidateMenus(menus, filters), [menus, filters, feedbackVersion]);
-    const visibleMenus = React.useMemo(() => menus.filter((menu) => !skippedIds.includes(menu.id)), [menus, skippedIds]);
+    const lunchMenuCount = React.useMemo(() => menus.filter(isLunchRecommendationEnabled).length, [menus]);
+    const visibleMenus = React.useMemo(() => candidates.filter((menu) => !skippedIds.includes(menu.id)), [candidates, skippedIds]);
     const similarMenus = React.useMemo(() => getSimilarMenus(visibleMenus, featured), [visibleMenus, featured]);
     const activeLabels = React.useMemo(() => getActiveLabels(filters), [filters]);
     const hasFilters = React.useMemo(() => hasActiveFilters(filters), [filters]);
@@ -1382,7 +1385,7 @@ import {
             <div className="state-copy">
               <div className="state-heading">
                 <span className="state-eyebrow">{flowCopy.eyebrow}</span>
-                <span className="state-count">{menus.length}개 메뉴</span>
+                <span className="state-count">{lunchMenuCount}개 메뉴</span>
               </div>
               <h2>{flowCopy.heading}</h2>
               <p className="state-reason">{flowCopy.reason}</p>

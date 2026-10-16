@@ -3,8 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   getCandidateMenus,
+  getLunchWeight,
   hasFastSignals,
   isColdMenu,
+  isLunchRecommendationEnabled,
   matchesBudgetFilter,
   pickRecommendation,
 } from "../src/recommendationEngine.mjs";
@@ -24,14 +26,38 @@ function filters(overrides = {}) {
 }
 
 const defaultCandidates = getCandidateMenus(menus, DEFAULT_FILTERS);
-assert(defaultCandidates.length === menus.length, `아무거나 후보가 ${menus.length}개가 아닙니다: ${defaultCandidates.length}`);
+const eligibleMenus = menus.filter(isLunchRecommendationEnabled);
+assert(defaultCandidates.length === eligibleMenus.length, `자동 추천 대상이 누락됐습니다: ${defaultCandidates.length}/${eligibleMenus.length}`);
+const excludedIds = new Set(menus.filter((menu) => !isLunchRecommendationEnabled(menu)).map((menu) => menu.id));
+assert(excludedIds.size === 5, `검수에서 제외한 5개 메뉴와 다릅니다: ${excludedIds.size}`);
 
 const reachableIds = new Set();
-defaultCandidates.forEach((_, index) => {
-  const random = () => (index + 0.5) / defaultCandidates.length;
+const totalWeight = defaultCandidates.reduce((sum, menu) => sum + getLunchWeight(menu, DEFAULT_FILTERS), 0);
+let cumulativeWeight = 0;
+defaultCandidates.forEach((menu) => {
+  const weight = getLunchWeight(menu, DEFAULT_FILTERS);
+  const random = () => (cumulativeWeight + weight / 2) / totalWeight;
   reachableIds.add(pickRecommendation(defaultCandidates, DEFAULT_FILTERS, { random }).id);
+  cumulativeWeight += weight;
 });
-assert(reachableIds.size === menus.length, `아무거나에서 도달 가능한 메뉴가 ${reachableIds.size}개뿐입니다.`);
+assert(reachableIds.size === eligibleMenus.length, `아무거나에서 도달 가능한 메뉴가 ${reachableIds.size}개뿐입니다.`);
+assert(![...reachableIds].some((id) => excludedIds.has(id)), "제외 메뉴가 추첨에 포함됐습니다.");
+assert(pickRecommendation(menus.filter((menu) => excludedIds.has(menu.id)), DEFAULT_FILTERS) === null, "제외 메뉴만 있는 풀에서 추첨이 됐습니다.");
+
+const weightedFixture = [
+  { id: "regular", decisionScore: 10, imageUrl: "https://example.com/food.jpg" },
+  { id: "occasional", decisionScore: 10, imageUrl: "./assets/food.jpg", lunchRecommendation: { enabled: true, weight: 0.25 } },
+  { id: "excluded", decisionScore: 99999, lunchRecommendation: { enabled: false, weight: 0 } },
+];
+for (const activeFilters of [DEFAULT_FILTERS, filters({ moods: ["solo"] })]) {
+  const counts = { regular: 0, occasional: 0 };
+  for (let index = 0; index < 1000; index += 1) {
+    const picked = pickRecommendation(weightedFixture, activeFilters, { random: () => (index + 0.5) / 1000 });
+    assert(picked.id in counts, "제외 메뉴가 직접 추첨에서 되살아났습니다.");
+    counts[picked.id] += 1;
+  }
+  assert(counts.regular === 800 && counts.occasional === 200, `빈도 가중치가 4:1로 적용되지 않았습니다: ${JSON.stringify(counts)}`);
+}
 
 const scoreSkewedCandidates = [
   { id: "low-score", decisionScore: -9999 },
@@ -60,6 +86,13 @@ const companyCardCandidates = getCandidateMenus(menus, filters({ budget: "법카
 const companyCardNames = new Set(companyCardCandidates.map((menu) => menu.name));
 assert(companyCardCandidates.length === rules.companyCardMenus.length, `법카 후보 수가 규칙 파일과 다릅니다: ${companyCardCandidates.length}`);
 for (const name of rules.companyCardMenus) assert(companyCardNames.has(name), `법카 후보에서 빠진 메뉴입니다: ${name}`);
+for (const name of ["한우구이정식", "대게정식", "스페셜초밥", "장어덮밥"]) {
+  const menu = menus.find((item) => item.name === name);
+  assert(getLunchWeight(menu, DEFAULT_FILTERS) < 1, `${name}: 기본 빈도가 낮아지지 않았습니다.`);
+  for (const budget of ["월급날", "법카"]) {
+    assert(getLunchWeight(menu, filters({ budget })) === 1, `${name}: ${budget} 선택 시 빈도가 복원되지 않습니다.`);
+  }
+}
 assert(companyCardNames.has("한우구이정식") && companyCardNames.has("고추잡채밥"), "사용자가 지정한 법카 메뉴가 빠졌습니다.");
 assert(menus.every((menu) => menu.budget_tag !== "법카"), "가격대 필드에 법카 값이 남아 있습니다.");
 assert(menus.every((menu) => matchesBudgetFilter(menu, "법카") === menu.walletTags.includes("법카")), "법카 필터와 walletTags가 일치하지 않습니다.");
@@ -78,10 +111,17 @@ for (const mood of ["spicy", "soup", "hangover", "noTime", "diet"]) {
   assert(candidates.every((menu) => !menu.blockedMoods.includes(mood) && !menu.avoidMoods.includes(mood)), `${mood} 강한 필터에 차단/피하기 메뉴가 들어왔습니다.`);
 }
 
+for (const category of [...new Set(menus.map((menu) => menu.category))]) {
+  for (const budget of ["상관없음", "월급 전", "월급날", "법카"]) {
+    const candidates = getCandidateMenus(menus, filters({ categories: [category], budget }));
+    assert(candidates.every(isLunchRecommendationEnabled), `${category}/${budget}: 제외 메뉴가 후보로 복귀했습니다.`);
+  }
+}
+
 const dietNames = new Set(getCandidateMenus(menus, filters({ moods: ["diet"] })).map((menu) => menu.name));
 assert(!dietNames.has("된장찌개") && !dietNames.has("순두부찌개"), "된장찌개 또는 순두부찌개가 다이어트 후보에 들어왔습니다.");
 assert(isColdMenu(menus.find((menu) => menu.name === "냉면")), "냉면이 차가운 메뉴로 분류되지 않았습니다.");
 assert(isColdMenu(menus.find((menu) => menu.name === "중화냉면")), "중화냉면이 차가운 메뉴로 분류되지 않았습니다.");
 assert(isColdMenu(menus.find((menu) => menu.name === "묵밥")), "묵밥이 차가운 메뉴로 분류되지 않았습니다.");
 
-console.log(`추천 알고리즘 검사 완료: 아무거나 ${reachableIds.size}개 균등 도달, 법카 ${companyCardCandidates.length}개, 중식 강한 조건 ${chineseCandidates.length}개`);
+console.log(`추천 알고리즘 검사 완료: 아무거나 ${reachableIds.size}개 전체 도달, ${excludedIds.size}개 제외, 빈도 가중치 4:1, 법카 ${companyCardCandidates.length}개, 중식 강한 조건 ${chineseCandidates.length}개`);

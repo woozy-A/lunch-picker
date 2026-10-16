@@ -134,6 +134,31 @@ menus.forEach((menu) => {
     report(menu, `quick=${menu.quick} 값이 speed/prepMinutes/tags와 맞지 않습니다.`);
   }
 
+  const lunchPolicy = recommendationRules.lunchOverrides?.[menu.id];
+  if (JSON.stringify(menu.lunchRecommendation) !== JSON.stringify(lunchPolicy)) {
+    report(menu, "점심 추천 규칙이 정규화된 메뉴 데이터와 다릅니다.");
+  }
+  if (lunchPolicy) {
+    if (typeof lunchPolicy.enabled !== "boolean" || !lunchPolicy.reason?.trim()) {
+      report(menu, "점심 추천 규칙에 활성 여부 또는 판정 사유가 없습니다.");
+    }
+    const weight = lunchPolicy.weight;
+    if (!Number.isFinite(weight) || weight < 0 || weight > 1 || (lunchPolicy.enabled ? weight === 0 : weight !== 0)) {
+      report(menu, `점심 추천 가중치가 잘못됐습니다: ${weight}`);
+    }
+    (lunchPolicy.restoreOnBudgets || []).forEach((budget) => {
+      if (!walletTags.has(budget) || !menu.walletTags?.includes(budget)) {
+        report(menu, `빈도 복원 예산이 메뉴 지갑 태그와 맞지 않습니다: ${budget}`);
+      }
+    });
+    if (lunchPolicy.replacementId) {
+      const replacement = menus.find((item) => item.id === lunchPolicy.replacementId);
+      if (!replacement || replacement.id === menu.id || recommendationRules.lunchOverrides?.[replacement.id]?.enabled === false) {
+        report(menu, "중복 메뉴의 대표 메뉴 연결이 잘못됐습니다.");
+      }
+    }
+  }
+
   const imageEntries = [...(Array.isArray(menu.imageUrls) ? menu.imageUrls : []), menu.imageUrl];
   imageEntries.map(getImageUrl).filter(isLocalImage).forEach((url) => {
     const assetPath = path.join(projectRoot, url.replace(/^\.\//, ""));
@@ -149,6 +174,9 @@ menus.forEach((menu) => {
 });
 
 const reviewQueueIds = new Set();
+Object.keys(recommendationRules.lunchOverrides || {}).forEach((id) => {
+  if (!seenIds.has(id)) errors.push(`점심 추천 규칙에 존재하지 않는 메뉴가 있습니다: ${id}`);
+});
 imageReviewQueue.forEach((item) => {
   const menu = menus.find((candidate) => candidate.id === item.id);
   if (!menu) {

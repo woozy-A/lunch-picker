@@ -71,6 +71,8 @@ function updateSet(values, additions = [], removals = []) {
 }
 
 function normalizeMenu(menu) {
+  const menuFields = { ...menu };
+  delete menuFields.lunchRecommendation;
   const override = MENU_OVERRIDES[menu.name] || {};
   const recommended = updateSet(menu.recommendedMoods, [], override.removeRecommended);
   const blocked = updateSet(menu.blockedMoods);
@@ -90,7 +92,10 @@ function normalizeMenu(menu) {
   if (walletTags.includes("법카")) keywords.add("법카");
 
   return {
-    ...menu,
+    ...menuFields,
+    ...(recommendationRules.lunchOverrides?.[menu.id]
+      ? { lunchRecommendation: recommendationRules.lunchOverrides[menu.id] }
+      : {}),
     ...(override.spiceLevel === undefined ? {} : { spiceLevel: override.spiceLevel }),
     ...(override.spicy === undefined ? {} : { spicy: override.spicy }),
     quick: deriveQuick({ ...menu, tags: [...tags] }),

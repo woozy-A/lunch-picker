@@ -86,7 +86,7 @@ const html = `<!doctype html>
       .flags { display: flex; flex-wrap: wrap; gap: 4px; min-height: 22px; margin-top: 8px; }
       .flag { padding: 3px 6px; border-radius: 4px; background: #fff0e9; color: #c74d22; font-size: 11px; }
       .flag.approved { background: #e3f3ec; color: #196854; }
-      .flag.reviewed-pass { background: #edf4f1; color: #3e665b; }
+      .flag.unreviewed { background: #f1f2f3; color: #62666b; }
       .flag.needs-replacement, .flag.high { background: #fee4e2; color: #a92922; }
       .flag.quality-improvement, .flag.medium { background: #fff1cb; color: #865b00; }
       .reason { margin-top: 7px; color: #5e574f; font-size: 12px; line-height: 1.45; }
@@ -109,17 +109,19 @@ const html = `<!doctype html>
     </header>
     <main id="grid"></main>
     <script>
-      const rows = ${embeddedRows};
+      const allRows = ${embeddedRows};
       const pageSize = 24;
       const params = new URLSearchParams(location.search);
-      const pageCount = Math.ceil(rows.length / pageSize);
+      const batch = params.get("batch");
+      const rows = batch ? allRows.filter((row) => row.review?.reviewedAt === batch) : allRows;
+      const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
       const page = Math.min(pageCount, Math.max(1, Number(params.get("page")) || 1));
       const visibleRows = rows.slice((page - 1) * pageSize, page * pageSize);
       const grid = document.querySelector("#grid");
-      document.querySelector("#page-meta").textContent = page + " / " + pageCount + " · " + visibleRows[0].index + "-" + visibleRows[visibleRows.length - 1].index + " / " + rows.length;
+      document.querySelector("#page-meta").textContent = (batch ? batch + " 교체 · " : "") + page + " / " + pageCount + " · " + rows.length + "개";
       visibleRows.forEach((row) => {
         const card = document.createElement("article");
-        const flags = row.flags.length ? row.flags : ["reviewed-pass"];
+        const flags = row.flags.length ? row.flags : ["unreviewed"];
         const isRemoteImage = row.image.url.startsWith("http://") || row.image.url.startsWith("https://");
         const localImagePath = row.image.url.startsWith("./") ? row.image.url.slice(2) : row.image.url;
         const imageSrc = isRemoteImage ? row.image.url : "../" + localImagePath;
@@ -131,7 +133,7 @@ const html = `<!doctype html>
         card.querySelector("img").addEventListener("error", (event) => { event.currentTarget.classList.add("failed"); event.currentTarget.alt = "이미지 로드 실패"; });
         grid.appendChild(card);
       });
-      const go = (nextPage) => { location.search = "?page=" + nextPage; };
+      const go = (nextPage) => { params.set("page", nextPage); location.search = params.toString(); };
       const prev = document.querySelector("#prev");
       const next = document.querySelector("#next");
       prev.disabled = page <= 1;

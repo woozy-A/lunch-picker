@@ -51,6 +51,17 @@ export function matchesBudgetFilter(menu, budget) {
   return getWalletTags(menu).includes(budget);
 }
 
+export function isLunchRecommendationEnabled(menu) {
+  return menu.lunchRecommendation?.enabled !== false;
+}
+
+export function getLunchWeight(menu, filters) {
+  if (!isLunchRecommendationEnabled(menu)) return 0;
+  const policy = menu.lunchRecommendation;
+  if (policy?.restoreOnBudgets?.includes(filters.budget) && matchesBudgetFilter(menu, filters.budget)) return 1;
+  return Number.isFinite(policy?.weight) && policy.weight > 0 && policy.weight <= 1 ? policy.weight : 1;
+}
+
 function getBudgetScore(budget, menu) {
   const budgetTag = getMenuBudgetTag(menu);
   const walletTags = getWalletTags(menu);
@@ -92,7 +103,6 @@ export function scoreMenu(menu, filters, options = {}) {
   const feedbackAdjustment = Number(options.feedbackAdjustment) || 0;
   let score = menu.baseLikes / 25 + feedbackAdjustment;
 
-  if (menu.name === "튀김세트") score -= 90;
   if (filters.categories.includes(menu.category)) score += 90;
   score += getBudgetScore(filters.budget, menu);
 
@@ -115,7 +125,8 @@ export function scoreMenu(menu, filters, options = {}) {
     if (mood === "rainy") score += menu.soupLevel * 28 + (hasTag(menu, ["noodle"]) ? 18 : 0) + (menu.spiceLevel >= 2 ? 8 : 0) - (isColdMenu(menu) ? 64 : 0);
   });
 
-  return score;
+  // Editorial lunch suitability is separate from food/mood compatibility.
+  return score + Math.log(getLunchWeight(menu, filters) || 0.01) * 12;
 }
 
 export function hasActiveFilters(filters) {
@@ -123,9 +134,10 @@ export function hasActiveFilters(filters) {
 }
 
 export function getCandidateMenus(menus, filters, options = {}) {
+  const lunchMenus = menus.filter(isLunchRecommendationEnabled);
   const categoryFiltered = filters.categories.length
-    ? menus.filter((menu) => filters.categories.includes(menu.category))
-    : menus;
+    ? lunchMenus.filter((menu) => filters.categories.includes(menu.category))
+    : lunchMenus;
   const budgetFiltered = categoryFiltered.filter((menu) => matchesBudgetFilter(menu, filters.budget));
   const budgetBase = budgetFiltered.length ? budgetFiltered : categoryFiltered;
   const pool = applyMoodFilters(budgetBase, filters);
@@ -137,25 +149,23 @@ export function getCandidateMenus(menus, filters, options = {}) {
 }
 
 export function pickRecommendation(candidates, activeFilters, options = {}) {
-  if (!candidates.length) return null;
+  const eligible = candidates.filter(isLunchRecommendationEnabled);
+  if (!eligible.length) return null;
   const random = options.random || Math.random;
-
-  if (!hasActiveFilters(activeFilters)) {
-    return candidates[Math.min(candidates.length - 1, Math.floor(random() * candidates.length))];
-  }
-
-  const recommendationPool = candidates.slice(0, Math.min(8, candidates.length));
+  const active = hasActiveFilters(activeFilters);
+  // Unfiltered picks still reach the entire eligible catalog, never a photo-based top pool.
+  const recommendationPool = active ? eligible.slice(0, 8) : eligible;
   const minScore = Math.min(...recommendationPool.map((menu) => menu.decisionScore || 0));
   const weightedMenus = recommendationPool.map((menu) => ({
     menu,
-    weight: Math.max(4, (menu.decisionScore || 0) - minScore + 12),
+    weight: (active ? Math.max(4, (menu.decisionScore || 0) - minScore + 12) : 1) * getLunchWeight(menu, activeFilters),
   }));
   const totalWeight = weightedMenus.reduce((sum, item) => sum + item.weight, 0);
   let cursor = random() * totalWeight;
 
   for (const item of weightedMenus) {
     cursor -= item.weight;
-    if (cursor <= 0) return item.menu;
+    if (cursor < 0) return item.menu;
   }
-  return recommendationPool[0];
+  return recommendationPool[recommendationPool.length - 1];
 }

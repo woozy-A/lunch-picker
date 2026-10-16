@@ -1196,13 +1196,19 @@
     "name": "떡볶이",
     "category": "분식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Tteokbokki_%EB%96%A1%EB%B3%B6%EC%9D%B4_cheese1.jpg/960px-Tteokbokki_%EB%96%A1%EB%B3%B6%EC%9D%B4_cheese1.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tteokbokki_%EB%96%A1%EB%B3%B6%EC%9D%B4_cheese1.jpg",
-      "title": "Tteokbokki 떡볶이 cheese1.jpg"
+      "url": "./assets/menu-reviewed/tteokbokki-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "떡볶이 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 치즈 가루와 어두운 소스에 떡이 가려져 있음. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -1211,13 +1217,19 @@
     "name": "라볶이",
     "category": "분식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/%EB%A7%88%EB%B3%B5%EB%A6%BC%ED%95%A0%EB%A8%B8%EB%8B%88_%EB%A7%89%EB%82%B4%EC%95%84%EB%93%A4%EB%84%A4_%EB%9D%BC%EB%B3%B6%EC%9D%B4_1.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EB%A7%88%EB%B3%B5%EB%A6%BC%ED%95%A0%EB%A8%B8%EB%8B%88_%EB%A7%89%EB%82%B4%EC%95%84%EB%93%A4%EB%84%A4_%EB%9D%BC%EB%B3%B6%EC%9D%B4_1.jpg",
-      "title": "마복림할머니 막내아들네 라볶이 1.jpg"
+      "url": "./assets/menu-reviewed/rabokki-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "라볶이 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 끓이기 전 생면과 양념장이 쌓인 상태. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -1262,13 +1274,19 @@
     "name": "김밥",
     "category": "분식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/%ED%82%A4%ED%86%A0_%EA%B9%80%EB%B0%A5.jpg/960px-%ED%82%A4%ED%86%A0_%EA%B9%80%EB%B0%A5.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%ED%82%A4%ED%86%A0_%EA%B9%80%EB%B0%A5.jpg",
-      "title": "키토 김밥.jpg"
+      "url": "./assets/menu-reviewed/gimbap-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "김밥 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 일반 김밥에 계란 위주의 키토김밥 사진이 사용됨. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -1339,13 +1357,19 @@
     "name": "칼국수",
     "category": "분식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Kalguksu_20230430_002.jpg/960px-Kalguksu_20230430_002.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kalguksu_20230430_002.jpg",
-      "title": "Kalguksu 20230430 002.jpg"
+      "url": "./assets/menu-reviewed/kalguksu-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "칼국수 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 만두가 대부분을 가리고 칼국수 면이 보이지 않음. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -1354,13 +1378,19 @@
     "name": "만두국",
     "category": "분식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/A_dumpling_soup_from_Yuen_Long.jpg/960px-A_dumpling_soup_from_Yuen_Long.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_dumpling_soup_from_Yuen_Long.jpg",
-      "title": "A dumpling soup from Yuen Long.jpg"
+      "url": "./assets/menu-reviewed/mandu-soup-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "만두국 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 어두운 홍콩식 교자 수프로 한국식 만두국 표현이 약함. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -1531,13 +1561,19 @@
     "name": "인도커리세트",
     "category": "아시안",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Indian_curry_in_Korea_35.jpg/960px-Indian_curry_in_Korea_35.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indian_curry_in_Korea_35.jpg",
-      "title": "Indian curry in Korea 35.jpg"
+      "url": "./assets/menu-reviewed/indian-curry-set-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "인도커리세트 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 접시와 밥에 비해 커리와 세트 구성이 잘리지 않고 보일 필요가 있음. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -1582,13 +1618,19 @@
     "name": "닭가슴살샐러드",
     "category": "건강식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Salad_with_chicken_and_avocado.jpg/960px-Salad_with_chicken_and_avocado.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salad_with_chicken_and_avocado.jpg",
-      "title": "Salad with chicken and avocado.jpg"
+      "url": "./assets/menu-reviewed/chicken-breast-salad-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "닭가슴살샐러드 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 아보카도에 주재료가 가려져 닭가슴살이 보이지 않음. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -1921,13 +1963,19 @@
     "name": "참치비빔밥",
     "category": "한식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Spicy_tuna_rice_bowl_%2835032450572%29.jpg/960px-Spicy_tuna_rice_bowl_%2835032450572%29.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spicy_tuna_rice_bowl_(35032450572).jpg",
-      "title": "Spicy tuna rice bowl (35032450572).jpg"
+      "url": "./assets/menu-reviewed/tuna-bibimbap-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "참치비빔밥 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 회 참치 덮밥과 일상적인 참치 비빔밥 구분이 불명확함. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -2017,13 +2065,19 @@
     "name": "차돌짬뽕",
     "category": "중식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Spicy_Noodle_Soup_with_Beef%2C_Saveurs_de_Chine%2C_Paris_001.jpg/960px-Spicy_Noodle_Soup_with_Beef%2C_Saveurs_de_Chine%2C_Paris_001.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spicy_Noodle_Soup_with_Beef,_Saveurs_de_Chine,_Paris_001.jpg",
-      "title": "Spicy Noodle Soup with Beef, Saveurs de Chine, Paris 001.jpg"
+      "url": "./assets/menu-reviewed/brisket-jjamppong-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "차돌짬뽕 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 차돌박이가 아닌 소고기 국수 사진. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -2404,13 +2458,19 @@
     "name": "치즈라면",
     "category": "분식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Tomato_cheese_ramen_001.jpg/960px-Tomato_cheese_ramen_001.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomato_cheese_ramen_001.jpg",
-      "title": "Tomato cheese ramen 001.jpg"
+      "url": "./assets/menu-reviewed/cheese-ramyeon-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "치즈라면 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 토마토 국물과 짧은 파스타 형태의 사진. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -2434,13 +2494,19 @@
     "name": "어묵우동",
     "category": "분식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Chicken_and_burdock_tempura_udon_and_Oden_in_Sukesan_Udon_Maebashi-Nishi.jpg/960px-Chicken_and_burdock_tempura_udon_and_Oden_in_Sukesan_Udon_Maebashi-Nishi.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_and_burdock_tempura_udon_and_Oden_in_Sukesan_Udon_Maebashi-Nishi.jpg",
-      "title": "Chicken and burdock tempura udon and Oden in Sukesan Udon Maebashi-Nishi.jpg"
+      "url": "./assets/menu-reviewed/fishcake-udon-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "어묵우동 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 닭튀김 우동과 별도 오뎅 접시가 담긴 사진. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -2788,13 +2854,19 @@
     "name": "컵밥",
     "category": "한식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Crispy_kara-age_don_-_Goemon_Ramen_Bar_2023-08-16.jpg/960px-Crispy_kara-age_don_-_Goemon_Ramen_Bar_2023-08-16.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crispy_kara-age_don_-_Goemon_Ramen_Bar_2023-08-16.jpg",
-      "title": "Crispy kara-age don - Goemon Ramen Bar 2023-08-16.jpg"
+      "url": "./assets/menu-reviewed/cup-rice-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "컵밥 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 컵 대신 가라아게 덮밥 그릇 사진을 재사용함. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -2818,13 +2890,19 @@
     "name": "알탕",
     "category": "한식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Korean_soup-Maeuntang-01.jpg/960px-Korean_soup-Maeuntang-01.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_soup-Maeuntang-01.jpg",
-      "title": "Korean soup-Maeuntang-01.jpg"
+      "url": "./assets/menu-reviewed/fish-roe-stew-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "알탕 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 생선 토막 매운탕 사진으로 알이 보이지 않음. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -2926,13 +3004,19 @@
     "name": "탄탄면",
     "category": "중식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Dandannoodles.jpg/960px-Dandannoodles.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dandannoodles.jpg",
-      "title": "Dandannoodles.jpg"
+      "url": "./assets/menu-reviewed/tantan-noodles-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "탄탄면 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 국물 메뉴인데 마른 비빔 탄탄면 사진이 사용됨. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -2941,13 +3025,19 @@
     "name": "굴짬뽕",
     "category": "중식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/%E9%9B%AA%E8%8F%9C%E6%B5%B7%E9%B2%9C%E7%B1%B3%E7%BA%BF_Preserved_Mustard_and_Seafood_Rice_Noodle_Soup_-_Soup%2C_Box_Hill_%282171031233%29.jpg/960px-%E9%9B%AA%E8%8F%9C%E6%B5%B7%E9%B2%9C%E7%B1%B3%E7%BA%BF_Preserved_Mustard_and_Seafood_Rice_Noodle_Soup_-_Soup%2C_Box_Hill_%282171031233%29.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E8%8F%9C%E6%B5%B7%E9%B2%9C%E7%B1%B3%E7%BA%BF_Preserved_Mustard_and_Seafood_Rice_Noodle_Soup_-_Soup,_Box_Hill_(2171031233).jpg",
-      "title": "雪菜海鲜米线 Preserved Mustard and Seafood Rice Noodle Soup - Soup, Box Hill (2171031233).jpg"
+      "url": "./assets/menu-reviewed/oyster-jjamppong-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "굴짬뽕 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 굴 대신 새우와 어묵이 두드러진 다른 해물 쌀국수 사진. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -3112,13 +3202,19 @@
     "name": "김치말이국수",
     "category": "분식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/%EC%A7%84%EC%A3%BC%EB%83%89%EB%A9%B4%EC%9D%98_%EC%82%AC%EC%A7%84.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%A7%84%EC%A3%BC%EB%83%89%EB%A9%B4%EC%9D%98_%EC%82%AC%EC%A7%84.jpg",
-      "title": "진주냉면의 사진.jpg"
+      "url": "./assets/menu-reviewed/kimchi-noodles-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "김치말이국수 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 진주냉면 사진이 재사용되어 면과 고명이 다름. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -3187,13 +3283,19 @@
     "name": "두부면파스타",
     "category": "건강식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Lemon_Dill_Feta_Tofu_Pasta.jpg/960px-Lemon_Dill_Feta_Tofu_Pasta.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lemon_Dill_Feta_Tofu_Pasta.jpg",
-      "title": "Lemon Dill Feta Tofu Pasta.jpg"
+      "url": "./assets/menu-reviewed/tofu-noodle-pasta-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "두부면파스타 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 두부를 넣은 일반 푸실리와 두부면을 혼동한 사진. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {
@@ -3679,13 +3781,19 @@
     "name": "샤브샤브",
     "category": "건강식",
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Cool_Shabu-Shabu.jpg/960px-Cool_Shabu-Shabu.jpg",
-      "sourceName": "Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cool_Shabu-Shabu.jpg",
-      "title": "Cool Shabu-Shabu.jpg"
+      "url": "./assets/menu-reviewed/shabu-shabu-20261016.jpg",
+      "sourceName": "밥픽 제작 이미지",
+      "sourceUrl": "",
+      "title": "샤브샤브 대표 이미지"
     },
-    "flags": [],
-    "review": null,
+    "flags": [
+      "approved"
+    ],
+    "review": {
+      "status": "approved",
+      "reviewedAt": "2026-10-16",
+      "reason": "기존 문제: 냉샤브 샐러드여서 따뜻한 전골 형태와 불일치. 새 제작 이미지의 주재료, 조리 상태, 메뉴명과 구도를 대조해 승인함."
+    },
     "manualReview": null
   },
   {

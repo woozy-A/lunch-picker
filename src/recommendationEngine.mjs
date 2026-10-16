@@ -148,6 +148,17 @@ export function getCandidateMenus(menus, filters, options = {}) {
     .sort((a, b) => b.decisionScore - a.decisionScore);
 }
 
+export function getAvailableCandidates(candidates, { skippedIds = [], recentIds = [], historyIds = [], currentId } = {}) {
+  const skipped = new Set(skippedIds);
+  const eligible = candidates.filter((menu) => !skipped.has(menu.id));
+  const recent = new Set([...recentIds, ...historyIds, currentId]);
+  const fresh = eligible.filter((menu) => !recent.has(menu.id));
+  if (fresh.length) return fresh;
+  // Repetition avoidance may relax; an explicit rejection never does.
+  const otherMenus = eligible.filter((menu) => menu.id !== currentId);
+  return otherMenus.length ? otherMenus : eligible;
+}
+
 export function pickRecommendation(candidates, activeFilters, options = {}) {
   const eligible = candidates.filter(isLunchRecommendationEnabled);
   if (!eligible.length) return null;

@@ -4,8 +4,7 @@
   const FEEDBACK_KEY = "lunch-solver-feedback-v1";
   const HISTORY_KEY = "lunch-solver-history-v1";
   const PROFILE_KEY = "lunch-solver-profile-v1";
-  const LOCAL_STATS_KEY = "lunch-solver-local-stats-v1";
-  const RESTAURANT_STATS_KEY = "lunch-solver-restaurant-stats-v1";
+  const SKIPPED_KEY = "babpick-skipped-menus-v1";
   const MENU_DATA_URL = new URL("./data/menus.json", import.meta.url);
 
   let menuCache = null;
@@ -151,9 +150,6 @@
           if (!latestByDate.has(record.date)) latestByDate.set(record.date, record);
         });
       const normalizedHistory = [...latestByDate.values()];
-      if (normalizedHistory.length !== rawHistory.length) {
-        global.localStorage.setItem(HISTORY_KEY, JSON.stringify(normalizedHistory));
-      }
       return normalizedHistory;
     } catch (error) {
       return [];
@@ -168,32 +164,28 @@
   }
 
   function getLocalStats() {
+    return getLunchHistory().reduce((stats, record) => {
+      const regionName = record.location ? record.locationLabel || "현재 위치" : "위치 미설정";
+      const moodKey = record.moodLabels?.length ? record.moodLabels.join("+") : "상태 없음";
+      const categoryKey = record.selectedCategories?.length ? record.selectedCategories.join("+") : "전체";
+      const key = [record.date, regionName, categoryKey, moodKey, record.budgetMode, record.name].join("|");
+      stats[key] = { date: record.date, regionName, categoryKey, moodKey, budgetMode: record.budgetMode,
+        menuName: record.name, category: record.category, count: 1, updatedAt: record.decidedAt };
+      return stats;
+    }, {});
+  }
+
+  function getSkippedMenuIds() {
     try {
-      return JSON.parse(global.localStorage.getItem(LOCAL_STATS_KEY)) || {};
-    } catch (error) {
-      return {};
+      const saved = JSON.parse(global.localStorage.getItem(SKIPPED_KEY));
+      return saved?.date === getLocalDateKey() && Array.isArray(saved.ids) ? saved.ids : [];
+    } catch {
+      return [];
     }
   }
 
-  function saveLocalStat(record) {
-    const regionName = record.location ? record.locationLabel || "현재 위치" : "위치 미설정";
-    const moodKey = record.moodLabels?.length ? record.moodLabels.join("+") : "상태 없음";
-    const categoryKey = record.selectedCategories?.length ? record.selectedCategories.join("+") : "전체";
-    const key = [record.date, regionName, categoryKey, moodKey, record.budgetMode, record.name].join("|");
-    const stats = getLocalStats();
-    stats[key] = {
-      date: record.date,
-      regionName,
-      categoryKey,
-      moodKey,
-      budgetMode: record.budgetMode,
-      menuName: record.name,
-      category: record.category,
-      count: (stats[key]?.count || 0) + 1,
-      updatedAt: new Date().toISOString(),
-    };
-    global.localStorage.setItem(LOCAL_STATS_KEY, JSON.stringify(stats));
-    return stats[key];
+  function saveSkippedMenuIds(ids) {
+    global.localStorage.setItem(SKIPPED_KEY, JSON.stringify({ date: getLocalDateKey(), ids: [...new Set(ids)] }));
   }
 
   function normalizeRestaurantName(name) {
@@ -201,38 +193,27 @@
   }
 
   function getRestaurantStats() {
-    try {
-      return JSON.parse(global.localStorage.getItem(RESTAURANT_STATS_KEY)) || {};
-    } catch (error) {
-      return {};
-    }
+    // Derive counts from saved meals so replacement, deletion and undo stay consistent.
+    return getLunchHistory().reduce((stats, record) => {
+      const restaurantName = normalizeRestaurantName(record.restaurantName);
+      if (!restaurantName) return stats;
+      const regionName = record.location ? record.locationLabel || "현재 위치" : record.regionName || "지역 미설정";
+      const key = [regionName, record.name, restaurantName].join("|");
+      const dates = [...(stats[key]?.decidedDates || []), record.date].sort();
+      stats[key] = { regionName, menuName: record.name, restaurantName, category: record.category,
+        count: dates.length, decidedDates: dates, updatedAt: record.decidedAt };
+      return stats;
+    }, {});
   }
 
-  function saveRestaurantStat(record) {
-    const restaurantName = normalizeRestaurantName(record.restaurantName);
-    if (!restaurantName) return null;
-
-    const regionName = record.location ? record.locationLabel || "현재 위치" : record.regionName || "지역 미설정";
-    const menuName = record.name || "메뉴 미정";
-    const key = [regionName, menuName, restaurantName].join("|");
-    const stats = getRestaurantStats();
-    const previous = stats[key] || {};
-    const decidedDates = new Set(previous.decidedDates || []);
-    if (record.date) decidedDates.add(record.date);
-
-    stats[key] = {
-      regionName,
-      menuName,
-      restaurantName,
-      category: record.category || "",
-      count: decidedDates.size || (previous.count || 0) + 1,
-      decidedDates: [...decidedDates].sort(),
-      firstSelectedAt: previous.firstSelectedAt || record.restaurantSelectedAt || record.decidedAt || new Date().toISOString(),
-      lastSelectedAt: record.restaurantSelectedAt || record.decidedAt || new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-    global.localStorage.setItem(RESTAURANT_STATS_KEY, JSON.stringify(stats));
-    return stats[key];
+  function replaceLunchRecord(date, record) {
+    const history = getLunchHistory();
+    const previousRecord = history.find((item) => item.date === date) || null;
+    const otherDates = history.filter((item) => item.date !== date);
+    const nextHistory = record ? [{ ...record, date }, ...otherDates] : otherDates;
+    // One atomic write: quota failures must not discard the previous history.
+    global.localStorage.setItem(HISTORY_KEY, JSON.stringify(nextHistory));
+    return previousRecord;
   }
 
   function saveLunchDecision(menu, context = {}) {
@@ -269,9 +250,7 @@
       date: dateKey,
       source: context.source || "decision",
     };
-    const nextHistory = [nextRecord, ...history.filter((record) => record.date !== dateKey)].slice(0, 120);
-    global.localStorage.setItem(HISTORY_KEY, JSON.stringify(nextHistory));
-    saveLocalStat(nextRecord);
+    replaceLunchRecord(dateKey, nextRecord);
     return nextRecord;
   }
 
@@ -285,7 +264,6 @@
       restaurantSelectedAt: new Date().toISOString(),
       source: context.source || "restaurant",
     });
-    saveRestaurantStat(record);
     return record;
   }
 
@@ -301,5 +279,8 @@
     getLunchHistory,
     getLocalStats,
     getRestaurantStats,
+    replaceLunchRecord,
+    getSkippedMenuIds,
+    saveSkippedMenuIds,
   };
 })(window);

@@ -1,4 +1,5 @@
 import {
+  getAvailableCandidates,
   getCandidateMenus as buildCandidateMenus,
   getMenuBudgetTag,
   hasActiveFilters,
@@ -785,7 +786,7 @@ import {
     const [isFilterOpen, setIsFilterOpen] = React.useState(false);
     const [featured, setFeatured] = React.useState(null);
     const [recentIds, setRecentIds] = React.useState([]);
-    const [skippedIds, setSkippedIds] = React.useState([]);
+    const [skippedIds, setSkippedIds] = React.useState(() => app.api.getSkippedMenuIds());
     const [isDeciding, setIsDeciding] = React.useState(false);
     const [rollingName, setRollingName] = React.useState("");
     const [stampKey, setStampKey] = React.useState(0);
@@ -802,6 +803,8 @@ import {
     const [calendarCursor, setCalendarCursor] = React.useState(() => new Date());
     const [selectedCalendarDate, setSelectedCalendarDate] = React.useState(() => getDateKey());
     const [manualMenuName, setManualMenuName] = React.useState("");
+    const [undoChange, setUndoChange] = React.useState(null);
+    const [pendingDeleteDate, setPendingDeleteDate] = React.useState("");
     const rollTimerRef = React.useRef(null);
     const rollEndTimerRef = React.useRef(null);
 
@@ -837,6 +840,57 @@ import {
 
     function refreshHistory() {
       setHistory(app.api.getLunchHistory?.() || []);
+    }
+
+    function mutateHistory(date, write, message) {
+      const previousRecord = app.api.getLunchHistory().find((record) => record.date === date) || null;
+      try {
+        write();
+      } catch {
+        setToast("저장하지 못했어요. 기존 기록은 그대로예요. 브라우저 저장 공간을 확인해주세요.");
+        return false;
+      }
+      refreshHistory();
+      setUndoChange({ date, previousRecord, message });
+      setPendingDeleteDate("");
+      setSelectedCalendarDate(date);
+      const parsed = parseDateKey(date);
+      if (parsed) setCalendarCursor(new Date(parsed.getFullYear(), parsed.getMonth(), 1));
+      setManualMenuName("");
+      setFeedbackVersion((version) => version + 1);
+      setToast(message);
+      return true;
+    }
+
+    function undoHistoryChange() {
+      if (!undoChange) return;
+      try {
+        app.api.replaceLunchRecord(undoChange.date, undoChange.previousRecord);
+      } catch {
+        setToast("되돌리지 못했어요. 저장 공간을 확인하고 다시 눌러주세요.");
+        return;
+      }
+      refreshHistory();
+      setSelectedCalendarDate(undoChange.date);
+      setManualMenuName(undoChange.previousRecord?.name || "");
+      if (undoChange.date === getDateKey()) closeRestaurantPrompt("decision");
+      setUndoChange(null);
+      setFeedbackVersion((version) => version + 1);
+      setToast("변경 전 기록으로 되돌렸어요.");
+    }
+
+    function deleteHistory(date) {
+      if (mutateHistory(date, () => app.api.replaceLunchRecord(date, null), `${formatDateKey(date)} 기록을 삭제했어요.`)) {
+        if (date === getDateKey()) closeRestaurantPrompt("decision");
+      }
+    }
+
+    function saveOptionalFeedback(menuId, feedback) {
+      try {
+        app.api.saveFeedback(menuId, feedback);
+      } catch {
+        // Feedback is optional; a saved meal or current exclusion must still work.
+      }
     }
 
     function saveProfile(nextProfile) {
@@ -1023,25 +1077,23 @@ import {
         return;
       }
 
-      const historyBlockedIds = getRecentMealIds(history);
-      const blockedIds = new Set(options.ignoreHistory ? [] : [...recentIds, ...historyBlockedIds]);
-      if (!options.ignoreSkipped) skippedIds.forEach((id) => blockedIds.add(id));
-      (options.extraBlockedIds || []).forEach((id) => blockedIds.add(id));
-      if (featured && !options.ignoreCurrent) blockedIds.add(featured.id);
-      let availableCandidates = nextCandidates.filter((menu) => !blockedIds.has(menu.id));
-
-      if (!availableCandidates.length) {
-        availableCandidates = nextCandidates.filter((menu) => menu.id !== featured?.id);
-      }
-      if (!availableCandidates.length) {
-        availableCandidates = nextCandidates;
-      }
+      const availableCandidates = getAvailableCandidates(nextCandidates, {
+        skippedIds: [...(options.ignoreSkipped ? [] : skippedIds), ...(options.extraBlockedIds || [])],
+        recentIds: options.ignoreHistory ? [] : recentIds,
+        historyIds: options.ignoreHistory ? [] : getRecentMealIds(history),
+        currentId: options.ignoreCurrent ? null : featured?.id,
+      });
 
       const nextFeatured = pickRecommendation(availableCandidates, options.filters || filters);
       if (!nextFeatured) {
         setFeatured(null);
         setRollingName("");
-        setToast("조건에 딱 맞는 메뉴가 없어요. 상태를 조금 풀어주세요.");
+        setToast("남은 메뉴가 없어요. 조건을 바꾸거나 제외 목록을 초기화해주세요.");
+        return;
+      }
+
+      if (!options.ignoreCurrent && availableCandidates.length === 1 && nextFeatured.id === featured?.id) {
+        setToast("지금 조건에는 이 메뉴만 남았어요. 입맛을 바꾸면 더 고를 수 있어요.");
         return;
       }
 
@@ -1068,7 +1120,7 @@ import {
         setStampKey((key) => key + 1);
         setRecentIds((previousIds) => [nextFeatured.id, ...previousIds.filter((id) => id !== nextFeatured.id)].slice(0, 18));
         const doneToast = typeof options.doneToast === "function" ? options.doneToast(nextFeatured) : options.doneToast;
-        setToast(doneToast || `오늘 점심 판결: ${nextFeatured.name}`);
+        setToast(doneToast || `오늘의 픽은 ${nextFeatured.name}!`);
       }, 780);
     }
 
@@ -1081,11 +1133,10 @@ import {
       setDraftFilters(nextFilters);
       setFilters(nextFilters);
       setRecentIds([]);
-      setSkippedIds([]);
       setIsFilterOpen(false);
       window.setTimeout(() => {
         const nextCandidates = getCandidateMenus(menus, nextFilters);
-        recommend(nextCandidates, { ignoreCurrent: true, ignoreSkipped: true, filters: nextFilters });
+        recommend(nextCandidates, { ignoreCurrent: true, filters: nextFilters });
       }, 0);
     }
 
@@ -1095,6 +1146,7 @@ import {
       setFilters(DEFAULT_FILTERS);
       setRecentIds([]);
       setSkippedIds([]);
+      try { app.api.saveSkippedMenuIds([]); } catch { setToast("이 화면에서 제외 목록을 초기화했어요."); }
       setIsFilterOpen(false);
       window.setTimeout(() => recommend(getCandidateMenus(menus, DEFAULT_FILTERS), { ignoreCurrent: true, ignoreSkipped: true, filters: DEFAULT_FILTERS }), 0);
     }
@@ -1108,6 +1160,7 @@ import {
       const date = parseDateKey(dateKey);
       if (date) setCalendarCursor(new Date(date.getFullYear(), date.getMonth(), 1));
       setSelectedCalendarDate(dateKey);
+      setPendingDeleteDate("");
       setManualMenuName(records[0]?.name || "");
     }
 
@@ -1117,7 +1170,6 @@ import {
       return (
         menus.find((menu) => menu.name === trimmedName) ||
         menus.find((menu) => menu.searchName === trimmedName) ||
-        menus.find((menu) => menu.name.includes(trimmedName) || trimmedName.includes(menu.name)) ||
         null
       );
     }
@@ -1130,13 +1182,13 @@ import {
       }
 
       const matchedMenu = findMenuByName(trimmedName);
-      const manualMenu = matchedMenu || {
+      const manualMenu = matchedMenu ? { ...matchedMenu, name: trimmedName } : {
         id: `manual-${trimmedName.replace(/\s+/g, "-")}`,
         name: trimmedName,
         category: "직접 입력",
       };
 
-      app.api.saveLunchDecision?.(manualMenu, {
+      mutateHistory(selectedCalendarDate, () => app.api.saveLunchDecision(manualMenu, {
         profile,
         selectedCategories: matchedMenu ? [matchedMenu.category] : [],
         selectedMoods: [],
@@ -1147,12 +1199,7 @@ import {
         location: profile?.location || null,
         date: selectedCalendarDate,
         source: "manual",
-      });
-
-      refreshHistory();
-      setManualMenuName("");
-      setFeedbackVersion((version) => version + 1);
-      setToast(`${formatDateKey(selectedCalendarDate)} 점심 기록을 저장했습니다.`);
+      }), `${formatDateKey(selectedCalendarDate)} 점심을 저장했어요.`);
     }
 
     function exportHistoryCsv() {
@@ -1204,8 +1251,7 @@ import {
 
     function decideMenu(menu = featured) {
       if (!menu) return;
-      app.api.saveFeedback(menu.id, { verdict: "accepted" });
-      app.api.saveLunchDecision?.(menu, {
+      const saved = mutateHistory(getDateKey(), () => app.api.saveLunchDecision(menu, {
         profile,
         selectedCategories: filters.categories,
         selectedMoods: filters.moods,
@@ -1214,9 +1260,9 @@ import {
         regionName: profileLocationLabel,
         locationLabel: profileLocationLabel,
         location: profile?.location || null,
-      });
-      refreshHistory();
-      setFeedbackVersion((version) => version + 1);
+      }), `${menu.name}, 오늘 점심으로 기록했어요.`);
+      if (!saved) return;
+      saveOptionalFeedback(menu.id, { verdict: "accepted" });
       if (selectedMenu?.id === menu.id) setSelectedMenu(null);
       setFlowStep("nearby");
       setToast(`${menu.name}, 오늘 점심으로 기록했습니다.`);
@@ -1241,7 +1287,7 @@ import {
           category: restaurantPrompt.category || "직접 입력",
         };
 
-      const record = app.api.saveRestaurantSelection?.(promptMenu, {
+      const saved = mutateHistory(getDateKey(), () => app.api.saveRestaurantSelection(promptMenu, {
         profile,
         restaurantName: trimmedRestaurantName,
         selectedCategories: filters.categories,
@@ -1251,20 +1297,17 @@ import {
         regionName: restaurantPrompt.regionName || restaurantPrompt.locationLabel || profileLocationLabel,
         locationLabel: restaurantPrompt.locationLabel || profileLocationLabel,
         location: restaurantPrompt.location || profile?.location || null,
-      });
-
-      refreshHistory();
-      if (record?.date) setSelectedCalendarDate(record.date);
-      setFeedbackVersion((version) => version + 1);
+      }), `${trimmedRestaurantName}, 내 점심로그에 저장했어요.`);
+      if (!saved) return;
       closeRestaurantPrompt("done");
-      setToast(`${trimmedRestaurantName}, ${promptMenu.name} 맛집 후보로 기록했습니다.`);
     }
 
     function rejectMenu(menu = featured) {
       if (!menu || isDeciding) return;
-      app.api.saveFeedback(menu.id, { verdict: "rejected" });
-      const nextSkippedIds = [menu.id, ...skippedIds.filter((id) => id !== menu.id)].slice(0, 24);
+      saveOptionalFeedback(menu.id, { verdict: "rejected" });
+      const nextSkippedIds = [menu.id, ...skippedIds.filter((id) => id !== menu.id)];
       setSkippedIds(nextSkippedIds);
+      try { app.api.saveSkippedMenuIds(nextSkippedIds); } catch { /* Keep this session's exclusions even if storage is unavailable. */ }
       if (selectedMenu?.id === menu.id) setSelectedMenu(null);
       setFeedbackVersion((version) => version + 1);
 
@@ -1296,14 +1339,15 @@ import {
           if (!isMounted) return;
           const savedHistory = app.api.getLunchHistory?.() || [];
           const initialCandidates = getCandidateMenus(menuData, DEFAULT_FILTERS);
-          const recentHistoryIds = new Set(getRecentMealIds(savedHistory));
-          const initialPool = initialCandidates.filter((menu) => !recentHistoryIds.has(menu.id));
+          const initialPool = getAvailableCandidates(initialCandidates, {
+            historyIds: getRecentMealIds(savedHistory), skippedIds: app.api.getSkippedMenuIds(),
+          });
           const savedProfile = app.api.getProfile?.();
           setMenus(menuData);
           setHistory(savedHistory);
           setProfile(savedProfile);
           setIsProfileOpen(false);
-          setFeatured(pickRecommendation(initialPool.length ? initialPool : initialCandidates, DEFAULT_FILTERS));
+          setFeatured(pickRecommendation(initialPool, DEFAULT_FILTERS));
         } catch (loadError) {
           setError(loadError.message);
         } finally {
@@ -1341,7 +1385,7 @@ import {
       return (
         <main className="app-shell">
           <section className="empty-state">
-            <h1>점심 결재 올리는 중</h1>
+            <h1>오늘의 메뉴를 준비하고 있어요</h1>
             <p className="muted">메뉴 후보를 불러오고 있습니다.</p>
           </section>
         </main>
@@ -1587,7 +1631,14 @@ import {
               </div>
             </section>
           ) : (
-            <div className="empty-state">조건에 맞는 메뉴가 없습니다. 상태를 조금 풀어주세요.</div>
+            <section className="empty-state" aria-label="추천 후보 없음">
+              <h2>지금 조건에는 남은 메뉴가 없어요</h2>
+              <p>입맛을 조금 바꾸거나, 오늘 제외한 메뉴까지 다시 골라보세요.</p>
+              <div className="button-row">
+                <button className="btn btn-primary" onClick={() => { setDraftFilters(filters); setIsFilterOpen(true); }}>입맛 바꾸기</button>
+                <button className="btn" onClick={resetFilters}>조건과 제외 목록 초기화</button>
+              </div>
+            </section>
           )}
 
           <ResultList
@@ -1703,6 +1754,17 @@ import {
                   <option value={menuName} key={menuName} />
                 ))}
               </datalist>
+              {selectedCalendarRecords.length > 0 && (
+                <div className="record-delete-actions">
+                  {pendingDeleteDate === selectedCalendarDate ? (
+                    <React.Fragment>
+                      <span>이 날짜의 기록을 삭제할까요?</span>
+                      <button className="text-btn" onClick={() => deleteHistory(selectedCalendarDate)}>삭제하기</button>
+                      <button className="text-btn" onClick={() => setPendingDeleteDate("")}>취소</button>
+                    </React.Fragment>
+                  ) : <button className="text-btn" onClick={() => setPendingDeleteDate(selectedCalendarDate)}>기록 삭제</button>}
+                </div>
+              )}
             </section>
           </aside>
         </div>
@@ -1744,6 +1806,13 @@ import {
           />
         )}
 
+        {undoChange && (
+          <aside className="undo-notice" aria-label="기록 변경 되돌리기">
+            <span>{undoChange.message}</span>
+            <button className="text-btn" onClick={undoHistoryChange}>되돌리기</button>
+            <button className="text-btn" aria-label="되돌리기 안내 닫기" onClick={() => setUndoChange(null)}>닫기</button>
+          </aside>
+        )}
         {toast && (
           <div className="toast" role="status">
             {toast}

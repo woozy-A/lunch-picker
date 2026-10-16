@@ -19,18 +19,22 @@
 
   function useModalFocus({ onClose, closeOnEscape = true } = {}) {
     const modalRef = React.useRef(null);
+    const closeRef = React.useRef(onClose);
+    closeRef.current = onClose;
 
     React.useEffect(() => {
       const previousActiveElement = document.activeElement;
       const focusableElements = getFocusableElements(modalRef.current);
       const firstFocusable = focusableElements[0] || modalRef.current;
 
-      window.setTimeout(() => firstFocusable?.focus?.(), 0);
+      const timer = window.setTimeout(() => firstFocusable?.focus?.(), 0);
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
 
       function handleKeyDown(event) {
         if (event.key === "Escape" && closeOnEscape) {
           event.preventDefault();
-          onClose?.();
+          closeRef.current?.();
           return;
         }
 
@@ -58,12 +62,14 @@
       document.addEventListener("keydown", handleKeyDown);
 
       return () => {
+        window.clearTimeout(timer);
+        document.body.style.overflow = previousOverflow;
         document.removeEventListener("keydown", handleKeyDown);
         if (previousActiveElement && document.contains(previousActiveElement)) {
           previousActiveElement.focus?.();
         }
       };
-    }, [onClose, closeOnEscape]);
+    }, [closeOnEscape]);
 
     return modalRef;
   }

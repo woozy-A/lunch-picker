@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 (function attachDetailModal(global) {
   const app = (global.LunchApp = global.LunchApp || {});
 
-  function DetailModal({ menu, reason, hasActiveFilters, onClose, onFeedback, onNearbySearch, isFindingNearby, nearbyStatus = "" }) {
+  function DetailModal({ menu, reason, hasActiveFilters, onClose, onFeedback, saveBlocked, syncNotice, onNearbySearch, isFindingNearby, nearbyStatus = "" }) {
     if (!menu) {
       return null;
     }
@@ -65,10 +65,12 @@ import { X } from "lucide-react";
             </section>
 
             <section className="feedback-box">
+              {syncNotice}
               <div className="feedback-actions">
                 <button
                   className="btn btn-primary"
                   type="button"
+                  disabled={saveBlocked}
                   onClick={() => onFeedback("accepted")}
                 >
                   이걸로 결정!

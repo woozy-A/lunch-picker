@@ -38,3 +38,10 @@ export function login() {
 export function logout() {
   return signOut(auth);
 }
+
+let database;
+export async function openLunchStore(uid) {
+  const { createLunchStore, openDatabase } = await import("./firestore.mjs");
+  database ??= openDatabase(app, emulate);
+  return createLunchStore(database, uid);
+}

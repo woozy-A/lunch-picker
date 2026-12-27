@@ -230,15 +230,13 @@ function createLunchApi(global, uid = "") {
     return previousRecord;
   }
 
-  function saveLunchDecision(menu, context = {}) {
-    const history = getLunchHistory();
+  function buildLunchRecord(menu, context, previousRecord) {
     const profile = context.profile || getProfile();
     const dateKey = context.date || getLocalDateKey();
     const location = context.location || profile?.location || null;
-    const previousRecord = history.find((record) => record.date === dateKey);
     const isSameMenuAsPrevious = previousRecord && (previousRecord.menuId === menu.id || previousRecord.name === menu.name);
     const restaurantName = normalizeRestaurantName(context.restaurantName || (isSameMenuAsPrevious ? previousRecord?.restaurantName : ""));
-    const nextRecord = {
+    return {
       id: previousRecord?.id || `${dateKey}-${menu.id}-${Date.now()}`,
       anonymousId: profile?.anonymousId || "",
       nickname: profile?.nickname || "",
@@ -264,7 +262,13 @@ function createLunchApi(global, uid = "") {
       date: dateKey,
       source: context.source || "decision",
     };
-    replaceLunchRecord(dateKey, nextRecord);
+  }
+
+  function saveLunchDecision(menu, context = {}) {
+    const date = context.date || getLocalDateKey();
+    const previousRecord = getLunchHistory().find((item) => item.date === date);
+    const nextRecord = buildLunchRecord(menu, { ...context, date }, previousRecord);
+    replaceLunchRecord(date, nextRecord);
     return nextRecord;
   }
 
@@ -289,6 +293,7 @@ function createLunchApi(global, uid = "") {
     getFeedback,
     getProfile,
     saveProfile,
+    buildLunchRecord,
     saveLunchDecision,
     saveRestaurantSelection,
     getLunchHistory,

@@ -284,6 +284,10 @@ input::placeholder { color: #72736f; font-size: 14px; }
 .google-login { color: #1f1f1f; border-color: #747775; font-size: 15px; font-weight: 500; gap: 12px; }
 .account-error { color: var(--accent); font-size: 14px; }
 .guest-import .text-btn { color: var(--forest); }
+.guest-import { display: grid; gap: 6px; justify-items: start; }
+.sync-notice { display: flex; align-items: center; gap: 10px; justify-content: space-between; font-size: 14px; color: var(--forest); background: var(--wash); padding: 8px 12px; border-radius: 6px; }
+.sync-notice button { flex: none; }
+.feedback-box .sync-notice { margin-bottom: 10px; }
 
 @media (max-width: 1050px) {
   .app-shell { width: 92%; }

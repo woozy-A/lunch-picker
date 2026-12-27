@@ -1,5 +1,6 @@
 import MenuPhoto from "./MenuPhoto.jsx";
 import googleIcon from "./google-signin.svg";
+import { useLunchSync } from "./useLunchSync.js";
 import { createLunchAnalytics } from "./analytics.mjs";
 import { RefreshCw, ChevronLeft, ChevronRight, Download, Check, MapPin, SlidersHorizontal, CircleUserRound, Soup, X, Undo2, Trash2, Ban, Info, RotateCcw, Flame, Leaf, UserRound, Utensils, Wallet, CookingPot, UsersRound, LogOut } from "lucide-react";
 import {
@@ -438,8 +439,25 @@ import {
     );
   }
 
-  function ProfileModal({ profile, account, onToggleAccount, guestCount, onImport, promptContext = "", onSave, onClose }) {
-    const [nickname, setNickname] = React.useState(profile?.nickname || "");
+  function SyncNotice({ sync }) {
+    if (!sync.message && !sync.saving) return null;
+    return (
+      <div className="sync-notice" role="status">
+        <span>{sync.message || "점심로그에 저장 중…"}</span>
+        {sync.status === "ready" && sync.message && (
+          <button className="icon-button" type="button" onClick={sync.dismiss} aria-label="동기화 알림 닫기"><X size={16} /></button>
+        )}
+        {["denied", "offline", "error"].includes(sync.status) && !sync.saving && (
+          <button type="button" className="text-btn" onClick={sync.retry}>다시 연결</button>
+        )}
+      </div>
+    );
+  }
+
+  function ProfileModal({ profile, account, sync, onToggleAccount, imports, onImport, promptContext = "", onSave, onClose }) {
+    const [nicknameDraft, setNicknameDraft] = React.useState(null);
+    const nickname = nicknameDraft?.text ?? profile?.nickname ?? "";
+    const stale = nicknameDraft && nicknameDraft.version !== sync.profile?.version;
     const isAfterDecision = promptContext === "afterDecision";
     const modalRef = app.modal.useModalFocus({ onClose });
 
@@ -448,7 +466,7 @@ import {
         nickname: nextNickname.trim(),
         location: profile?.location || null,
         locationLabel: getProfileLocationLabel(profile),
-      });
+      }, sync.profile?.version);
     }
 
     return (
@@ -484,7 +502,7 @@ import {
                     <strong>{account.user.name || "Google 계정"}</strong>
                     <p className="muted small">{account.user.email}</p>
                   </div>
-                  <button className="btn" type="button" disabled={account.busy} onClick={onToggleAccount}>
+                  <button className="btn" type="button" disabled={account.busy || sync.saving} onClick={onToggleAccount}>
                     <LogOut size={16} aria-hidden="true" />{account.busy ? "로그아웃 중" : "로그아웃"}
                   </button>
                 </div>
@@ -496,12 +514,17 @@ import {
               )}
               {account.error && <p className="account-error" role="alert">{account.error}</p>}
               <p className="muted small">
-                {account.user ? "계정별 점심 기록은 이 브라우저에만 저장돼요." : "로그인하지 않아도 돼요. 점심 기록은 로그인 여부와 관계없이 이 브라우저에만 남아요."}
+                {account.user ? "닉네임과 점심 기록은 같은 Google 계정으로 동기화해요. 현재 위치는 이 기기에만 남아요." : "로그인하면 닉네임과 점심 기록을 다른 기기에서도 볼 수 있어요. 비회원 기록은 이 브라우저에만 남아요."}
               </p>
-              {guestCount > 0 && (
+              <SyncNotice sync={sync} />
+              {imports.length > 0 && (
                 <div className="guest-import">
-                  <p className="muted small">비어 있는 날짜에 이 브라우저의 비회원 메뉴만 복사해요. 식당과 위치 정보는 제외해요.</p>
-                  <button type="button" className="text-btn" onClick={onImport}>비회원 기록 {guestCount}개 가져오기</button>
+                  <p className="muted small">내 기록이 맞다면 빈 날짜에 메뉴만 복사하세요. 식당과 위치는 제외하고 원본은 남겨둬요.</p>
+                  {imports.map(({ label, source, records }) => (
+                    <button key={source} type="button" className="text-btn" disabled={sync.blocked} onClick={() => onImport(records, source)}>
+                      {label} {records.length}개 가져오기
+                    </button>
+                  ))}
                 </div>
               )}
             </section>
@@ -512,9 +535,10 @@ import {
                 value={nickname}
                 maxLength="16"
                 placeholder="예: 창우, 점심러, 익명 미식가"
-                onChange={(event) => setNickname(event.target.value)}
+                onChange={(event) => setNicknameDraft({ text: event.target.value, version: sync.profile?.version })}
               />
             </label>
+            {stale && <p role="status" className="small">다른 기기에서 닉네임을 변경했어요. <button className="text-btn" type="button" onClick={() => setNicknameDraft(null)}>최신 닉네임 불러오기</button></p>}
 
             <div className="location-box">
               <div>
@@ -528,7 +552,7 @@ import {
               <button className="btn" type="button" onClick={onClose}>
                 {isAfterDecision ? "나중에" : "닫기"}
               </button>
-              <button className="btn btn-primary" type="button" onClick={() => submitProfile()}>
+              <button className="btn btn-primary" type="button" disabled={sync.blocked || Boolean(stale)} onClick={() => submitProfile()}>
                 {profile ? "저장" : "닉네임 저장"}
               </button>
             </div>
@@ -564,6 +588,7 @@ import {
 
   function App({ account }) {
     const uid = account.user?.uid;
+    const sync = useLunchSync(uid);
     const previousPick = account.user?.previousPick;
     const api = React.useMemo(() => uid ? app.forAccount(uid) : app.api, [uid]);
     function getCandidateMenus(menus, filters) {
@@ -575,8 +600,10 @@ import {
     }
 
     const [menus, setMenus] = React.useState([]);
-    const [history, setHistory] = React.useState([]);
-    const [profile, setProfile] = React.useState(null);
+    const [localHistory, setLocalHistory] = React.useState(() => uid ? [] : api.getLunchHistory());
+    const [localProfile, setLocalProfile] = React.useState(() => api.getProfile());
+    const history = uid ? sync.history : localHistory;
+    const profile = uid ? { ...localProfile, nickname: sync.profile?.nickname ?? localProfile?.nickname ?? "" } : localProfile;
     const [isProfileOpen, setIsProfileOpen] = React.useState(Boolean(previousPick));
     const [profilePromptContext, setProfilePromptContext] = React.useState("");
     const [showProfileNudge, setShowProfileNudge] = React.useState(false);
@@ -598,7 +625,7 @@ import {
     const [error, setError] = React.useState("");
     const [calendarCursor, setCalendarCursor] = React.useState(() => new Date());
     const [selectedCalendarDate, setSelectedCalendarDate] = React.useState(() => getDateKey());
-    const [manualMenuName, setManualMenuName] = React.useState("");
+    const [menuDraft, setMenuDraft] = React.useState(null);
     const [undoChange, setUndoChange] = React.useState(null);
     const [pendingDeleteDate, setPendingDeleteDate] = React.useState("");
     const [view, setView] = React.useState(previousPick?.view || "pick");
@@ -629,70 +656,73 @@ import {
     );
     const menuNameOptions = React.useMemo(() => [...new Set(menus.filter(isLunchRecommendationEnabled).map(lunchChoiceName))]
       .sort((a, b) => a.localeCompare(b, "ko-KR")), [menus]);
+    const selectedRecord = selectedCalendarRecords[0];
+    const manualMenuName = menuDraft?.text ?? selectedRecord?.name ?? "";
+    const staleDraft = menuDraft && menuDraft.version !== selectedRecord?.version;
+    const deleteKey = selectedCalendarDate + ":" + (selectedRecord?.version || "");
+    const canUndo = undoChange && (!uid || undoChange.version === history.find((item) => item.date === undoChange.date)?.version);
     const profileLocationLabel = getProfileLocationLabel(profile);
-    const guestCount = React.useMemo(() => {
-      if (!uid || !isProfileOpen) return 0;
+    const imports = React.useMemo(() => {
+      if (!uid || !isProfileOpen || sync.status !== "ready") return [];
       const dates = new Set(history.map((record) => record.date));
-      return app.api.getLunchHistory().filter((record) => !dates.has(record.date)).length;
-    }, [uid, history, isProfileOpen]);
+      return [
+        { label: "이 브라우저의 이전 회원 기록", source: "local-import", records: api.getLunchHistory() },
+        { label: "비회원 기록", source: "guest-import", records: app.api.getLunchHistory() },
+      ].map((item) => ({ ...item, records: item.records.filter((record) => !dates.has(record.date)) }))
+        .filter((item) => item.records.length);
+    }, [api, uid, history, isProfileOpen, sync.status]);
     const isFeaturedSaved = Boolean(featured && history.some((record) => record.date === getDateKey() && recordedChoiceId(record, menus) === featured.id));
 
-    function refreshHistory() {
-      setHistory(api.getLunchHistory());
-    }
-
-    function importGuestMeals() {
-      try {
-        const count = api.importGuestMeals();
-        refreshHistory();
-        setToast(`비회원 점심 기록 ${count}개를 가져왔어요.`);
-      } catch {
-        setToast("기록을 가져오지 못했어요. 브라우저 저장 공간을 확인해 주세요.");
-      }
+    async function importMeals(records, source) {
+      const saved = await sync.write((store) => store.importMissing(records, source));
+      if (!saved) return;
+      setToast(`점심 기록 ${saved.result}개를 가져왔어요.`);
       closeProfileSettings();
     }
 
-    function mutateHistory(date, write, message) {
-      const previousRecord = api.getLunchHistory().find((record) => record.date === date) || null;
+    async function replaceMeal(date, record, version) {
+      if (uid) return sync.write((store) => store.replaceMeal(date, record, version));
       try {
-        write();
+        api.replaceLunchRecord(date, record);
+        setLocalHistory(api.getLunchHistory());
+        return {};
       } catch {
         setToast("저장하지 못했어요. 기존 기록은 그대로예요. 브라우저 저장 공간을 확인해주세요.");
-        return false;
+        return null;
       }
-      refreshHistory();
-      setUndoChange({ date, previousRecord, message });
+    }
+
+    async function mutateHistory(date, menu, context, message) {
+      const previousRecord = history.find((item) => item.date === date) || null;
+      const record = menu ? api.buildLunchRecord(menu, { ...context, date }, previousRecord) : null;
+      const saved = await replaceMeal(date, record, previousRecord?.version);
+      if (!saved) return null;
+      setUndoChange({ date, previousRecord, message, version: saved.result });
       setPendingDeleteDate("");
       setSelectedCalendarDate(date);
       const parsed = parseDateKey(date);
       if (parsed) setCalendarCursor(new Date(parsed.getFullYear(), parsed.getMonth(), 1));
-      setManualMenuName("");
+      setMenuDraft(null);
       setFeedbackVersion((version) => version + 1);
       setToast("");
       return { previousRecord };
     }
 
-    function undoHistoryChange() {
+    async function undoHistoryChange() {
       if (!undoChange) return;
-      try {
-        api.replaceLunchRecord(undoChange.date, undoChange.previousRecord);
-      } catch {
-        setToast("되돌리지 못했어요. 저장 공간을 확인하고 다시 눌러주세요.");
-        return;
-      }
-      refreshHistory();
+      if (!await replaceMeal(undoChange.date, undoChange.previousRecord, undoChange.version)) return;
       setSelectedCalendarDate(undoChange.date);
       const date = parseDateKey(undoChange.date);
       if (date) setCalendarCursor(new Date(date.getFullYear(), date.getMonth(), 1));
-      setManualMenuName(undoChange.previousRecord?.name || "");
+      setMenuDraft(null);
       if (undoChange.date === getDateKey()) closeRestaurantPrompt();
       setUndoChange(null);
       setFeedbackVersion((version) => version + 1);
       setToast("변경 전 기록으로 되돌렸어요.");
     }
 
-    function deleteHistory(date) {
-      if (mutateHistory(date, () => api.replaceLunchRecord(date, null), `${formatDateKey(date)} 기록을 삭제했어요.`)) {
+    async function deleteHistory(date) {
+      if (await mutateHistory(date, null, null, `${formatDateKey(date)} 기록을 삭제했어요.`)) {
         if (date === getDateKey()) closeRestaurantPrompt();
       }
     }
@@ -705,7 +735,15 @@ import {
       }
     }
 
-    function saveProfile(nextProfile) {
+    async function saveProfile(nextProfile, version) {
+      if (uid) {
+        const saved = await sync.write((store) => store.saveNickname(nextProfile.nickname, version));
+        if (saved) {
+          closeProfileSettings();
+          setToast("닉네임을 저장했어요.");
+        }
+        return;
+      }
       let savedProfile;
       try {
         savedProfile = api.saveProfile(nextProfile);
@@ -714,7 +752,7 @@ import {
         setToast("닉네임을 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.");
         return;
       }
-      setProfile(savedProfile);
+      setLocalProfile(savedProfile);
       setIsProfileOpen(false);
       setProfilePromptContext("");
       setShowProfileNudge(false);
@@ -841,10 +879,10 @@ import {
             capturedAt: new Date().toISOString(),
           };
           const locationLabel = getApproxLocationLabel(location);
-          let savedProfile = { ...profile, regionName: "", locationLabel, location };
+          let savedProfile = { ...localProfile, regionName: "", locationLabel, location };
           try {
             savedProfile = api.saveProfile(savedProfile);
-            setProfile(savedProfile);
+            setLocalProfile(savedProfile);
           } catch {
             // Searching is still possible when browser storage is unavailable.
           }
@@ -940,15 +978,15 @@ import {
     }
 
     function selectCalendarDate(dateKey) {
-      const records = history.filter((record) => getRecordDateKey(record) === dateKey);
       const date = parseDateKey(dateKey);
       if (date) setCalendarCursor(new Date(date.getFullYear(), date.getMonth(), 1));
       setSelectedCalendarDate(dateKey);
       setPendingDeleteDate("");
-      setManualMenuName(records[0]?.name || "");
+      setMenuDraft(null);
     }
 
     function saveManualHistory() {
+      if (staleDraft || sync.blocked) return;
       const trimmedName = manualMenuName.trim();
       if (!trimmedName) {
         setToast("기록할 메뉴 이름을 입력해주세요.");
@@ -962,7 +1000,7 @@ import {
         category: "직접 입력",
       };
 
-      mutateHistory(selectedCalendarDate, () => api.saveLunchDecision(manualMenu, {
+      mutateHistory(selectedCalendarDate, manualMenu, {
         profile,
         selectedCategories: matchedMenu ? [matchedMenu.category] : [],
         selectedMoods: [],
@@ -971,9 +1009,8 @@ import {
         regionName: profileLocationLabel,
         locationLabel: profileLocationLabel,
         location: profile?.location || null,
-        date: selectedCalendarDate,
         source: "manual",
-      }), `${formatDateKey(selectedCalendarDate)} 점심을 저장했어요.`);
+      }, `${formatDateKey(selectedCalendarDate)} 점심을 저장했어요.`);
     }
 
     function exportHistoryCsv() {
@@ -1026,9 +1063,9 @@ import {
       }
     }
 
-    function decideMenu(menu = featured) {
+    async function decideMenu(menu = featured) {
       if (!menu) return;
-      const saved = mutateHistory(getDateKey(), () => api.saveLunchDecision(menu, {
+      const saved = await mutateHistory(getDateKey(), menu, {
         profile,
         selectedCategories: filters.categories,
         selectedMoods: filters.moods,
@@ -1037,7 +1074,7 @@ import {
         regionName: profileLocationLabel,
         locationLabel: profileLocationLabel,
         location: profile?.location || null,
-      }), `${menu.name}, 오늘 점심으로 기록했어요.`);
+      }, `${menu.name}, 오늘 점심으로 기록했어요.`);
       if (!saved) return;
       if (consent === "yes") {
         analytics.decide(menu.id, saved.previousRecord && recordedChoiceId(saved.previousRecord, menus));
@@ -1050,7 +1087,7 @@ import {
       }
     }
 
-    function saveRestaurantChoice() {
+    async function saveRestaurantChoice() {
       const trimmedRestaurantName = restaurantName.trim();
       if (!trimmedRestaurantName) {
         setToast("식당 이름을 적어주면 내 점심로그에 함께 저장할 수 있어요.");
@@ -1065,7 +1102,8 @@ import {
         ? { id: today.menuId, name: today.name, category: today.category }
         : { id: restaurantPrompt.menuId, name: restaurantPrompt.menuName, category: restaurantPrompt.category };
 
-      const saved = mutateHistory(getDateKey(), () => api.saveRestaurantSelection(promptMenu, {
+      const saved = await mutateHistory(getDateKey(), promptMenu, {
+        source: "restaurant",
         profile,
         restaurantName: trimmedRestaurantName,
         selectedCategories: filters.categories,
@@ -1075,7 +1113,7 @@ import {
         regionName: restaurantPrompt.regionName || restaurantPrompt.locationLabel || profileLocationLabel,
         locationLabel: restaurantPrompt.locationLabel || profileLocationLabel,
         location: restaurantPrompt.location || profile?.location || null,
-      }), `${trimmedRestaurantName}, 내 점심로그에 저장했어요.`);
+      }, `${trimmedRestaurantName}, 내 점심로그에 저장했어요.`);
       if (!saved) return;
       closeRestaurantPrompt();
     }
@@ -1109,23 +1147,21 @@ import {
       if (consent === "yes" && featured) analytics.shown(featured.id);
     }, [featured, consent]);
 
+    const waitingForAccount = sync.status === "loading";
     React.useEffect(() => {
+      if (waitingForAccount) return;
       let isMounted = true;
 
       async function boot() {
         try {
           const menuData = await app.api.getMenus();
           if (!isMounted) return;
-          const savedHistory = api.getLunchHistory();
           const initialCandidates = getCandidateMenus(menuData, filters);
           analytics.setCatalog(hasActiveFilters(filters) ? buildCandidateMenus(menuData, DEFAULT_FILTERS) : initialCandidates);
           const initialPool = getAvailableCandidates(initialCandidates, {
-            historyIds: getRecentMealIds(savedHistory, menuData), skippedIds,
+            historyIds: getRecentMealIds(history, menuData), skippedIds,
           });
-          const savedProfile = api.getProfile();
           setMenus(menuData);
-          setHistory(savedHistory);
-          setProfile(savedProfile);
           const initial = initialPool.find((menu) => menu.id === previousPick?.id) || pickRecommendation(initialPool, filters);
           setFeatured(initial);
           if (initial) setRecentIds([initial.id]);
@@ -1140,7 +1176,7 @@ import {
       return () => {
         isMounted = false;
       };
-    }, []);
+    }, [waitingForAccount]);
 
     React.useEffect(() => {
       if (view !== "pick") setOutgoingPhoto(null);
@@ -1191,10 +1227,11 @@ import {
           </button>
         </header>
 
-        {undoChange && (
+        {!isProfileOpen && !selectedMenu && <SyncNotice sync={sync} />}
+        {canUndo && (
           <aside className="undo-notice" aria-label="기록 변경 되돌리기">
             <span role="status">{undoChange.message}</span>
-            <button className="text-btn" onClick={undoHistoryChange}><Undo2 size={16} aria-hidden="true" />되돌리기</button>
+            <button className="text-btn" disabled={sync.blocked} onClick={undoHistoryChange}><Undo2 size={16} aria-hidden="true" />되돌리기</button>
             <button className="icon-button" aria-label="되돌리기 안내 닫기" title="닫기" onClick={() => setUndoChange(null)}><X size={18} aria-hidden="true" /></button>
           </aside>
         )}
@@ -1237,11 +1274,11 @@ import {
                           <MapPin size={19} />{isFindingNearby ? "위치 확인 중" : "근처 식당 찾기"}
                         </button>
                       ) : (
-                        <button className="btn btn-primary" onClick={() => decideMenu()}>
+                        <button className="btn btn-primary" disabled={sync.blocked} onClick={() => decideMenu()}>
                           <Check size={20} />이걸로 결정!
                         </button>
                       )}
-                      <button className="btn reroll-button" onClick={() => recommend(candidates, { reroll: true })} aria-label="다른 메뉴 돌리기">
+                      <button className="btn reroll-button" disabled={sync.saving} onClick={() => recommend(candidates, { reroll: true })} aria-label="다른 메뉴 돌리기">
                         <RefreshCw key={featured.id} size={18} aria-hidden="true" />다른 메뉴
                       </button>
                     </div>
@@ -1289,6 +1326,7 @@ import {
                           <input
                             type="text"
                             value={restaurantName}
+                            maxLength={120}
                             placeholder="예: 회사 앞 김치찜집"
                             aria-label="오늘 먹을 식당 이름"
                             onChange={(event) => setRestaurantName(event.target.value)}
@@ -1296,7 +1334,7 @@ import {
                               if (event.key === "Enter" && !event.nativeEvent.isComposing) saveRestaurantChoice();
                             }}
                           />
-                          <button className="btn btn-accent btn-next-action" type="button" onClick={saveRestaurantChoice}>
+                          <button className="btn btn-accent btn-next-action" type="button" disabled={sync.blocked} onClick={saveRestaurantChoice}>
                             기록
                           </button>
                           <button className="btn" type="button" onClick={() => closeRestaurantPrompt()}>
@@ -1414,17 +1452,21 @@ import {
                     type="text"
                     list="menu-name-options"
                     value={manualMenuName}
+                    maxLength={120}
                     aria-label={selectedCalendarRecords.length ? "다른 메뉴를 드셨다면 메뉴 이름을 고쳐주세요" : "먹었던 메뉴 이름을 적어주세요"}
                     placeholder={selectedCalendarRecords.length ? "다른 걸 드셨으면 고쳐주세요" : "먹었던 메뉴 이름을 적어주세요"}
-                    onChange={(event) => setManualMenuName(event.target.value)}
+                    onChange={(event) => setMenuDraft({ text: event.target.value, version: selectedRecord?.version })}
                     onKeyDown={(event) => {
                       if (event.key === "Enter" && !event.nativeEvent.isComposing) saveManualHistory();
                     }}
                   />
-                  <button className="btn btn-primary" type="button" onClick={saveManualHistory}>
+                  <button className="btn btn-primary" type="button" disabled={sync.blocked || Boolean(staleDraft)} onClick={saveManualHistory}>
                     {selectedCalendarRecords.length ? "수정" : "추가"}
                   </button>
                 </div>
+                {staleDraft && (
+                  <p className="small" role="status">다른 기기에서 이 날짜의 기록을 바꿨어요. <button type="button" className="text-btn" onClick={() => setMenuDraft(null)}>최신 기록 불러오기</button></p>
+                )}
                 <datalist id="menu-name-options">
                   {menuNameOptions.map((menuName) => (
                     <option value={menuName} key={menuName} />
@@ -1432,17 +1474,19 @@ import {
                 </datalist>
                 {selectedCalendarRecords.length > 0 && (
                   <div className="record-delete-actions">
-                    {pendingDeleteDate === selectedCalendarDate ? (
+                    {pendingDeleteDate === deleteKey ? (
                       <React.Fragment>
                         <span>이 날짜의 기록을 삭제할까요?</span>
-                        <button className="text-btn" onClick={() => deleteHistory(selectedCalendarDate)}>삭제하기</button>
+                        <button className="text-btn" disabled={sync.blocked} onClick={() => deleteHistory(selectedCalendarDate)}>삭제하기</button>
                         <button className="text-btn" onClick={() => setPendingDeleteDate("")}>취소</button>
                       </React.Fragment>
-                    ) : <button className="text-btn" onClick={() => setPendingDeleteDate(selectedCalendarDate)}><Trash2 size={15} aria-hidden="true" />기록 삭제</button>}
+                    ) : <button className="text-btn" disabled={sync.blocked} onClick={() => setPendingDeleteDate(deleteKey)}><Trash2 size={15} aria-hidden="true" />기록 삭제</button>}
                   </div>
                 )}
               </section>
-              <p className="storage-note">이 브라우저에 저장돼요. 기기를 바꾸기 전 기록을 내려받아 주세요.</p>
+              <p className="storage-note">{uid
+                ? sync.status === "ready" ? "내 Google 계정으로 동기화돼요." : "연결된 계정의 최신 기록을 확인할 수 없어요."
+                : "이 브라우저에 저장돼요. 로그인하면 다른 기기에서도 기록을 볼 수 있어요."}</p>
             </aside>
           )}
         </div>
@@ -1468,9 +1512,10 @@ import {
           <ProfileModal
             profile={profile}
             account={account}
+            sync={sync}
             onToggleAccount={() => account.toggle({ id: featured?.id, filters, view })}
-            guestCount={guestCount}
-            onImport={importGuestMeals}
+            imports={imports}
+            onImport={importMeals}
             promptContext={profilePromptContext}
             onSave={saveProfile}
             onClose={closeProfileSettings}
@@ -1484,6 +1529,8 @@ import {
             hasActiveFilters={hasActiveFilters(filters)}
             onClose={() => setSelectedMenu(null)}
             onFeedback={handleFeedback}
+            saveBlocked={sync.blocked}
+            syncNotice={<SyncNotice sync={sync} />}
             onNearbySearch={() => { pickSpecificMenu(selectedMenu); findNearby(selectedMenu); }}
             isFindingNearby={isFindingNearby}
             nearbyStatus={nearbyStatus}

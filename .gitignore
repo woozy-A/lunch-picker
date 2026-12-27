@@ -4,6 +4,9 @@ dist/
 build/
 .env
 .env.local
+.firebase/
+firebase-debug*.log
+firestore-debug*.log
 assets/vendor/
 assets/review/
 assets/menu-reviewed/*.png

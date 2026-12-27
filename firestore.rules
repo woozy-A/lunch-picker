@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function text(value, limit) {
+      return value is string && value.size() <= limit;
+    }
+
+    function validVersion(data) {
+      return data.version is string && data.version.matches('[A-Za-z0-9]{20}')
+        && (resource == null || resource.data.version != data.version);
+    }
+
+    function validMeal(day, data) {
+      return day.matches('[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])')
+        && data.keys().hasOnly(['menuId', 'name', 'category', 'restaurantName',
+             'budgetMode', 'moodLabels', 'decidedAt', 'source', 'version'])
+        && validVersion(data)
+        && text(data.menuId, 180) && data.menuId.size() > 0
+        && text(data.name, 120) && data.name.size() > 0
+        && text(data.category, 24) && text(data.restaurantName, 120)
+        && text(data.budgetMode, 24)
+        && data.moodLabels is list && data.moodLabels.size() <= 13
+        && data.moodLabels.hasOnly(['직장인 단골', '시간 없음', '혼밥', '팀점심', '해장 필요',
+             '속 편하게', '매운 걸로', '국물 필요', '실패 금지', '미팅 전', '다이어트',
+             '입맛 깨우기', '비 오는 날', '수동 기록'])
+        && data.decidedAt is string
+        && data.decidedAt.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z')
+        && data.source in ['decision', 'manual', 'restaurant', 'guest-import', 'local-import'];
+    }
+
+    match /users/{uid} {
+      allow get, delete: if owner(uid);
+      allow create, update: if owner(uid)
+        && request.resource.data.keys().hasOnly(['nickname', 'version'])
+        && validVersion(request.resource.data)
+        && text(request.resource.data.nickname, 16);
+
+      match /meals/{day} {
+        allow read, delete: if owner(uid);
+        allow create, update: if owner(uid) && validMeal(day, request.resource.data);
+      }
+    }
+  }
+}

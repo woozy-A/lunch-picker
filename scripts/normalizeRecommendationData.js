@@ -15,7 +15,23 @@ const FAST_TAGS = new Set(["fast", "quick", "portable", "sandwich", "burger", "w
 // 법카는 가격대가 아니라 식사 맥락입니다. 저녁 메뉴가 추가돼도 규칙 파일이나 "법카" 키워드로 확장합니다.
 const COMPANY_CARD_MENUS = new Set(recommendationRules.companyCardMenus || []);
 
+// Optional chili sauce or seasoning alone does not make a dish a spicy lunch.
+const MILD_BY_DEFAULT = {
+  spiceLevel: 1,
+  spicy: false,
+  removeTags: ["spicy"],
+  removeKeywords: ["매콤", "매움", "매운맛"],
+  removeRecommended: ["spicy"],
+  removeSituationTags: ["매운 걸로"],
+};
 const MENU_OVERRIDES = {
+  비빔밥: MILD_BY_DEFAULT,
+  타코: MILD_BY_DEFAULT,
+  순대: { ...MILD_BY_DEFAULT, spiceLevel: 0 },
+  김치말이국수: MILD_BY_DEFAULT,
+  미고랭: MILD_BY_DEFAULT,
+  인도커리세트: MILD_BY_DEFAULT,
+  치킨티카마살라: MILD_BY_DEFAULT,
   라면: {
     removeAvoid: ["hangover"],
   },
@@ -88,7 +104,7 @@ function normalizeMenu(menu) {
 
   const budgetTag = deriveBudgetTag(menu);
   const walletTags = deriveWalletTags(menu, budgetTag);
-  const keywords = updateSet(menu.keywords);
+  const keywords = updateSet(menu.keywords, [], override.removeKeywords);
   if (walletTags.includes("법카")) keywords.add("법카");
 
   return {

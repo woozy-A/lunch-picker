@@ -68,6 +68,9 @@ assert(pickRecommendation(scoreSkewedCandidates, DEFAULT_FILTERS, { random: () =
 
 const spicyFilters = filters({ moods: ["spicy"] });
 const spicyCandidates = getCandidateMenus(menus, spicyFilters);
+for (const name of ["순대", "타코", "비빔밥", "미고랭", "김치말이국수", "치킨티카마살라", "인도커리세트"]) {
+  assert(!spicyCandidates.some((menu) => menu.name === name), `${name}: 기본 조리 기준 매운맛이 아닌 메뉴가 포함됐습니다.`);
+}
 const spicyTopIds = new Set(spicyCandidates.slice(0, 8).map((menu) => menu.id));
 for (let index = 0; index < 100; index += 1) {
   const random = () => (index + 0.5) / 100;

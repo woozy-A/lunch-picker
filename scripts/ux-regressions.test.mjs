@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import { test } from "node:test";
-import { getAvailableCandidates, getCandidateMenus } from "../src/recommendationEngine.mjs";
+import { getAvailableCandidates, getCandidateMenus, getSimilarMenus, pickRecommendation, getLunchWeight } from "../src/recommendationEngine.mjs";
 
 const source = fs.readFileSync(new URL("../src/mockApi.js", import.meta.url), "utf8")
   .replace('new URL("./data/menus.json", import.meta.url)', 'new URL("http://example.invalid/menus.json")');
@@ -21,6 +21,49 @@ function fixture() {
   return { api: window.LunchApp.api, store, failWrites: () => { failWrites = true; } };
 }
 const menu = { id: "kimchi", name: "김치찌개", category: "한식" };
+
+test("category, budget and classics allow every matching dish, even past rank eight", () => {
+  const menus = JSON.parse(fs.readFileSync(new URL("../src/data/menus.json", import.meta.url), "utf8"));
+  for (const preset of [{ categories: ["한식"] }, { budget: "월급 전" }, { moods: ["classic"] }]) {
+    const filters = { categories: [], moods: [], budget: "상관없음", ...preset };
+    const pool = getCandidateMenus(menus, filters);
+    assert.ok(pool.length > 8);
+    if (preset.moods) {
+      assert.equal(pool.length, 14);
+      assert.ok(pool.some((item) => item.name === "백반정식"));
+      assert.ok(pool.every((item) => [item.imageUrl, ...(item.imageUrls || []).map((entry) => entry.url)]
+        .some((url) => url?.startsWith("./assets/menu"))));
+    }
+    const total = pool.reduce((sum, item) => sum + getLunchWeight(item, filters), 0);
+    let cursor = 0;
+    for (const item of pool) {
+      const weight = getLunchWeight(item, filters);
+      const random = () => (cursor + weight / 2) / total;
+      assert.equal(pickRecommendation(pool, filters, { random }).id, item.id);
+      cursor += weight;
+    }
+  }
+});
+
+test("an empty budget intersection never silently relaxes a filter", () => {
+  assert.deepEqual(getCandidateMenus([{ ...menu, walletTags: ["월급 전"] }], {
+    categories: ["한식"], moods: ["classic"], budget: "법카",
+  }), []);
+});
+
+test("the two alternatives offer variety without reviving a recent or skipped choice", () => {
+  const menus = JSON.parse(fs.readFileSync(new URL("../src/data/menus.json", import.meta.url), "utf8"));
+  const pool = getCandidateMenus(menus, { categories: ["중식"], moods: ["spicy", "hangover"], budget: "상관없음" });
+  const pick = pool.find((item) => item.name === "짬뽕");
+  const choices = getSimilarMenus(pool, pick, new Set());
+  assert.equal(choices.length, 2);
+  assert.ok(choices.every((item) => item.id !== pick.id));
+  assert.ok(choices.some((item) => !item.name.includes("짬뽕")));
+  const [recent, skipped] = choices;
+  const next = getSimilarMenus(pool.filter((item) => item.id !== skipped.id), pick, new Set([recent.id]));
+  assert.equal(next.length, 2);
+  assert.ok(next.every((item) => ![pick.id, recent.id, skipped.id].includes(item.id)));
+});
 
 test("explicit rejections survive every repetition fallback", () => {
   const pool = [{ id: "a" }, { id: "b" }, { id: "c" }];

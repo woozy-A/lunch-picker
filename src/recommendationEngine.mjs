@@ -3,6 +3,11 @@ export const STRONG_MOOD_KEYS = ["spicy", "soup", "hangover", "noTime", "diet"];
 const FAST_TAGS = ["fast", "quick", "portable", "sandwich", "burger", "wrap", "kimbap"];
 const COLD_TAGS = ["cold", "cold-soup"];
 const PRICE_BUDGET_TAGS = ["가볍게", "평범하게", "오늘은 써도 됨"];
+// An optional collection, not a popularity score or a limit on the default draw.
+const CLASSICS = new Set([
+  "백반정식", "김치찌개", "편의점도시락", "제육볶음", "순두부찌개", "햄치즈샌드위치",
+  "순대국밥", "돈카츠정식", "된장찌개", "비빔밥", "김밥", "짜장면", "부대찌개", "칼국수",
+]);
 
 export function hasTag(menu, tags) {
   const menuTags = Array.isArray(menu?.tags) ? menu.tags : [];
@@ -90,6 +95,7 @@ export function matchesStrongMood(menu, mood) {
 function applyMoodFilters(menus, filters) {
   const activeMoods = filters.moods || [];
   const unblockedMenus = menus.filter((menu) => {
+    if (activeMoods.includes("classic") && !CLASSICS.has(menu.name)) return false;
     return !activeMoods.some((mood) => menu.blockedMoods?.includes(mood));
   });
 
@@ -139,8 +145,7 @@ export function getCandidateMenus(menus, filters, options = {}) {
     ? lunchMenus.filter((menu) => filters.categories.includes(menu.category))
     : lunchMenus;
   const budgetFiltered = categoryFiltered.filter((menu) => matchesBudgetFilter(menu, filters.budget));
-  const budgetBase = budgetFiltered.length ? budgetFiltered : categoryFiltered;
-  const pool = applyMoodFilters(budgetBase, filters);
+  const pool = applyMoodFilters(budgetFiltered, filters);
   const score = options.scoreMenu || ((menu) => scoreMenu(menu, filters));
 
   return pool
@@ -163,13 +168,13 @@ export function pickRecommendation(candidates, activeFilters, options = {}) {
   const eligible = candidates.filter(isLunchRecommendationEnabled);
   if (!eligible.length) return null;
   const random = options.random || Math.random;
-  const active = hasActiveFilters(activeFilters);
-  // Unfiltered picks still reach the entire eligible catalog, never a photo-based top pool.
-  const recommendationPool = active ? eligible.slice(0, 8) : eligible;
+  // Category, budget and collection already limit the pool. Only rank for a taste preference.
+  const ranked = activeFilters.moods.some((mood) => mood !== "classic");
+  const recommendationPool = ranked ? eligible.slice(0, 8) : eligible;
   const minScore = Math.min(...recommendationPool.map((menu) => menu.decisionScore || 0));
   const weightedMenus = recommendationPool.map((menu) => ({
     menu,
-    weight: (active ? Math.max(4, (menu.decisionScore || 0) - minScore + 12) : 1) * getLunchWeight(menu, activeFilters),
+    weight: (ranked ? Math.max(4, (menu.decisionScore || 0) - minScore + 12) : 1) * getLunchWeight(menu, activeFilters),
   }));
   const totalWeight = weightedMenus.reduce((sum, item) => sum + item.weight, 0);
   let cursor = random() * totalWeight;
@@ -179,4 +184,40 @@ export function pickRecommendation(candidates, activeFilters, options = {}) {
     if (cursor < 0) return item.menu;
   }
   return recommendationPool[recommendationPool.length - 1];
+}
+
+function countSharedValues(left = [], right = []) {
+  const rightValues = new Set(right);
+  return left.filter((value) => rightValues.has(value)).length;
+}
+
+function scoreSimilarMenu(menu, featuredMenu) {
+  const sharedTags = countSharedValues(menu.tags, featuredMenu.tags);
+  const sharedIngredients = countSharedValues(menu.ingredients, featuredMenu.ingredients);
+  let score = sharedTags * 18 + sharedIngredients * 10;
+
+  if (menu.category === featuredMenu.category) score += 26;
+  if ((menu.soupLevel > 0) === (featuredMenu.soupLevel > 0)) score += 22;
+  if (menu.soupLevel > 0 && isColdMenu(menu) === isColdMenu(featuredMenu)) score += 14;
+  if (menu.priceLevel === featuredMenu.priceLevel) score += 16;
+  if (menu.spicy === featuredMenu.spicy) score += 10;
+  if (menu.healthy === featuredMenu.healthy) score += 8;
+  if (menu.quick === featuredMenu.quick) score += 6;
+  if (menu.meat === featuredMenu.meat) score += 5;
+
+  return score + menu.baseLikes / 100;
+}
+
+export function getSimilarMenus(menus, featuredMenu, recent) {
+  if (!featuredMenu) return [];
+
+  const ranked = menus.filter((menu) => menu.id !== featuredMenu.id)
+    .map((menu) => ({ ...menu, similarScore: scoreSimilarMenu(menu, featuredMenu) }))
+    .sort((a, b) => Number(recent.has(a.id)) - Number(recent.has(b.id)) || b.similarScore - a.similarScore);
+
+  // Offer one close match and one different direction within the same filters.
+  const family = (menu) => menu.name.match(/짬뽕|짜장|국밥|우동|라멘|비빔밥|김밥|떡볶이|돈카츠|버거|피자|포케|샌드위치|샐러드|파스타|볶음밥|마요덮밥/)?.[0];
+  if (ranked.length < 3 || !family(ranked[0])) return ranked.slice(0, 2);
+  const other = ranked.find((menu) => family(menu) !== family(ranked[0]) && !recent.has(menu.id));
+  return [ranked[0], other || ranked[1]];
 }

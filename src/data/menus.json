@@ -589,7 +589,7 @@
     "healthy": true,
     "meat": false,
     "quick": false,
-    "spicy": true,
+    "spicy": false,
     "ingredients": [
       "나물",
       "밥",
@@ -603,7 +603,7 @@
     "rating": 4.7,
     "baseLikes": 389,
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Korean.food-Bibimbap-02.jpg/960px-Korean.food-Bibimbap-02.jpg",
-    "spiceLevel": 2,
+    "spiceLevel": 1,
     "soupLevel": 0,
     "heaviness": 1,
     "speed": 2,
@@ -614,7 +614,6 @@
     "hangoverFit": 1,
     "recommendedMoods": [
       "solo",
-      "spicy",
       "safe",
       "diet",
       "sleepy"
@@ -633,7 +632,6 @@
       "Korean lunch food"
     ],
     "keywords": [
-      "매콤",
       "가성비",
       "가벼움",
       "혼밥 좋음",
@@ -644,7 +642,6 @@
     ],
     "situation_tags": [
       "혼밥",
-      "매운 걸로",
       "실패 금지",
       "다이어트",
       "입맛 깨우기"
@@ -1580,7 +1577,7 @@
     ],
     "rating": 4.5,
     "baseLikes": 296,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Korean_cuisine-Ssambap-01.jpg/960px-Korean_cuisine-Ssambap-01.jpg",
+    "imageUrl": "./assets/menu-reviewed/ssambap-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 1,
@@ -1607,8 +1604,7 @@
     "imageSearchKeywords": [
       "쌈밥정식",
       "쌈밥정식 음식 사진",
-      "쌈밥정식 점심 메뉴",
-      "Korean lunch food"
+      "쌈밥정식 점심 메뉴"
     ],
     "keywords": [
       "가벼움",
@@ -1630,31 +1626,28 @@
       "다이어트"
     ],
     "budget_tag": "평범하게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Ssambap-01.jpg",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "Korean cuisine-Ssambap-01.jpg",
-    "imageAuthor": "ebifry",
-    "imageLicense": "CC BY 2.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "쌈밥정식 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "imageUrls": [
       {
-        "url": "./assets/menu-cache/kr-017-쌈밥정식/tpo7u3.jpg",
-        "sourceName": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Ssambap-01.jpg",
-        "title": "Korean cuisine-Ssambap-01.jpg",
-        "license": "CC BY 2.0",
-        "cachedFrom": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Korean_cuisine-Ssambap-01.jpg/960px-Korean_cuisine-Ssambap-01.jpg",
-        "cachedAt": "2026-06-06T06:32:37.705Z"
-      },
-      {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Korean_cuisine-Ssambap-01.jpg/960px-Korean_cuisine-Ssambap-01.jpg",
-        "sourceName": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Ssambap-01.jpg",
-        "title": "Korean cuisine-Ssambap-01.jpg"
+        "url": "./assets/menu-reviewed/ssambap-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "쌈밥정식 대표 이미지",
+        "license": "프로젝트 제작 이미지"
       }
     ],
     "walletTags": [
       "월급날"
-    ]
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "쌈과 쌈장, 구운 고기를 담은 한 상"
+    }
   },
   {
     "id": "kr-018",
@@ -6256,7 +6249,7 @@
     "healthy": false,
     "meat": true,
     "quick": true,
-    "spicy": true,
+    "spicy": false,
     "ingredients": [
       "또띠아",
       "고기",
@@ -6264,13 +6257,12 @@
     ],
     "tags": [
       "quick",
-      "spicy",
       "wrap"
     ],
     "rating": 4.4,
     "baseLikes": 244,
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg/960px-001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg",
-    "spiceLevel": 2,
+    "spiceLevel": 1,
     "soupLevel": 0,
     "heaviness": 1,
     "speed": 3,
@@ -6282,7 +6274,6 @@
     "recommendedMoods": [
       "noTime",
       "solo",
-      "spicy",
       "sleepy"
     ],
     "blockedMoods": [
@@ -6312,7 +6303,6 @@
     "situation_tags": [
       "시간 없음",
       "혼밥",
-      "매운 걸로",
       "실패 금지"
     ],
     "budget_tag": "가볍게",
@@ -6673,7 +6663,7 @@
     ],
     "rating": 4.3,
     "baseLikes": 224,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/BK_Ham_and_Cheese_Sandwich.JPG/960px-BK_Ham_and_Cheese_Sandwich.JPG",
+    "imageUrl": "./assets/menu-reviewed/ham-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 1,
@@ -6701,8 +6691,7 @@
     "imageSearchKeywords": [
       "햄치즈샌드위치",
       "햄치즈샌드위치 음식 사진",
-      "햄치즈샌드위치 점심 메뉴",
-      "western lunch plate"
+      "햄치즈샌드위치 점심 메뉴"
     ],
     "keywords": [
       "빠름",
@@ -6722,14 +6711,28 @@
       "미팅 전"
     ],
     "budget_tag": "가볍게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:BK_Ham_and_Cheese_Sandwich.JPG",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "BK Ham and Cheese Sandwich.JPG",
-    "imageAuthor": "Jerem43",
-    "imageLicense": "CC BY-SA 3.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "햄치즈샌드위치 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급 전"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/ham-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "햄치즈샌드위치 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "햄과 치즈, 채소가 보이는 샌드위치 단면"
+    }
   },
   {
     "id": "bs-001",
@@ -6950,7 +6953,7 @@
     "rating": 4.4,
     "baseLikes": 244,
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Korean.food-Sundae-01.jpg/960px-Korean.food-Sundae-01.jpg",
-    "spiceLevel": 2,
+    "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 2,
     "speed": 3,
@@ -6962,7 +6965,6 @@
     "recommendedMoods": [
       "noTime",
       "solo",
-      "spicy",
       "sleepy"
     ],
     "blockedMoods": [
@@ -6981,7 +6983,6 @@
       "Korean street food lunch"
     ],
     "keywords": [
-      "매콤",
       "빠름",
       "가성비",
       "든든함",
@@ -6992,7 +6993,6 @@
     "situation_tags": [
       "시간 없음",
       "혼밥",
-      "매운 걸로",
       "입맛 깨우기"
     ],
     "budget_tag": "가볍게",
@@ -8243,7 +8243,7 @@
     "healthy": false,
     "meat": false,
     "quick": true,
-    "spicy": true,
+    "spicy": false,
     "ingredients": [
       "면",
       "채소",
@@ -8251,13 +8251,12 @@
     ],
     "tags": [
       "noodle",
-      "quick",
-      "spicy"
+      "quick"
     ],
     "rating": 4.4,
     "baseLikes": 244,
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Mie_Goreng_in_Bali.jpg/960px-Mie_Goreng_in_Bali.jpg",
-    "spiceLevel": 2,
+    "spiceLevel": 1,
     "soupLevel": 0,
     "heaviness": 1,
     "speed": 3,
@@ -8269,7 +8268,6 @@
     "recommendedMoods": [
       "noTime",
       "solo",
-      "spicy",
       "safe",
       "sleepy",
       "rainy"
@@ -8299,7 +8297,6 @@
     "situation_tags": [
       "시간 없음",
       "혼밥",
-      "매운 걸로",
       "실패 금지"
     ],
     "budget_tag": "평범하게",
@@ -8582,7 +8579,7 @@
     "healthy": false,
     "meat": true,
     "quick": false,
-    "spicy": true,
+    "spicy": false,
     "ingredients": [
       "커리",
       "난",
@@ -8590,13 +8587,12 @@
     ],
     "tags": [
       "curry",
-      "set",
-      "spicy"
+      "set"
     ],
     "rating": 4.6,
     "baseLikes": 319,
     "imageUrl": "./assets/menu-reviewed/indian-curry-set-20261016.jpg",
-    "spiceLevel": 2,
+    "spiceLevel": 1,
     "soupLevel": 0,
     "heaviness": 2,
     "speed": 2,
@@ -8608,7 +8604,6 @@
     "recommendedMoods": [
       "solo",
       "team",
-      "spicy",
       "safe",
       "sleepy"
     ],
@@ -8635,7 +8630,6 @@
     "situation_tags": [
       "혼밥",
       "팀점심",
-      "매운 걸로",
       "실패 금지",
       "입맛 깨우기"
     ],
@@ -10222,7 +10216,7 @@
     ],
     "rating": 4.6,
     "baseLikes": 398,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Korean_soup-Sundae_gukbap-01.jpg/960px-Korean_soup-Sundae_gukbap-01.jpg",
+    "imageUrl": "./assets/menu-reviewed/sundae-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 2,
     "heaviness": 3,
@@ -10252,8 +10246,7 @@
     "imageSearchKeywords": [
       "순대국밥",
       "순대국밥 음식 사진",
-      "순대국밥 점심 메뉴",
-      "Korean lunch food"
+      "순대국밥 점심 메뉴"
     ],
     "keywords": [
       "국물",
@@ -10273,14 +10266,28 @@
       "비 오는 날"
     ],
     "budget_tag": "가볍게",
-    "imageSourceName": "Wikimedia Commons",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_soup-Sundae_gukbap-01.jpg",
-    "imageTitle": "Korean soup-Sundae gukbap-01.jpg",
-    "imageAuthor": "pcamp",
-    "imageLicense": "CC BY 2.0",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "순대국밥 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급 전"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/sundae-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "순대국밥 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "순대와 고기, 들깨가 보이는 국밥"
+    }
   },
   {
     "id": "kr-030",
@@ -14256,7 +14263,7 @@
     "healthy": false,
     "meat": true,
     "quick": false,
-    "spicy": true,
+    "spicy": false,
     "ingredients": [
       "닭고기",
       "커리",
@@ -14265,13 +14272,12 @@
     "tags": [
       "curry",
       "rice",
-      "meat",
-      "spicy"
+      "meat"
     ],
     "rating": 4.5,
     "baseLikes": 268,
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Chicken_tikka_masala.jpg/960px-Chicken_tikka_masala.jpg",
-    "spiceLevel": 2,
+    "spiceLevel": 1,
     "soupLevel": 0,
     "heaviness": 2,
     "speed": 2,
@@ -14282,7 +14288,6 @@
     "hangoverFit": 1,
     "recommendedMoods": [
       "solo",
-      "spicy",
       "sleepy"
     ],
     "blockedMoods": [
@@ -14301,7 +14306,6 @@
       "Asian lunch food"
     ],
     "keywords": [
-      "매콤",
       "든든함",
       "혼밥 좋음",
       "밥심"
@@ -14309,7 +14313,6 @@
     "avoidMoods": [],
     "situation_tags": [
       "혼밥",
-      "매운 걸로",
       "입맛 깨우기"
     ],
     "budget_tag": "평범하게",
@@ -15413,7 +15416,7 @@
     ],
     "rating": 4.2,
     "baseLikes": 310,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Convenience_Store_LunchBox_01.jpg/960px-Convenience_Store_LunchBox_01.jpg",
+    "imageUrl": "./assets/menu-reviewed/doshirak-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 2,
@@ -15440,8 +15443,7 @@
     "imageSearchKeywords": [
       "편의점도시락",
       "편의점도시락 음식 사진",
-      "편의점도시락 점심 메뉴",
-      "Korean lunch food"
+      "편의점도시락 점심 메뉴"
     ],
     "keywords": [
       "빠름",
@@ -15459,14 +15461,28 @@
       "미팅 전"
     ],
     "budget_tag": "가볍게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Convenience_Store_LunchBox_01.jpg",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "Convenience Store LunchBox 01.jpg",
-    "imageAuthor": "Korea.net / Korean Culture and Information Service (Jeon Han)",
-    "imageLicense": "CC BY-SA 2.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "편의점도시락 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급 전"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/doshirak-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "편의점도시락 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "밥과 반찬을 나눈 1인용 도시락"
+    }
   },
   {
     "id": "kr-041",
@@ -17024,7 +17040,7 @@
     "healthy": false,
     "meat": false,
     "quick": true,
-    "spicy": true,
+    "spicy": false,
     "ingredients": [
       "소면",
       "김치",
@@ -17032,13 +17048,12 @@
     ],
     "tags": [
       "noodle",
-      "cold-soup",
-      "spicy"
+      "cold-soup"
     ],
     "rating": 4.3,
     "baseLikes": 230,
     "imageUrl": "./assets/menu-reviewed/kimchi-noodles-20261016.jpg",
-    "spiceLevel": 2,
+    "spiceLevel": 1,
     "soupLevel": 2,
     "heaviness": 2,
     "speed": 3,
@@ -17051,7 +17066,6 @@
       "noTime",
       "hangover",
       "solo",
-      "spicy",
       "soup",
       "sleepy"
     ],
@@ -17077,7 +17091,6 @@
     "situation_tags": [
       "시간 없음",
       "혼밥",
-      "매운 걸로",
       "국물 필요",
       "입맛 깨우기",
       "비 오는 날"
@@ -17440,11 +17453,6 @@
     "walletTags": [
       "월급 전"
     ],
-    "lunchRecommendation": {
-      "enabled": true,
-      "weight": 0.25,
-      "reason": "단호박수프 단품보다 샌드위치와 스프 세트를 우선 제안."
-    },
     "imageUrls": [
       {
         "url": "./assets/menu-reviewed/pumpkin-20261227.jpg",
@@ -17458,6 +17466,11 @@
       "status": "approved",
       "reviewedAt": "2026-12-27",
       "reason": "조리된 단호박 수프 한 그릇"
+    },
+    "lunchRecommendation": {
+      "enabled": true,
+      "weight": 0.25,
+      "reason": "단호박수프 단품보다 샌드위치와 스프 세트를 우선 제안."
     }
   },
   {

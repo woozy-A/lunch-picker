@@ -36,9 +36,13 @@ jobs:
       - name: Validate menu data
         run: npm run check:data
 
+      - name: Test
+        run: npm test
+
       - name: Build
         env:
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
         run: npm run build
 
       - name: Upload Pages artifact

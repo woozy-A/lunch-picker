@@ -15,6 +15,7 @@ npm run dev
 
 ```bash
 npm run check:data
+npm test
 npm run build
 ```
 
@@ -25,6 +26,8 @@ npm run build
 `main` 브랜치에 푸시하면 `.github/workflows/deploy-pages.yml`이 `dist/`를 빌드해 GitHub Pages에 배포합니다. 저장소의 **Settings → Pages → Source**는 **GitHub Actions**로 설정해야 합니다.
 
 공개 주소: `https://woozy-a.github.io/lunch-picker/`
+
+[검색 등록과 방문·메뉴 통계 설정](docs/search-and-analytics.md): 사이트맵은 기본 제공하며, Google Analytics는 측정 ID 설정과 방문자 동의 전까지 꺼져 있습니다.
 
 ## 메뉴 사진 캐시
 

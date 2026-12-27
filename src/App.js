@@ -1,4 +1,5 @@
 import MenuPhoto from "./MenuPhoto.jsx";
+import { createLunchAnalytics } from "./analytics.mjs";
 import { RefreshCw, ChevronLeft, ChevronRight, Download, Check, MapPin, SlidersHorizontal, CircleUserRound, Soup, X, Undo2, Trash2, Ban, Info, RotateCcw, Flame, Leaf, UserRound, Utensils, Wallet, CookingPot, UsersRound } from "lucide-react";
 import {
   findRecordedMenu,
@@ -22,6 +23,7 @@ import {
 (function attachApp(global) {
   const app = (global.LunchApp = global.LunchApp || {});
   const { FilterModal, ResultList, DetailModal } = app;
+  const analytics = createLunchAnalytics(global, import.meta.env.PROD ? import.meta.env.VITE_GA_MEASUREMENT_ID : "");
 
   const DEFAULT_FILTERS = {
     categories: [],
@@ -525,6 +527,24 @@ import {
     );
   }
 
+  function AnalyticsChoice({ consent, onChoose }) {
+    const label = consent === "yes" ? "허용" : consent === "no" ? "거절" : "선택";
+    return (
+      <details key={label} className="analytics-choice" open={!consent}>
+        <summary>이용 통계 설정 · {label}</summary>
+        <p>
+          동의하면 Google Analytics 쿠키로 방문과 메뉴 추천·선택, 다시 뽑기, 적용한 조건, 근처 검색 버튼 사용을 집계해요.
+          닉네임, GPS 좌표, 식당 이름, 직접 쓴 기록은 보내지 않아요.
+          거절해도 모든 기능을 쓸 수 있고 여기서 언제든 바꿀 수 있어요.
+        </p>
+        <div className="button-row">
+          <button className="btn" type="button" onClick={() => onChoose(false)}>거절</button>
+          <button className="btn" type="button" onClick={() => onChoose(true)}>통계 허용</button>
+        </div>
+      </details>
+    );
+  }
+
   function App() {
     const [menus, setMenus] = React.useState([]);
     const [history, setHistory] = React.useState([]);
@@ -554,6 +574,7 @@ import {
     const [undoChange, setUndoChange] = React.useState(null);
     const [pendingDeleteDate, setPendingDeleteDate] = React.useState("");
     const [view, setView] = React.useState("pick");
+    const [consent, setConsent] = React.useState(analytics.readConsent);
     const resultRef = React.useRef(null);
     const currentMenuRef = React.useRef(null);
     currentMenuRef.current = featured?.id;
@@ -604,7 +625,7 @@ import {
       setManualMenuName("");
       setFeedbackVersion((version) => version + 1);
       setToast("");
-      return true;
+      return { previousRecord };
     }
 
     function undoHistoryChange() {
@@ -745,6 +766,7 @@ import {
 
     function findNearby(menu = featured) {
       if (!menu || isFindingNearby) return;
+      analytics.nearby(menu.id);
       const fallbackUrl = getMenuSearchUrl(menu);
 
       if (!global.navigator?.geolocation) {
@@ -814,6 +836,7 @@ import {
     }
 
     function recommend(nextCandidates = candidates, { nextFilters = filters, resetSkipped = false, rejected, reroll = false } = {}) {
+      if (reroll) analytics.reroll(featured?.id);
       const available = getAvailableCandidates(nextCandidates, {
         skippedIds: resetSkipped ? [] : rejected ? [...skippedIds, rejected.id] : skippedIds,
         recentIds,
@@ -834,7 +857,8 @@ import {
       setToast(rejected ? `오늘은 ${rejected.name} 제외` : "");
     }
 
-    function applyFilters(nextFilters = draftFilters, resetSkipped = false) {
+    function applyFilters(nextFilters = draftFilters, resetSkipped = false, source = "dialog") {
+      analytics.filters(getActiveLabels(nextFilters), resetSkipped ? "reset" : source);
       setFilters(nextFilters);
       setIsFilterOpen(false);
       recommend(getCandidateMenus(menus, nextFilters), { nextFilters, resetSkipped });
@@ -862,7 +886,7 @@ import {
         setIsFilterOpen(true);
         return;
       }
-      applyFilters(next);
+      applyFilters(next, false, "preset");
     }
 
     function editTaste() {
@@ -970,6 +994,9 @@ import {
         location: profile?.location || null,
       }), `${menu.name}, 오늘 점심으로 기록했어요.`);
       if (!saved) return;
+      if (consent === "yes") {
+        analytics.decide(menu.id, saved.previousRecord && recordedChoiceId(saved.previousRecord, menus));
+      }
       saveOptionalFeedback(menu.id, { verdict: "accepted" });
       if (selectedMenu?.id === menu.id) setSelectedMenu(null);
       if (featured?.id !== menu.id) pickSpecificMenu(menu);
@@ -1010,6 +1037,7 @@ import {
 
     function rejectMenu(menu = featured) {
       if (!menu) return;
+      analytics.reject(menu.id);
       saveOptionalFeedback(menu.id, { verdict: "rejected" });
       const nextSkippedIds = [menu.id, ...skippedIds.filter((id) => id !== menu.id)];
       setSkippedIds(nextSkippedIds);
@@ -1030,6 +1058,12 @@ import {
       rejectMenu(selectedMenu);
     }
 
+    React.useEffect(() => analytics.subscribe(setConsent), []);
+
+    React.useEffect(() => {
+      if (consent === "yes" && featured) analytics.shown(featured.id);
+    }, [featured, consent]);
+
     React.useEffect(() => {
       let isMounted = true;
 
@@ -1039,6 +1073,7 @@ import {
           if (!isMounted) return;
           const savedHistory = app.api.getLunchHistory?.() || [];
           const initialCandidates = getCandidateMenus(menuData, DEFAULT_FILTERS);
+          analytics.setCatalog(initialCandidates);
           const initialPool = getAvailableCandidates(initialCandidates, {
             historyIds: getRecentMealIds(savedHistory, menuData), skippedIds,
           });
@@ -1367,6 +1402,10 @@ import {
             </aside>
           )}
         </div>
+
+        {analytics.enabled && (
+          <AnalyticsChoice consent={consent} onChoose={(allowed) => setConsent(analytics.choose(allowed))} />
+        )}
 
         {isFilterOpen && (
           <FilterModal

@@ -50,6 +50,11 @@ svg { flex: none; vertical-align: middle; }
 }
 .site-credit strong { font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 .site-credit a:is(:hover, :focus-visible) { color: var(--accent); }
+.analytics-choice { max-width: 600px; margin: 24px auto 0; font-size: 14px; color: var(--muted); }
+.analytics-choice summary { cursor: pointer; width: fit-content; padding: 12px; margin-inline: auto; }
+.analytics-choice summary:focus-visible { outline: 3px solid #21826c; outline-offset: 2px; }
+.analytics-choice .button-row { justify-content: center; margin-top: 12px; }
+.analytics-choice .btn { min-width: 112px; color: var(--ink); }
 .btn, .text-btn, .icon-button, .calendar-nav, .close-btn, .profile-button, .preset-chip {
   display: inline-flex;
   align-items: center;

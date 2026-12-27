@@ -18,6 +18,7 @@
 }
 * { box-sizing: border-box; }
 body, h1, h2, h3, p, ol, ul, figure { margin: 0; }
+body { display: flex; flex-direction: column; min-height: 100svh; }
 h2 { font-size: 23px; }
 h3 { font-size: 17px; }
 ol, ul { padding: 0; list-style: none; }
@@ -36,7 +37,18 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 svg { flex: none; vertical-align: middle; }
 [hidden] { display: none !important; }
 .muted, .small, .storage-note { color: var(--muted); font-size: 14px; }
-.app-shell { max-width: 1136px; width: 90%; margin-inline: auto; padding-bottom: 48px; }
+.app-shell { max-width: 1136px; width: 90%; margin-inline: auto; }
+.site-credit { margin-top: auto; padding: 24px 0 16px; text-align: center; }
+.site-credit a {
+  display: inline-block;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.site-credit strong { font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.site-credit a:is(:hover, :focus-visible) { color: var(--accent); }
 .btn, .text-btn, .icon-button, .calendar-nav, .close-btn, .profile-button, .preset-chip {
   display: inline-flex;
   align-items: center;

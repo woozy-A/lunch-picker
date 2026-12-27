@@ -1,5 +1,5 @@
 import MenuPhoto from "./MenuPhoto.jsx";
-import { Shuffle, ChevronLeft, ChevronRight, Download, Check, MapPin, SlidersHorizontal, CircleUserRound, Soup, X, Undo2, Trash2, Ban, Info, RotateCcw, Flame, Leaf, UserRound, Utensils, Wallet, CookingPot, UsersRound } from "lucide-react";
+import { RefreshCw, ChevronLeft, ChevronRight, Download, Check, MapPin, SlidersHorizontal, CircleUserRound, Soup, X, Undo2, Trash2, Ban, Info, RotateCcw, Flame, Leaf, UserRound, Utensils, Wallet, CookingPot, UsersRound } from "lucide-react";
 import {
   getAvailableCandidates,
   getSimilarMenus,
@@ -531,6 +531,7 @@ import {
     const [draftFilters, setDraftFilters] = React.useState(DEFAULT_FILTERS);
     const [isFilterOpen, setIsFilterOpen] = React.useState(false);
     const [featured, setFeatured] = React.useState(null);
+    const [outgoingPhoto, setOutgoingPhoto] = React.useState(null);
     const [recentIds, setRecentIds] = React.useState([]);
     const [skippedIds, setSkippedIds] = React.useState(() => app.api.getSkippedMenuIds());
     const [selectedMenu, setSelectedMenu] = React.useState(null);
@@ -806,7 +807,7 @@ import {
       );
     }
 
-    function recommend(nextCandidates = candidates, { nextFilters = filters, resetSkipped = false, rejected } = {}) {
+    function recommend(nextCandidates = candidates, { nextFilters = filters, resetSkipped = false, rejected, reroll = false } = {}) {
       const available = getAvailableCandidates(nextCandidates, {
         skippedIds: resetSkipped ? [] : rejected ? [...skippedIds, rejected.id] : skippedIds,
         recentIds,
@@ -823,7 +824,7 @@ import {
         setToast("이 조건에 맞는 메뉴가 하나뿐이에요.");
         return;
       }
-      pickSpecificMenu(next);
+      pickSpecificMenu(next, reroll);
       setToast(rejected ? `오늘은 ${rejected.name} 제외` : "");
     }
 
@@ -945,13 +946,17 @@ import {
       setToast("점심 기록 파일을 내려받았습니다.");
     }
 
-    function pickSpecificMenu(menu) {
+    function pickSpecificMenu(menu, reroll = false) {
+      // The draw is final immediately. Only the old photo stays for the transition.
+      const previous = reroll && resultRef.current?.querySelector(".verdict-photo img");
+      const animate = previous?.naturalWidth && !global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setOutgoingPhoto(animate ? previous.currentSrc : null);
       setFeatured(menu);
       setRecentIds((ids) => [menu.id, ...ids.filter((id) => id !== menu.id)].slice(0, 18));
       closeRestaurantPrompt();
       setSelectedMenu(null);
       setToast("");
-      if (resultRef.current?.getBoundingClientRect().top < 0) {
+      if (!reroll && resultRef.current?.getBoundingClientRect().top < 0) {
         resultRef.current.scrollIntoView({ block: "start" });
       }
     }
@@ -1064,6 +1069,10 @@ import {
     }, []);
 
     React.useEffect(() => {
+      if (view !== "pick") setOutgoingPhoto(null);
+    }, [view]);
+
+    React.useEffect(() => {
       if (!toast) return undefined;
       const timer = window.setTimeout(() => setToast(""), 2400);
       return () => window.clearTimeout(timer);
@@ -1128,12 +1137,18 @@ import {
                 )}
               </section>
               {featured ? (
-                <section ref={resultRef} className="verdict" aria-label="오늘의 추천 메뉴">
-                  <MenuPhoto menu={featured} className="verdict-photo" eager onOpen={() => setSelectedMenu(featured)} />
+                <section ref={resultRef} className={`verdict${outgoingPhoto ? " is-rolling" : ""}`} aria-label="오늘의 추천 메뉴">
+                  <div className="photo-reel">
+                    <MenuPhoto menu={featured} className="verdict-photo" eager onOpen={() => setSelectedMenu(featured)} />
+                    {outgoingPhoto && (
+                      <img key={outgoingPhoto} className="outgoing-photo" src={outgoingPhoto} alt="" aria-hidden="true"
+                        onAnimationEnd={() => setOutgoingPhoto(null)} />
+                    )}
+                  </div>
                   <div className="verdict-copy">
                     <div className="verdict-label"><strong>{isFeaturedSaved ? "오늘의 점심" : "오늘의 픽"}</strong><span>{featured.category}</span></div>
                     <div aria-live="polite" aria-atomic="true" className="dish-text">
-                      <h1 className={getMenuNameSizeClass(featured.name)}>{featured.name}</h1>
+                      <h1 key={featured.id} className={getMenuNameSizeClass(featured.name)}>{featured.name}</h1>
                       <p>{getMenuCatchphrase(featured)}</p>
                     </div>
                     <div className="traits">
@@ -1149,7 +1164,9 @@ import {
                           <Check size={20} />이걸로 결정!
                         </button>
                       )}
-                      <button className="btn reroll-button" onClick={() => recommend()} aria-label="다른 메뉴 돌리기"><Shuffle size={18} />다른 메뉴</button>
+                      <button className="btn reroll-button" onClick={() => recommend(candidates, { reroll: true })} aria-label="다른 메뉴 돌리기">
+                        <RefreshCw key={featured.id} size={18} aria-hidden="true" />다른 메뉴
+                      </button>
                     </div>
                     <div className="secondary-actions">
                       {isFeaturedSaved ? (

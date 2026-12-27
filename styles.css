@@ -115,7 +115,39 @@ svg { flex: none; vertical-align: middle; }
 }
 .menu-photo figcaption a { color: inherit; text-decoration: none; display: block; padding: 5px 9px; }
 .menu-photo figcaption:not(:has(a)) { padding: 4px 8px; }
+.photo-reel { position: relative; overflow: hidden; border-radius: 8px; }
 .verdict-photo { width: 100%; aspect-ratio: 1.42; }
+.outgoing-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  pointer-events: none; display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-rolling { --roll-time: 460ms; --roll-ease: cubic-bezier(.3, .08, .12, 1); }
+  .is-rolling .outgoing-photo {
+    display: block;
+    animation: roll-out var(--roll-time) var(--roll-ease) both;
+  }
+  .is-rolling .verdict-photo {
+    border-radius: 0;
+    animation: roll-in var(--roll-time) var(--roll-ease) both;
+  }
+  .is-rolling .dish-text h1 { animation: roll-title var(--roll-time) ease-out both; }
+  .is-rolling .reroll-button svg { animation: turn-arrows var(--roll-time) ease-in-out; }
+}
+@keyframes roll-out {
+  to { transform: translateY(-100%); }
+}
+@keyframes roll-in {
+  from { transform: translateY(100%); }
+}
+@keyframes roll-title {
+  from { opacity: 0; transform: translateY(12px) rotateX(-36deg); }
+  75% { opacity: 1; transform: translateY(-1px); }
+  to { transform: none; }
+}
+@keyframes turn-arrows {
+  to { transform: rotate(360deg); }
+}
 .verdict-copy { min-width: 0; padding-right: 6%; }
 .verdict-label, .traits, .secondary-actions, .action-row { display: flex; align-items: center; }
 .verdict-label { gap: 14px; font-size: 15px; color: var(--muted); }

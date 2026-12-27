@@ -4013,5 +4013,83 @@
     "walletTags": [
       "월급날"
     ]
+  },
+  {
+    "id": 242,
+    "name": "전복죽",
+    "category": "한식",
+    "description": "참기름에 볶은 쌀을 푹 끓이고, 쫄깃한 전복과 김가루를 얹었어요.",
+    "situation_tags": [
+      "혼밥",
+      "속 편하게",
+      "미팅 전"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ]
+  },
+  {
+    "id": 243,
+    "name": "북엇국",
+    "category": "한식",
+    "description": "결대로 찢은 북어에 무와 달걀을 풀어 시원하게 끓인 맑은 국이에요.",
+    "situation_tags": [
+      "혼밥",
+      "속 편하게",
+      "해장 필요",
+      "국물 필요",
+      "시간 없음",
+      "비 오는 날"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ]
+  },
+  {
+    "id": 244,
+    "name": "카레우동",
+    "category": "일식",
+    "description": "두툼한 우동 면발 한 가닥마다 걸쭉한 카레 국물이 따라와요.",
+    "situation_tags": [
+      "혼밥",
+      "국물 필요",
+      "비 오는 날"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ]
+  },
+  {
+    "id": 245,
+    "name": "닭한마리",
+    "category": "한식",
+    "description": "감자와 대파를 넣고 닭을 한 냄비 가득 끓여요. 남은 육수엔 칼국수 사리가 잘 어울려요.",
+    "situation_tags": [
+      "팀점심",
+      "국물 필요",
+      "비 오는 날",
+      "해장 필요"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ]
+  },
+  {
+    "id": 246,
+    "name": "부타동",
+    "category": "일식",
+    "description": "불에 구운 돼지고기를 밥 위에 겹겹이 얹었어요. 밥알에 간장 양념이 쏙 배어 있어요.",
+    "situation_tags": [
+      "혼밥",
+      "실패 금지"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ]
   }
 ]

@@ -24,7 +24,7 @@
     ],
     "rating": 4.7,
     "baseLikes": 348,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Korean_stew-Kimchi_jjigae-01.jpg/960px-Korean_stew-Kimchi_jjigae-01.jpg",
+    "imageUrl": "./assets/menu-reviewed/kimchi-20261227.jpg",
     "spiceLevel": 1,
     "soupLevel": 2,
     "heaviness": 2,
@@ -50,8 +50,7 @@
     "imageSearchKeywords": [
       "김치찌개",
       "김치찌개 음식 사진",
-      "김치찌개 점심 메뉴",
-      "Korean lunch food"
+      "김치찌개 점심 메뉴"
     ],
     "keywords": [
       "국물",
@@ -71,31 +70,28 @@
       "비 오는 날"
     ],
     "budget_tag": "가볍게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_stew-Kimchi_jjigae-01.jpg",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "Korean stew-Kimchi jjigae-01.jpg",
-    "imageAuthor": "by miyagawa",
-    "imageLicense": "CC BY-SA 2.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "김치찌개 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "imageUrls": [
       {
-        "url": "./assets/menu-cache/kr-001-김치찌개/7s1nsn.jpg",
-        "sourceName": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_stew-Kimchi_jjigae-01.jpg",
-        "title": "Korean stew-Kimchi jjigae-01.jpg",
-        "license": "CC BY-SA 2.0",
-        "cachedFrom": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Korean_stew-Kimchi_jjigae-01.jpg/960px-Korean_stew-Kimchi_jjigae-01.jpg",
-        "cachedAt": "2026-06-06T06:32:26.079Z"
-      },
-      {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Korean_stew-Kimchi_jjigae-01.jpg/960px-Korean_stew-Kimchi_jjigae-01.jpg",
-        "sourceName": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_stew-Kimchi_jjigae-01.jpg",
-        "title": "Korean stew-Kimchi jjigae-01.jpg"
+        "url": "./assets/menu-reviewed/kimchi-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "김치찌개 대표 이미지",
+        "license": "프로젝트 제작 이미지"
       }
     ],
     "walletTags": [
       "월급 전"
-    ]
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "김치와 돼지고기, 두부가 든 붉은 찌개"
+    }
   },
   {
     "id": "kr-002",
@@ -122,7 +118,7 @@
     ],
     "rating": 4.5,
     "baseLikes": 302,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Korean_cuisine-Doenjang_jjigae_and_banchan.jpg/960px-Korean_cuisine-Doenjang_jjigae_and_banchan.jpg",
+    "imageUrl": "./assets/menu-reviewed/doenjang-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 2,
     "heaviness": 2,
@@ -149,8 +145,7 @@
     "imageSearchKeywords": [
       "된장찌개",
       "된장찌개 음식 사진",
-      "된장찌개 점심 메뉴",
-      "Korean lunch food"
+      "된장찌개 점심 메뉴"
     ],
     "keywords": [
       "국물",
@@ -171,31 +166,28 @@
       "비 오는 날"
     ],
     "budget_tag": "가볍게",
-    "imageSourceName": "Wikimedia Commons",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Doenjang_jjigae_and_banchan.jpg",
-    "imageTitle": "Korean cuisine-Doenjang jjigae and banchan.jpg",
-    "imageAuthor": "egg (Hong, Yun Seon)",
-    "imageLicense": "CC BY 2.0",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "된장찌개 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "imageUrls": [
       {
-        "url": "./assets/menu-cache/kr-002-된장찌개/kby7pp.jpg",
-        "sourceName": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Doenjang_jjigae_and_banchan.jpg",
-        "title": "Korean cuisine-Doenjang jjigae and banchan.jpg",
-        "license": "CC BY 2.0",
-        "cachedFrom": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Korean_cuisine-Doenjang_jjigae_and_banchan.jpg/960px-Korean_cuisine-Doenjang_jjigae_and_banchan.jpg",
-        "cachedAt": "2026-06-06T06:32:27.073Z"
-      },
-      {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Korean_cuisine-Doenjang_jjigae_and_banchan.jpg/960px-Korean_cuisine-Doenjang_jjigae_and_banchan.jpg",
-        "sourceName": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Doenjang_jjigae_and_banchan.jpg",
-        "title": "Korean cuisine-Doenjang jjigae and banchan.jpg"
+        "url": "./assets/menu-reviewed/doenjang-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "된장찌개 대표 이미지",
+        "license": "프로젝트 제작 이미지"
       }
     ],
     "walletTags": [
       "월급 전"
-    ]
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "애호박과 두부가 담긴 구수한 된장 국물"
+    }
   },
   {
     "id": "kr-003",
@@ -421,7 +413,7 @@
     ],
     "rating": 4.8,
     "baseLikes": 482,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Pork_bulgogi.jpg/960px-Pork_bulgogi.jpg",
+    "imageUrl": "./assets/menu-reviewed/jeyuk-20261227.jpg",
     "spiceLevel": 2,
     "soupLevel": 0,
     "heaviness": 2,
@@ -449,8 +441,7 @@
     "imageSearchKeywords": [
       "제육볶음",
       "제육볶음 음식 사진",
-      "제육볶음 점심 메뉴",
-      "Korean lunch food"
+      "제육볶음 점심 메뉴"
     ],
     "keywords": [
       "매콤",
@@ -468,31 +459,28 @@
       "입맛 깨우기"
     ],
     "budget_tag": "가볍게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Pork_bulgogi.jpg",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "Pork bulgogi.jpg",
-    "imageAuthor": "Chloe Lim",
-    "imageLicense": "CC BY 2.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "제육볶음 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "imageUrls": [
       {
-        "url": "./assets/menu-cache/kr-005-제육볶음/h2gk30.jpg",
-        "sourceName": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pork_bulgogi.jpg",
-        "title": "Pork bulgogi.jpg",
-        "license": "CC BY 2.0",
-        "cachedFrom": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Pork_bulgogi.jpg/960px-Pork_bulgogi.jpg",
-        "cachedAt": "2026-06-06T06:32:29.508Z"
-      },
-      {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Pork_bulgogi.jpg/960px-Pork_bulgogi.jpg",
-        "sourceName": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pork_bulgogi.jpg",
-        "title": "Pork bulgogi.jpg"
+        "url": "./assets/menu-reviewed/jeyuk-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "제육볶음 대표 이미지",
+        "license": "프로젝트 제작 이미지"
       }
     ],
     "walletTags": [
       "월급 전"
-    ]
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "붉은 양념이 밴 돼지고기와 쌈 채소"
+    }
   },
   {
     "id": "kr-006",
@@ -1992,7 +1980,7 @@
     ],
     "rating": 4.5,
     "baseLikes": 284,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Korean.cuisine-Tteokgalbi-01.jpg",
+    "imageUrl": "./assets/menu-reviewed/tteokgalbi-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 2,
@@ -2019,8 +2007,7 @@
     "imageSearchKeywords": [
       "떡갈비정식",
       "떡갈비정식 음식 사진",
-      "떡갈비정식 점심 메뉴",
-      "Korean lunch food"
+      "떡갈비정식 점심 메뉴"
     ],
     "keywords": [
       "든든함",
@@ -2036,31 +2023,28 @@
       "미팅 전"
     ],
     "budget_tag": "평범하게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Tteokgalbi-01.jpg",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "Korean.cuisine-Tteokgalbi-01.jpg",
-    "imageAuthor": "by Rhett Sutphin",
-    "imageLicense": "CC BY 2.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "떡갈비정식 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "imageUrls": [
       {
-        "url": "./assets/menu-cache/kr-021-떡갈비정식/r074fl.jpg",
-        "sourceName": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Tteokgalbi-01.jpg",
-        "title": "Korean.cuisine-Tteokgalbi-01.jpg",
-        "license": "CC BY 2.0",
-        "cachedFrom": "https://upload.wikimedia.org/wikipedia/commons/7/71/Korean.cuisine-Tteokgalbi-01.jpg",
-        "cachedAt": "2026-06-06T06:33:03.242Z"
-      },
-      {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Korean.cuisine-Tteokgalbi-01.jpg",
-        "sourceName": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Tteokgalbi-01.jpg",
-        "title": "Korean.cuisine-Tteokgalbi-01.jpg"
+        "url": "./assets/menu-reviewed/tteokgalbi-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "떡갈비정식 대표 이미지",
+        "license": "프로젝트 제작 이미지"
       }
     ],
     "walletTags": [
       "월급날"
-    ]
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "구운 떡갈비 두 장과 밥, 반찬"
+    }
   },
   {
     "id": "kr-022",
@@ -2275,7 +2259,7 @@
     ],
     "rating": 4.6,
     "baseLikes": 315,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Korean_cuisine-Doenjang_jjigae_and_banchan.jpg/960px-Korean_cuisine-Doenjang_jjigae_and_banchan.jpg",
+    "imageUrl": "./assets/menu-reviewed/chadol-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 2,
@@ -2302,8 +2286,7 @@
     "imageSearchKeywords": [
       "차돌된장밥",
       "차돌된장밥 음식 사진",
-      "차돌된장밥 점심 메뉴",
-      "Korean lunch food"
+      "차돌된장밥 점심 메뉴"
     ],
     "keywords": [
       "든든함",
@@ -2319,15 +2302,29 @@
       "미팅 전"
     ],
     "budget_tag": "평범하게",
-    "imageSourceName": "Wikimedia Commons",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Doenjang_jjigae_and_banchan.jpg",
-    "imageTitle": "Korean cuisine-Doenjang jjigae and banchan.jpg",
-    "imageAuthor": "egg (Hong, Yun Seon)",
-    "imageLicense": "CC BY 2.0",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "차돌된장밥 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "imageBorrowedFrom": "된장찌개",
     "walletTags": [
       "월급날"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/chadol-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "차돌된장밥 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "밥알과 차돌박이가 보이는 뚝배기"
+    }
   },
   {
     "id": "cn-001",
@@ -4327,7 +4324,7 @@
     ],
     "rating": 4.7,
     "baseLikes": 392,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Japanese_set_meal_with_tonkatsu.jpg",
+    "imageUrl": "./assets/menu-reviewed/tonkatsu-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 3,
@@ -4354,8 +4351,7 @@
     "imageSearchKeywords": [
       "돈카츠정식",
       "돈카츠정식 음식 사진",
-      "돈카츠정식 점심 메뉴",
-      "Japanese lunch food"
+      "돈카츠정식 점심 메뉴"
     ],
     "keywords": [
       "빠름",
@@ -4373,14 +4369,28 @@
       "실패 금지"
     ],
     "budget_tag": "평범하게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Japanese_set_meal_with_tonkatsu.jpg",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "Japanese set meal with tonkatsu.jpg",
-    "imageAuthor": "Betsylavolette",
-    "imageLicense": "CC BY-SA 4.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "돈카츠정식 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급날"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/tonkatsu-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "돈카츠정식 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "단면이 보이는 돈카츠와 채 썬 양배추"
+    }
   },
   {
     "id": "jp-010",
@@ -5135,7 +5145,7 @@
     ],
     "rating": 4.4,
     "baseLikes": 228,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Bowl_of_mushroom_and_scallion_risotto.jpg/960px-Bowl_of_mushroom_and_scallion_risotto.jpg",
+    "imageUrl": "./assets/menu-reviewed/risotto-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 2,
@@ -5162,8 +5172,7 @@
     "imageSearchKeywords": [
       "리조또",
       "리조또 음식 사진",
-      "리조또 점심 메뉴",
-      "western lunch plate"
+      "리조또 점심 메뉴"
     ],
     "keywords": [
       "크리미함",
@@ -5178,14 +5187,28 @@
       "미팅 전"
     ],
     "budget_tag": "평범하게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Bowl_of_mushroom_and_scallion_risotto.jpg",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "Bowl of mushroom and scallion risotto.jpg",
-    "imageAuthor": "Elfer at English Wikipedia",
-    "imageLicense": "CC BY-SA 3.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "리조또 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급날"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/risotto-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "리조또 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "크림과 쌀알이 드러나는 리조또"
+    }
   },
   {
     "id": "ws-006",
@@ -7291,7 +7314,7 @@
     ],
     "rating": 4.5,
     "baseLikes": 337,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/2014_%EB%86%8D%EC%8B%AC_%EC%8B%A0%EB%9D%BC%EB%A9%B4.jpg/960px-2014_%EB%86%8D%EC%8B%AC_%EC%8B%A0%EB%9D%BC%EB%A9%B4.jpg",
+    "imageUrl": "./assets/menu-reviewed/ramyeon-20261227.jpg",
     "spiceLevel": 1,
     "soupLevel": 2,
     "heaviness": 2,
@@ -7317,8 +7340,7 @@
     "imageSearchKeywords": [
       "라면",
       "라면 음식 사진",
-      "라면 점심 메뉴",
-      "Korean street food lunch"
+      "라면 점심 메뉴"
     ],
     "keywords": [
       "국물",
@@ -7335,14 +7357,28 @@
       "비 오는 날"
     ],
     "budget_tag": "가볍게",
-    "imageSourceName": "Wikimedia Commons",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:2014_%EB%86%8D%EC%8B%AC_%EC%8B%A0%EB%9D%BC%EB%A9%B4.jpg",
-    "imageTitle": "2014 농심 신라면.jpg",
-    "imageAuthor": "Beboldtlsfkaus",
-    "imageLicense": "CC BY-SA 4.0",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "라면 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급 전"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/ramyeon-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "라면 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "달걀과 꼬불꼬불한 면이 담긴 양은 냄비"
+    }
   },
   {
     "id": "bs-008",
@@ -9439,7 +9475,7 @@
     ],
     "rating": 4.4,
     "baseLikes": 241,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Vegetable_Dolsot_Bibimbap_-_unmixed_-_Goshen_%284844719173%29.jpg/960px-Vegetable_Dolsot_Bibimbap_-_unmixed_-_Goshen_%284844719173%29.jpg",
+    "imageUrl": "./assets/menu-reviewed/veg-20261227.jpg",
     "spiceLevel": 1,
     "soupLevel": 0,
     "heaviness": 1,
@@ -9465,8 +9501,7 @@
     "imageSearchKeywords": [
       "채소비빔밥",
       "채소비빔밥 음식 사진",
-      "채소비빔밥 점심 메뉴",
-      "healthy lunch bowl"
+      "채소비빔밥 점심 메뉴"
     ],
     "keywords": [
       "매콤",
@@ -9487,14 +9522,28 @@
       "입맛 깨우기"
     ],
     "budget_tag": "가볍게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Vegetable_Dolsot_Bibimbap_-_unmixed_-_Goshen_(4844719173).jpg",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "Vegetable Dolsot Bibimbap - unmixed - Goshen (4844719173).jpg",
-    "imageAuthor": "Alpha from Melbourne, Australia",
-    "imageLicense": "CC BY-SA 2.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "채소비빔밥 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급 전"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/veg-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "채소비빔밥 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "색색의 나물과 고추장을 올린 밥"
+    }
   },
   {
     "id": "hl-009",
@@ -9795,7 +9844,7 @@
     ],
     "rating": 4.5,
     "baseLikes": 430,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Korean.cuisine-baekban-01.jpg/960px-Korean.cuisine-baekban-01.jpg",
+    "imageUrl": "./assets/menu-reviewed/baekban-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 1,
     "heaviness": 2,
@@ -9821,8 +9870,7 @@
     "imageSearchKeywords": [
       "백반정식",
       "백반정식 음식 사진",
-      "백반정식 점심 메뉴",
-      "Korean lunch food"
+      "백반정식 점심 메뉴"
     ],
     "keywords": [
       "가성비",
@@ -9842,14 +9890,28 @@
       "미팅 전"
     ],
     "budget_tag": "가볍게",
-    "imageSourceName": "Wikimedia Commons",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-baekban-01.jpg",
-    "imageTitle": "Korean.cuisine-baekban-01.jpg",
-    "imageAuthor": "by LWY",
-    "imageLicense": "CC BY 2.0",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "백반정식 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급 전"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/baekban-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "백반정식 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "생선구이와 여러 반찬을 곁들인 한 상"
+    }
   },
   {
     "id": "kr-026",
@@ -11009,7 +11071,7 @@
     ],
     "rating": 4.4,
     "baseLikes": 242,
-    "imageUrl": "./assets/menu/wooreong-ssambap.jpg",
+    "imageUrl": "./assets/menu-reviewed/ssam-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 1,
@@ -11035,8 +11097,7 @@
     "imageSearchKeywords": [
       "우렁쌈밥",
       "우렁쌈밥 음식 사진",
-      "우렁쌈밥 점심 메뉴",
-      "Korean lunch food"
+      "우렁쌈밥 점심 메뉴"
     ],
     "keywords": [
       "쌈밥",
@@ -11056,14 +11117,28 @@
       "다이어트"
     ],
     "budget_tag": "평범하게",
-    "imageSourceUrl": "https://pam3079.tistory.com/286",
-    "imageSourceName": "Tistory",
-    "imageTitle": "우렁쌈밥",
-    "imageAuthor": "Tistory",
-    "imageLicense": "External food photo",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "우렁쌈밥 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급날"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/ssam-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "우렁쌈밥 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "쌈 채소와 우렁강된장, 고기 한 상"
+    }
   },
   {
     "id": "cn-015",
@@ -11273,7 +11348,7 @@
     ],
     "rating": 4.4,
     "baseLikes": 226,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Crispy_Rice_Cakes_in_Chinese-style_Seafood_Stir-fry_-_Horoki_%28924521466%29.jpg/960px-Crispy_Rice_Cakes_in_Chinese-style_Seafood_Stir-fry_-_Horoki_%28924521466%29.jpg",
+    "imageUrl": "./assets/menu-reviewed/japtang-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 2,
@@ -11301,8 +11376,7 @@
     "imageSearchKeywords": [
       "잡탕밥",
       "잡탕밥 음식 사진",
-      "잡탕밥 점심 메뉴",
-      "Korean Chinese food lunch"
+      "잡탕밥 점심 메뉴"
     ],
     "keywords": [
       "국물",
@@ -11322,14 +11396,28 @@
       "비 오는 날"
     ],
     "budget_tag": "평범하게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Crispy_Rice_Cakes_in_Chinese-style_Seafood_Stir-fry_-_Horoki_(924521466).jpg",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "Crispy Rice Cakes in Chinese-style Seafood Stir-fry - Horoki (924521466).jpg",
-    "imageAuthor": "Alpha from Melbourne, Australia",
-    "imageLicense": "CC BY-SA 2.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "잡탕밥 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급날"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/japtang-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "잡탕밥 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "밥 옆에 걸쭉한 해물 소스"
+    }
   },
   {
     "id": "cn-018",
@@ -12685,7 +12773,7 @@
     ],
     "rating": 4.4,
     "baseLikes": 286,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Burger_King_Double_Bacon_Cheeseburger_%2830596371113%29.jpg/960px-Burger_King_Double_Bacon_Cheeseburger_%2830596371113%29.jpg",
+    "imageUrl": "./assets/menu-reviewed/double-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 3,
@@ -12712,8 +12800,7 @@
     "imageSearchKeywords": [
       "더블치즈버거",
       "더블치즈버거 음식 사진",
-      "더블치즈버거 점심 메뉴",
-      "western lunch plate"
+      "더블치즈버거 점심 메뉴"
     ],
     "keywords": [
       "빠름",
@@ -12726,14 +12813,28 @@
       "혼밥"
     ],
     "budget_tag": "평범하게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Burger_King_Double_Bacon_Cheeseburger_(30596371113).jpg",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "Burger King Double Bacon Cheeseburger (30596371113).jpg",
-    "imageAuthor": "Willis Lam",
-    "imageLicense": "CC BY-SA 2.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "더블치즈버거 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급날"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/double-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "더블치즈버거 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "치즈와 패티 두 장의 단면"
+    }
   },
   {
     "id": "ff-015",
@@ -13574,7 +13675,7 @@
     ],
     "rating": 4.5,
     "baseLikes": 330,
-    "imageUrl": "./assets/menu/gukmul-tteokbokki.jpg",
+    "imageUrl": "./assets/menu-reviewed/tteok-20261227.jpg",
     "spiceLevel": 3,
     "soupLevel": 2,
     "heaviness": 2,
@@ -13603,8 +13704,7 @@
     "imageSearchKeywords": [
       "국물떡볶이",
       "국물떡볶이 음식 사진",
-      "국물떡볶이 점심 메뉴",
-      "Korean street food lunch"
+      "국물떡볶이 점심 메뉴"
     ],
     "keywords": [
       "매콤",
@@ -13624,14 +13724,28 @@
       "비 오는 날"
     ],
     "budget_tag": "가볍게",
-    "imageSourceName": "Cookpick",
-    "imageSourceUrl": "https://cookpick.kr/gukmul-tteokbokki-recipe/",
-    "imageTitle": "국물떡볶이",
-    "imageAuthor": "Cookpick",
-    "imageLicense": "External food photo",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "국물떡볶이 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급 전"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/tteok-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "국물떡볶이 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "붉은 국물 속의 떡과 어묵"
+    }
   },
   {
     "id": "as-013",
@@ -14585,7 +14699,7 @@
     ],
     "rating": 4.3,
     "baseLikes": 226,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Open_faced_tuna_sandwich_with_cherry_tomato_and_guacamole_spread.jpg/960px-Open_faced_tuna_sandwich_with_cherry_tomato_and_guacamole_spread.jpg",
+    "imageUrl": "./assets/menu-reviewed/tuna-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 1,
@@ -14613,8 +14727,7 @@
     "imageSearchKeywords": [
       "통밀참치샌드위치",
       "통밀참치샌드위치 음식 사진",
-      "통밀참치샌드위치 점심 메뉴",
-      "healthy lunch bowl"
+      "통밀참치샌드위치 점심 메뉴"
     ],
     "keywords": [
       "빠름",
@@ -14636,14 +14749,28 @@
       "다이어트"
     ],
     "budget_tag": "가볍게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Open_faced_tuna_sandwich_with_cherry_tomato_and_guacamole_spread.jpg",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "Open faced tuna sandwich with cherry tomato and guacamole spread.jpg",
-    "imageAuthor": "stef yau",
-    "imageLicense": "CC BY 2.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "통밀참치샌드위치 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급 전"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/tuna-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "통밀참치샌드위치 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "통밀빵 사이에 보이는 참치 속"
+    }
   },
   {
     "id": "lb-001",
@@ -14671,7 +14798,7 @@
     ],
     "rating": 4.6,
     "baseLikes": 410,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Crispy_kara-age_don_-_Goemon_Ramen_Bar_2023-08-16.jpg/960px-Crispy_kara-age_don_-_Goemon_Ramen_Bar_2023-08-16.jpg",
+    "imageUrl": "./assets/menu-reviewed/mayo-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 2,
@@ -14698,8 +14825,7 @@
     "imageSearchKeywords": [
       "치킨마요덮밥",
       "치킨마요덮밥 음식 사진",
-      "치킨마요덮밥 점심 메뉴",
-      "Korean lunch food"
+      "치킨마요덮밥 점심 메뉴"
     ],
     "keywords": [
       "빠름",
@@ -14717,14 +14843,28 @@
       "미팅 전"
     ],
     "budget_tag": "가볍게",
-    "imageSourceName": "Wikimedia Commons",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Crispy_kara-age_don_-_Goemon_Ramen_Bar_2023-08-16.jpg",
-    "imageTitle": "Crispy kara-age don - Goemon Ramen Bar 2023-08-16.jpg",
-    "imageAuthor": "Andy Li",
-    "imageLicense": "CC0",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "치킨마요덮밥 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급 전"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/mayo-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "치킨마요덮밥 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "튀긴 닭고기와 달걀, 마요네즈"
+    }
   },
   {
     "id": "lb-002",
@@ -17245,7 +17385,7 @@
     ],
     "rating": 4.2,
     "baseLikes": 190,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Pumpkin_soup_preparation.jpg/960px-Pumpkin_soup_preparation.jpg",
+    "imageUrl": "./assets/menu-reviewed/pumpkin-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 2,
     "heaviness": 1,
@@ -17272,8 +17412,7 @@
     "imageSearchKeywords": [
       "단호박수프",
       "단호박수프 음식 사진",
-      "단호박수프 점심 메뉴",
-      "healthy lunch bowl"
+      "단호박수프 점심 메뉴"
     ],
     "keywords": [
       "속 편하게",
@@ -17293,11 +17432,11 @@
       "비 오는 날"
     ],
     "budget_tag": "가볍게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Pumpkin_soup_preparation.jpg",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "Pumpkin soup preparation.jpg",
-    "imageAuthor": "MOs810",
-    "imageLicense": "CC BY-SA 4.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "단호박수프 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급 전"
     ],
@@ -17305,6 +17444,20 @@
       "enabled": true,
       "weight": 0.25,
       "reason": "단호박수프 단품보다 샌드위치와 스프 세트를 우선 제안."
+    },
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/pumpkin-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "단호박수프 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "조리된 단호박 수프 한 그릇"
     }
   },
   {
@@ -17515,7 +17668,7 @@
     ],
     "rating": 4.4,
     "baseLikes": 270,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Spicy_Chicken_Rice_Bowl_from_%40chilantro_has_become_a_must_order_for_me%21_Hope_you_are_having_a_delicious_Sunday_as_well%21_%2830819418635%29.jpg/960px-Spicy_Chicken_Rice_Bowl_from_%40chilantro_has_become_a_must_order_for_me%21_Hope_you_are_having_a_delicious_Sunday_as_well%21_%2830819418635%29.jpg",
+    "imageUrl": "./assets/menu-reviewed/hotmayo-20261227.jpg",
     "spiceLevel": 3,
     "soupLevel": 0,
     "heaviness": 2,
@@ -17544,8 +17697,7 @@
     "imageSearchKeywords": [
       "불닭마요덮밥",
       "불닭마요덮밥 음식 사진",
-      "불닭마요덮밥 점심 메뉴",
-      "Korean lunch food"
+      "불닭마요덮밥 점심 메뉴"
     ],
     "keywords": [
       "강한 매운맛",
@@ -17560,14 +17712,28 @@
       "입맛 깨우기"
     ],
     "budget_tag": "가볍게",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Spicy_Chicken_Rice_Bowl_from_@chilantro_has_become_a_must_order_for_me!_Hope_you_are_having_a_delicious_Sunday_as_well!_(30819418635).jpg",
-    "imageSourceName": "Wikimedia Commons",
-    "imageTitle": "Spicy Chicken Rice Bowl from @chilantro has become a must order for me! Hope you are having a delicious Sunday as well! (30819418635).jpg",
-    "imageAuthor": "Sharon Chen from Austin, United States",
-    "imageLicense": "CC BY 2.0",
+    "imageSourceUrl": "",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageTitle": "불닭마요덮밥 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급 전"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/hotmayo-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "불닭마요덮밥 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "매운 닭고기와 마요네즈를 얹은 덮밥"
+    }
   },
   {
     "id": "lb-013",
@@ -18344,7 +18510,7 @@
     ],
     "rating": 4.6,
     "baseLikes": 300,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Jajangmyeon_%EC%A7%9C%EC%9E%A5%EB%A9%B4.jpg",
+    "imageUrl": "./assets/menu-reviewed/ganjajang-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 1,
@@ -18370,8 +18536,7 @@
     "imageSearchKeywords": [
       "간짜장",
       "간짜장 음식 사진",
-      "간짜장 점심 메뉴",
-      "Korean Chinese food lunch"
+      "간짜장 점심 메뉴"
     ],
     "keywords": [
       "혼밥 좋음",
@@ -18387,15 +18552,29 @@
       "미팅 전"
     ],
     "budget_tag": "평범하게",
-    "imageSourceName": "Wikimedia Commons",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Jajangmyeon_%EC%A7%9C%EC%9E%A5%EB%A9%B4.jpg",
-    "imageTitle": "Jajangmyeon 짜장면.jpg",
-    "imageAuthor": "사랑",
-    "imageLicense": "Public domain",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "간짜장 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "imageBorrowedFrom": "짜장면",
     "walletTags": [
       "월급날"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/ganjajang-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "간짜장 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "면과 볶은 춘장 소스를 따로 낸 간짜장"
+    }
   },
   {
     "id": "top-010",
@@ -19218,7 +19397,7 @@
     ],
     "rating": 4.4,
     "baseLikes": 270,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Eq_it-na_pizza-margherita_sep2005_sml.jpg/960px-Eq_it-na_pizza-margherita_sep2005_sml.jpg",
+    "imageUrl": "./assets/menu-reviewed/pizza-20261227.jpg",
     "spiceLevel": 0,
     "soupLevel": 0,
     "heaviness": 3,
@@ -19244,8 +19423,7 @@
     "imageSearchKeywords": [
       "화덕피자",
       "화덕피자 음식 사진",
-      "화덕피자 점심 메뉴",
-      "western lunch plate"
+      "화덕피자 점심 메뉴"
     ],
     "keywords": [
       "팀점심",
@@ -19259,14 +19437,28 @@
       "미팅 전"
     ],
     "budget_tag": "오늘은 써도 됨",
-    "imageSourceName": "Wikimedia Commons",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg",
-    "imageTitle": "Eq it-na pizza-margherita sep2005 sml.jpg",
-    "imageAuthor": "Valerio Capello at English Wikipedia",
-    "imageLicense": "CC BY-SA 3.0",
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "화덕피자 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
     "walletTags": [
       "월급날"
-    ]
+    ],
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/pizza-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "화덕피자 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "화덕에서 구운 피자 한 판"
+    }
   },
   {
     "id": "top-021",
@@ -20871,5 +21063,438 @@
     "walletTags": [
       "월급날"
     ]
+  },
+  {
+    "id": "daily-001",
+    "name": "전복죽",
+    "category": "한식",
+    "description": "참기름에 볶은 쌀을 푹 끓이고, 쫄깃한 전복과 김가루를 얹었어요.",
+    "situation_tags": [
+      "혼밥",
+      "속 편하게",
+      "미팅 전"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ],
+    "priceLevel": "보통",
+    "healthy": false,
+    "meat": false,
+    "quick": false,
+    "spicy": false,
+    "ingredients": [
+      "쌀",
+      "전복",
+      "참기름",
+      "김"
+    ],
+    "tags": [
+      "rice",
+      "porridge",
+      "seafood"
+    ],
+    "baseLikes": 250,
+    "spiceLevel": 0,
+    "soupLevel": 0,
+    "heaviness": 1,
+    "speed": 2,
+    "priceTier": 2,
+    "soloFit": 5,
+    "teamFit": 2,
+    "meetingSafe": 4,
+    "hangoverFit": 2,
+    "recommendedMoods": [
+      "solo",
+      "comfort",
+      "meeting"
+    ],
+    "blockedMoods": [
+      "spicy",
+      "soup",
+      "noTime",
+      "diet"
+    ],
+    "confidence": 0.85,
+    "reviewReason": "",
+    "keywords": [
+      "부드러움",
+      "담백함",
+      "혼밥"
+    ],
+    "avoidMoods": [],
+    "imageUrl": "./assets/menu-reviewed/juk-20261227.jpg",
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/juk-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "전복죽 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "전복죽 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
+    "imageSearchKeywords": [
+      "전복죽",
+      "전복죽 음식 사진",
+      "전복죽 점심 메뉴"
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "쌀알과 전복 살이 보이는 죽"
+    }
+  },
+  {
+    "id": "daily-002",
+    "name": "북엇국",
+    "category": "한식",
+    "description": "결대로 찢은 북어에 무와 달걀을 풀어 시원하게 끓인 맑은 국이에요.",
+    "situation_tags": [
+      "혼밥",
+      "속 편하게",
+      "해장 필요",
+      "국물 필요",
+      "시간 없음",
+      "비 오는 날"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ],
+    "priceLevel": "보통",
+    "healthy": false,
+    "meat": false,
+    "quick": true,
+    "spicy": false,
+    "ingredients": [
+      "북어",
+      "무",
+      "달걀",
+      "대파"
+    ],
+    "tags": [
+      "soup",
+      "broth",
+      "fish"
+    ],
+    "baseLikes": 250,
+    "spiceLevel": 0,
+    "soupLevel": 2,
+    "heaviness": 1,
+    "speed": 3,
+    "priceTier": 2,
+    "soloFit": 5,
+    "teamFit": 3,
+    "meetingSafe": 3,
+    "hangoverFit": 4,
+    "recommendedMoods": [
+      "solo",
+      "comfort",
+      "hangover",
+      "soup",
+      "noTime",
+      "rainy"
+    ],
+    "blockedMoods": [
+      "spicy",
+      "diet"
+    ],
+    "confidence": 0.85,
+    "reviewReason": "",
+    "keywords": [
+      "맑은 국물",
+      "담백함",
+      "해장"
+    ],
+    "avoidMoods": [],
+    "imageUrl": "./assets/menu-reviewed/bugeo-20261227.jpg",
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/bugeo-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "북엇국 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "북엇국 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
+    "imageSearchKeywords": [
+      "북엇국",
+      "북엇국 음식 사진",
+      "북엇국 점심 메뉴"
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "북어채와 무, 달걀이 보이는 맑은 국"
+    }
+  },
+  {
+    "id": "daily-003",
+    "name": "카레우동",
+    "category": "일식",
+    "description": "두툼한 우동 면발 한 가닥마다 걸쭉한 카레 국물이 따라와요.",
+    "situation_tags": [
+      "혼밥",
+      "국물 필요",
+      "비 오는 날"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ],
+    "priceLevel": "보통",
+    "healthy": false,
+    "meat": true,
+    "quick": false,
+    "spicy": false,
+    "ingredients": [
+      "우동면",
+      "카레",
+      "양파",
+      "고기"
+    ],
+    "tags": [
+      "noodle",
+      "soup",
+      "curry"
+    ],
+    "baseLikes": 250,
+    "spiceLevel": 1,
+    "soupLevel": 1,
+    "heaviness": 2,
+    "speed": 2,
+    "priceTier": 2,
+    "soloFit": 5,
+    "teamFit": 3,
+    "meetingSafe": 1,
+    "hangoverFit": 1,
+    "recommendedMoods": [
+      "solo",
+      "soup",
+      "rainy"
+    ],
+    "blockedMoods": [
+      "spicy",
+      "hangover",
+      "diet",
+      "meeting",
+      "comfort"
+    ],
+    "confidence": 0.85,
+    "reviewReason": "",
+    "keywords": [
+      "진한 국물",
+      "쫄깃함",
+      "혼밥"
+    ],
+    "avoidMoods": [],
+    "imageUrl": "./assets/menu-reviewed/curryudon-20261227.jpg",
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/curryudon-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "카레우동 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "카레우동 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
+    "imageSearchKeywords": [
+      "카레우동",
+      "카레우동 음식 사진",
+      "카레우동 점심 메뉴"
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "카레 국물과 두꺼운 우동 면발"
+    }
+  },
+  {
+    "id": "daily-004",
+    "name": "닭한마리",
+    "category": "한식",
+    "description": "감자와 대파를 넣고 닭을 한 냄비 가득 끓여요. 남은 육수엔 칼국수 사리가 잘 어울려요.",
+    "situation_tags": [
+      "팀점심",
+      "국물 필요",
+      "비 오는 날",
+      "해장 필요"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ],
+    "priceLevel": "보통",
+    "healthy": false,
+    "meat": true,
+    "quick": false,
+    "spicy": false,
+    "ingredients": [
+      "닭고기",
+      "감자",
+      "대파",
+      "마늘"
+    ],
+    "tags": [
+      "chicken",
+      "hotpot",
+      "broth",
+      "team"
+    ],
+    "baseLikes": 250,
+    "spiceLevel": 0,
+    "soupLevel": 2,
+    "heaviness": 2,
+    "speed": 1,
+    "priceTier": 2,
+    "soloFit": 1,
+    "teamFit": 5,
+    "meetingSafe": 1,
+    "hangoverFit": 3,
+    "recommendedMoods": [
+      "team",
+      "soup",
+      "rainy",
+      "hangover"
+    ],
+    "blockedMoods": [
+      "solo",
+      "spicy",
+      "noTime",
+      "meeting",
+      "diet"
+    ],
+    "confidence": 0.85,
+    "reviewReason": "",
+    "keywords": [
+      "맑은 국물",
+      "팀점심",
+      "든든함"
+    ],
+    "avoidMoods": [],
+    "imageUrl": "./assets/menu-reviewed/dak-20261227.jpg",
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/dak-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "닭한마리 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "닭한마리 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
+    "imageSearchKeywords": [
+      "닭한마리",
+      "닭한마리 음식 사진",
+      "닭한마리 점심 메뉴"
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "감자와 닭고기를 끓이는 전골냄비"
+    }
+  },
+  {
+    "id": "daily-005",
+    "name": "부타동",
+    "category": "일식",
+    "description": "불에 구운 돼지고기를 밥 위에 겹겹이 얹었어요. 밥알에 간장 양념이 쏙 배어 있어요.",
+    "situation_tags": [
+      "혼밥",
+      "실패 금지"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ],
+    "priceLevel": "보통",
+    "healthy": false,
+    "meat": true,
+    "quick": false,
+    "spicy": false,
+    "ingredients": [
+      "돼지고기",
+      "쌀",
+      "대파",
+      "간장"
+    ],
+    "tags": [
+      "rice",
+      "pork",
+      "grill"
+    ],
+    "baseLikes": 250,
+    "spiceLevel": 0,
+    "soupLevel": 0,
+    "heaviness": 2,
+    "speed": 2,
+    "priceTier": 2,
+    "soloFit": 5,
+    "teamFit": 3,
+    "meetingSafe": 2,
+    "hangoverFit": 0,
+    "recommendedMoods": [
+      "solo",
+      "safe"
+    ],
+    "blockedMoods": [
+      "diet",
+      "spicy",
+      "soup",
+      "hangover",
+      "comfort"
+    ],
+    "confidence": 0.85,
+    "reviewReason": "",
+    "keywords": [
+      "불향",
+      "단짠",
+      "혼밥"
+    ],
+    "avoidMoods": [],
+    "imageUrl": "./assets/menu-reviewed/buta-20261227.jpg",
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/buta-20261227.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "부타동 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "부타동 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
+    "imageSearchKeywords": [
+      "부타동",
+      "부타동 음식 사진",
+      "부타동 점심 메뉴"
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "밥 위에 겹쳐 올린 구운 돼지고기"
+    }
   }
 ]

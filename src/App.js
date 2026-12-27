@@ -528,18 +528,24 @@ import {
   }
 
   function AnalyticsChoice({ consent, onChoose }) {
-    const label = consent === "yes" ? "허용" : consent === "no" ? "거절" : "선택";
+    const label = consent === "yes" ? "허용 중" : consent === "no" ? "꺼짐" : "선택";
     return (
       <details key={label} className="analytics-choice" open={!consent}>
         <summary>이용 통계 설정 · {label}</summary>
         <p>
-          동의하면 Google Analytics 쿠키로 방문과 메뉴 추천·선택, 다시 뽑기, 적용한 조건, 근처 검색 버튼 사용을 집계해요.
-          닉네임, GPS 좌표, 식당 이름, 직접 쓴 기록은 보내지 않아요.
-          거절해도 모든 기능을 쓸 수 있고 여기서 언제든 바꿀 수 있어요.
+          동의하면 Google Analytics가 쿠키를 사용해 방문, 메뉴 추천과 선택, 다시 뽑기, 적용한 조건, 근처 검색을 집계해요.
+          스크롤, 외부 링크 클릭, 파일 다운로드 등도 자동으로 측정할 수 있어요.
+          거절해도 밥픽을 그대로 쓸 수 있고, 여기서 언제든 동의를 철회할 수 있어요.
         </p>
         <div className="button-row">
-          <button className="btn" type="button" onClick={() => onChoose(false)}>거절</button>
-          <button className="btn" type="button" onClick={() => onChoose(true)}>통계 허용</button>
+          {consent !== "no" && (
+            <button className="btn" type="button" onClick={() => onChoose(false)}>
+              {consent === "yes" ? "통계 동의 철회" : "거절"}
+            </button>
+          )}
+          {consent !== "yes" && (
+            <button className="btn" type="button" onClick={() => onChoose(true)}>통계 허용</button>
+          )}
         </div>
       </details>
     );

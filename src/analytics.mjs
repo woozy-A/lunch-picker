@@ -1,20 +1,44 @@
 const site = "https://woozy-a.github.io/lunch-picker/";
+const cookiePath = "/lunch-picker/";
+const denied = {
+  analytics_storage: "denied", ad_storage: "denied",
+  ad_user_data: "denied", ad_personalization: "denied",
+};
+
+function clearAnalyticsCookies(doc) {
+  try {
+    // Other WoozyLab apps share this host. Only remove Babpick's GA cookies.
+    for (const entry of doc.cookie.split(";")) {
+      const name = entry.trim().split("=")[0];
+      if (/^babpick_+ga(?:_[\w-]+)?$/.test(name)) {
+        doc.cookie = `${name}=; Max-Age=0; Path=${cookiePath}; Secure`;
+      }
+    }
+  } catch {
+    // Cookie access may be blocked independently of local storage.
+  }
+}
 
 // Never pass a profile, history record, URL query or user-entered text to the tag.
 export function createLunchAnalytics(browser, measurementId) {
   const enabled = /^G-[A-Z0-9]{4,20}$/.test(measurementId)
     && browser.location.href.startsWith(site);
-  const consentKey = `babpick-analytics-v1:${measurementId}`;
+  // Ask again if a visitor previously consented only to the original app events.
+  const consentKey = `babpick-analytics-v2:${measurementId}`;
   const disableKey = `ga-disable-${measurementId}`;
   const catalog = new Map();
   let consent = null;
-  let started = false;
+  let scriptState = "idle";
+  let configured = false;
+  const pending = [];
   let rerolls = 0;
+  if (enabled) browser[disableKey] = true;
 
   function readConsent() {
     if (!enabled) return null;
     try {
       const value = browser.localStorage.getItem(consentKey);
+      if (value === null && browser.localStorage.getItem(`babpick-analytics-v1:${measurementId}`) === "no") return "no";
       return value === "yes" || value === "no" ? value : null;
     } catch {
       return null;
@@ -25,48 +49,80 @@ export function createLunchAnalytics(browser, measurementId) {
     browser.dataLayer.push(arguments);
   }
 
-  function start() {
-    if (started) return;
+  function activate() {
+    if (consent !== "yes" || scriptState !== "ready") return;
+    browser[disableKey] = false;
+    tag("consent", "update", { analytics_storage: "granted" });
+    if (configured) return;
     const doc = browser.document;
-    browser.dataLayer ||= [];
-    tag("consent", "default", {
-      analytics_storage: "granted", ad_storage: "denied",
-      ad_user_data: "denied", ad_personalization: "denied",
-    });
     tag("js", new Date());
     tag("config", measurementId, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       cookie_prefix: "babpick",
-      cookie_path: "/lunch-picker/",
+      cookie_domain: "none",
+      cookie_path: cookiePath,
       page_location: site,
       page_referrer: doc.referrer ? new URL(doc.referrer).origin : "",
     });
+    configured = true;
+    for (const [event, params] of pending.splice(0)) send(event, params);
+  }
+
+  function stop() {
+    // Enhanced measurement runs outside send(), so block the whole stream first.
+    browser[disableKey] = true;
+    pending.length = 0;
+    if (configured) tag("consent", "update", { ...denied });
+  }
+
+  function start() {
+    if (scriptState === "ready") return activate();
+    if (scriptState === "loading") return;
+    browser.dataLayer ||= [];
+    tag("consent", "default", { ...denied });
+    const doc = browser.document;
     const script = doc.createElement("script");
     script.async = true;
     script.referrerPolicy = "no-referrer";
     script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    script.onload = () => {
+      scriptState = "ready";
+      // Consent can be withdrawn while the library is still downloading.
+      try {
+        activate();
+      } catch {
+        browser[disableKey] = true;
+        pending.length = 0;
+      }
+    };
+    script.onerror = () => {
+      scriptState = "idle";
+      pending.length = 0;
+    };
+    scriptState = "loading";
     doc.head.append(script);
-    started = true;
   }
 
   function applyConsent(value) {
     if (!enabled || value === consent) return;
     consent = value;
     rerolls = 0;
-    browser[disableKey] = consent !== "yes";
-    if (consent === "yes") {
-      try {
-        start();
-      } catch {
-        // A blocked analytics tag must not interrupt lunch selection.
-        browser[disableKey] = true;
-      }
+    try {
+      if (consent === "yes") start();
+      else stop();
+    } catch {
+      // A blocked analytics tag must not interrupt lunch selection.
+      browser[disableKey] = true;
+      if (scriptState === "loading") scriptState = "idle";
     }
+    if (consent !== "yes") clearAnalyticsCookies(browser.document);
   }
 
   function send(event, params) {
-    if (!started || consent !== "yes" || browser[disableKey]) return;
+    if (consent !== "yes") return;
+    if (scriptState === "loading" && pending.length < 50) pending.push([event, params]);
+    if (!configured || browser[disableKey]) return;
     try {
       tag("event", event, params);
     } catch {
@@ -91,9 +147,16 @@ export function createLunchAnalytics(browser, measurementId) {
       function onStorage(event) {
         if (event.key === consentKey || event.key === null) sync();
       }
+      function onPageShow(event) {
+        if (event.persisted) sync();
+      }
       sync();
       browser.addEventListener("storage", onStorage);
-      return () => browser.removeEventListener("storage", onStorage);
+      browser.addEventListener("pageshow", onPageShow);
+      return () => {
+        browser.removeEventListener("storage", onStorage);
+        browser.removeEventListener("pageshow", onPageShow);
+      };
     },
     choose(allowed) {
       if (!enabled) return null;
@@ -101,7 +164,10 @@ export function createLunchAnalytics(browser, measurementId) {
       try {
         browser.localStorage.setItem(consentKey, value);
       } catch {
-        // Respect the choice for this page even without persistent storage.
+        // Don't leave an old grant behind if updating storage failed.
+        if (!allowed) {
+          try { browser.localStorage.removeItem(consentKey); } catch { /* This page still opts out. */ }
+        }
       }
       applyConsent(value);
       return value;

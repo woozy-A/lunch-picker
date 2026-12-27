@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밥픽 · 점심 사진 검수</title>
+<style>
+* { box-sizing: border-box }
+body { margin:0; background:#faf9f6; color:#20271e; font:16px system-ui,sans-serif }
+header { position:sticky; top:0; display:flex; flex-wrap:wrap; align-items:center; gap:12px; background:white; padding:14px 3%; border-bottom:1px solid #deddd8 }
+h1 { font-size:20px; margin:0 auto 0 0 }
+input,select { padding:9px; border-radius:6px; border:1px solid #b6bbb2; background:white; color:inherit; font:inherit; max-width:100%; min-width:0 }
+input { flex:1; max-width:22rem }
+main { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(215px,100%),1fr)); gap:24px 14px; padding:20px 3% }
+figure { margin:0 }
+img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:6px }
+figcaption { font-weight:700; margin-top:7px; word-break:keep-all }
+small { font-weight:500; font-size:13px; color:#546158 }
+output { font-variant-numeric:tabular-nums; color:#a8482b }
+@media (max-width:560px) { h1 { flex-basis:100% } main { grid-template-columns:repeat(2,minmax(0,1fr)) } small { display:block } }
+</style>
+<header>
+  <h1>밥픽 점심 사진 <output aria-live="polite">245개</output></h1>
+  <input type="search" placeholder="메뉴명 또는 계열" aria-label="메뉴명 또는 계열">
+  <select aria-label="사진 구분">
+    <option value="">전체 사진</option>
+    <option value="교체 추가">새 사진 157장</option>
+    <option value="추가">새 메뉴 4개</option>
+    <option value="유지">기존 사진 88장</option>
+  </select>
+</header>
+<main>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/kimchi-20261227.jpg" loading="lazy" alt="김치찌개" width="320" height="240"><figcaption>김치찌개 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/doenjang-20261227.jpg" loading="lazy" alt="된장찌개" width="320" height="240"><figcaption>된장찌개 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-003-20261227.jpg" loading="lazy" alt="순두부찌개" width="320" height="240"><figcaption>순두부찌개 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/budae-jjigae.jpg" loading="lazy" alt="부대찌개" width="320" height="240"><figcaption>부대찌개 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/jeyuk-20261227.jpg" loading="lazy" alt="제육볶음" width="320" height="240"><figcaption>제육볶음 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-006-20261227.jpg" loading="lazy" alt="불고기덮밥" width="320" height="240"><figcaption>불고기덮밥 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-007-20261227.jpg" loading="lazy" alt="비빔밥" width="320" height="240"><figcaption>비빔밥 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-008-20261227.jpg" loading="lazy" alt="돌솥비빔밥" width="320" height="240"><figcaption>돌솥비빔밥 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-009-20261227.jpg" loading="lazy" alt="갈비탕" width="320" height="240"><figcaption>갈비탕 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-010-20261227.jpg" loading="lazy" alt="설렁탕" width="320" height="240"><figcaption>설렁탕 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-011-20261227.jpg" loading="lazy" alt="삼계탕" width="320" height="240"><figcaption>삼계탕 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-012-20261227.jpg" loading="lazy" alt="냉면" width="320" height="240"><figcaption>냉면 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-013-20261227.jpg" loading="lazy" alt="콩나물국밥" width="320" height="240"><figcaption>콩나물국밥 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-014-20261227.jpg" loading="lazy" alt="보쌈정식" width="320" height="240"><figcaption>보쌈정식 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-015-20261227.jpg" loading="lazy" alt="닭갈비" width="320" height="240"><figcaption>닭갈비 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-016-20261227.jpg" loading="lazy" alt="오징어볶음" width="320" height="240"><figcaption>오징어볶음 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/ssambap-20261227.jpg" loading="lazy" alt="쌈밥정식" width="320" height="240"><figcaption>쌈밥정식 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-018-20261227.jpg" loading="lazy" alt="돼지불백" width="320" height="240"><figcaption>돼지불백 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-019-20261227.jpg" loading="lazy" alt="육개장" width="320" height="240"><figcaption>육개장 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-020-20261227.jpg" loading="lazy" alt="감자탕" width="320" height="240"><figcaption>감자탕 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/tteokgalbi-20261227.jpg" loading="lazy" alt="떡갈비정식" width="320" height="240"><figcaption>떡갈비정식 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-022-20261227.jpg" loading="lazy" alt="생선구이" width="320" height="240"><figcaption>생선구이 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-023-20261227.jpg" loading="lazy" alt="갈치조림" width="320" height="240"><figcaption>갈치조림 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/chadol-20261227.jpg" loading="lazy" alt="차돌된장밥" width="320" height="240"><figcaption>차돌된장밥 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-001-20261227.jpg" loading="lazy" alt="짜장면" width="320" height="240"><figcaption>짜장면 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-002-20261227.jpg" loading="lazy" alt="짬뽕" width="320" height="240"><figcaption>짬뽕 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-003-20261227.jpg" loading="lazy" alt="탕수육" width="320" height="240"><figcaption>탕수육 <small>중식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/mapo-tofu-rice.jpg" loading="lazy" alt="마파두부밥" width="320" height="240"><figcaption>마파두부밥 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-005-20261227.jpg" loading="lazy" alt="볶음밥" width="320" height="240"><figcaption>볶음밥 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-006-20261227.jpg" loading="lazy" alt="고추잡채밥" width="320" height="240"><figcaption>고추잡채밥 <small>중식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/yusanseul-rice.jpg" loading="lazy" alt="유산슬덮밥" width="320" height="240"><figcaption>유산슬덮밥 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-008-20261227.jpg" loading="lazy" alt="잡채밥" width="320" height="240"><figcaption>잡채밥 <small>중식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/ganpunggi-set.jpg" loading="lazy" alt="깐풍기정식" width="320" height="240"><figcaption>깐풍기정식 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-010-20261227.jpg" loading="lazy" alt="마라탕" width="320" height="240"><figcaption>마라탕 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-011-20261227.jpg" loading="lazy" alt="마라샹궈" width="320" height="240"><figcaption>마라샹궈 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-012-20261227.jpg" loading="lazy" alt="우육면" width="320" height="240"><figcaption>우육면 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-014-20261227.jpg" loading="lazy" alt="중화비빔밥" width="320" height="240"><figcaption>중화비빔밥 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-001-20261227.jpg" loading="lazy" alt="초밥세트" width="320" height="240"><figcaption>초밥세트 <small>일식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/sake-don.jpg" loading="lazy" alt="사케동" width="320" height="240"><figcaption>사케동 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-003-20261227.jpg" loading="lazy" alt="규동" width="320" height="240"><figcaption>규동 <small>일식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/katsudon.jpg" loading="lazy" alt="가츠동" width="320" height="240"><figcaption>가츠동 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-005-20261227.jpg" loading="lazy" alt="돈코츠라멘" width="320" height="240"><figcaption>돈코츠라멘 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-006-20261227.jpg" loading="lazy" alt="미소라멘" width="320" height="240"><figcaption>미소라멘 <small>일식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/udon.jpg" loading="lazy" alt="우동" width="320" height="240"><figcaption>우동 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-008-20261227.jpg" loading="lazy" alt="냉소바" width="320" height="240"><figcaption>냉소바 <small>일식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/tonkatsu-20261227.jpg" loading="lazy" alt="돈카츠정식" width="320" height="240"><figcaption>돈카츠정식 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-010-20261227.jpg" loading="lazy" alt="오코노미야키" width="320" height="240"><figcaption>오코노미야키 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-011-20261227.jpg" loading="lazy" alt="야키소바" width="320" height="240"><figcaption>야키소바 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-012-20261227.jpg" loading="lazy" alt="일본식 카레라이스" width="320" height="240"><figcaption>일본식 카레라이스 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-013-20261227.jpg" loading="lazy" alt="텐동" width="320" height="240"><figcaption>텐동 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-014-20261227.jpg" loading="lazy" alt="나베정식" width="320" height="240"><figcaption>나베정식 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-001-20261227.jpg" loading="lazy" alt="알리오올리오" width="320" height="240"><figcaption>알리오올리오 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/tomato-pasta.jpg" loading="lazy" alt="토마토파스타" width="320" height="240"><figcaption>토마토파스타 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/cream-pasta.jpg" loading="lazy" alt="크림파스타" width="320" height="240"><figcaption>크림파스타 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-004-20261227.jpg" loading="lazy" alt="라자냐" width="320" height="240"><figcaption>라자냐 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/risotto-20261227.jpg" loading="lazy" alt="리조또" width="320" height="240"><figcaption>리조또 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/steak-rice-bowl.jpg" loading="lazy" alt="스테이크덮밥" width="320" height="240"><figcaption>스테이크덮밥 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-007-20261227.jpg" loading="lazy" alt="함박스테이크" width="320" height="240"><figcaption>함박스테이크 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/chicken-steak.jpg" loading="lazy" alt="치킨스테이크" width="320" height="240"><figcaption>치킨스테이크 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-009-20261227.jpg" loading="lazy" alt="마르게리타피자" width="320" height="240"><figcaption>마르게리타피자 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-010-20261227.jpg" loading="lazy" alt="감바스정식" width="320" height="240"><figcaption>감바스정식 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-012-20261227.jpg" loading="lazy" alt="오므라이스" width="320" height="240"><figcaption>오므라이스 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-013-20261227.jpg" loading="lazy" alt="미트볼스파게티" width="320" height="240"><figcaption>미트볼스파게티 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-014-20261227.jpg" loading="lazy" alt="클럽샌드위치" width="320" height="240"><figcaption>클럽샌드위치 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ff-001-20261227.jpg" loading="lazy" alt="치즈버거" width="320" height="240"><figcaption>치즈버거 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ff-002-20261227.jpg" loading="lazy" alt="불고기버거" width="320" height="240"><figcaption>불고기버거 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ff-003-20261227.jpg" loading="lazy" alt="치킨버거" width="320" height="240"><figcaption>치킨버거 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ff-004-20261227.jpg" loading="lazy" alt="새우버거" width="320" height="240"><figcaption>새우버거 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ff-005-20261227.jpg" loading="lazy" alt="베이컨버거" width="320" height="240"><figcaption>베이컨버거 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ff-006-20261227.jpg" loading="lazy" alt="타코" width="320" height="240"><figcaption>타코 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ff-007-20261227.jpg" loading="lazy" alt="브리또" width="320" height="240"><figcaption>브리또 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ff-008-20261227.jpg" loading="lazy" alt="핫도그" width="320" height="240"><figcaption>핫도그 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ff-009-20261227.jpg" loading="lazy" alt="치킨랩" width="320" height="240"><figcaption>치킨랩 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ff-011-20261227.jpg" loading="lazy" alt="피쉬버거" width="320" height="240"><figcaption>피쉬버거 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/ham-20261227.jpg" loading="lazy" alt="햄치즈샌드위치" width="320" height="240"><figcaption>햄치즈샌드위치 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/tteokbokki-20261016.jpg" loading="lazy" alt="떡볶이" width="320" height="240"><figcaption>떡볶이 <small>분식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/rabokki-20261016.jpg" loading="lazy" alt="라볶이" width="320" height="240"><figcaption>라볶이 <small>분식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-bs-003-20261227.jpg" loading="lazy" alt="순대" width="320" height="240"><figcaption>순대 <small>분식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/gimbap-20261016.jpg" loading="lazy" alt="김밥" width="320" height="240"><figcaption>김밥 <small>분식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-bs-006-20261227.jpg" loading="lazy" alt="참치김밥" width="320" height="240"><figcaption>참치김밥 <small>분식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/ramyeon-20261227.jpg" loading="lazy" alt="라면" width="320" height="240"><figcaption>라면 <small>분식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-bs-008-20261227.jpg" loading="lazy" alt="쫄면" width="320" height="240"><figcaption>쫄면 <small>분식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-bs-009-20261227.jpg" loading="lazy" alt="비빔국수" width="320" height="240"><figcaption>비빔국수 <small>분식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/kalguksu-20261016.jpg" loading="lazy" alt="칼국수" width="320" height="240"><figcaption>칼국수 <small>분식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/mandu-soup-20261016.jpg" loading="lazy" alt="만두국" width="320" height="240"><figcaption>만두국 <small>분식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-bs-012-20261227.jpg" loading="lazy" alt="떡만둣국" width="320" height="240"><figcaption>떡만둣국 <small>분식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-001-20261227.jpg" loading="lazy" alt="쌀국수" width="320" height="240"><figcaption>쌀국수 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-002-20261227.jpg" loading="lazy" alt="분짜" width="320" height="240"><figcaption>분짜 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-003-20261227.jpg" loading="lazy" alt="팟타이" width="320" height="240"><figcaption>팟타이 <small>아시안</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/pu-pad-pong-curry.jpg" loading="lazy" alt="푸팟퐁커리" width="320" height="240"><figcaption>푸팟퐁커리 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-005-20261227.jpg" loading="lazy" alt="나시고랭" width="320" height="240"><figcaption>나시고랭 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-006-20261227.jpg" loading="lazy" alt="미고랭" width="320" height="240"><figcaption>미고랭 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-007-20261227.jpg" loading="lazy" alt="카오팟" width="320" height="240"><figcaption>카오팟 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-008-20261227.jpg" loading="lazy" alt="똠얌쌀국수" width="320" height="240"><figcaption>똠얌쌀국수 <small>아시안</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/banh-mi.jpg" loading="lazy" alt="반미" width="320" height="240"><figcaption>반미 <small>아시안</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/indian-curry-set-20261016.jpg" loading="lazy" alt="인도커리세트" width="320" height="240"><figcaption>인도커리세트 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-011-20261227.jpg" loading="lazy" alt="탄두리치킨" width="320" height="240"><figcaption>탄두리치킨 <small>아시안</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/kebab-rice.jpg" loading="lazy" alt="케밥라이스" width="320" height="240"><figcaption>케밥라이스 <small>아시안</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/chicken-breast-salad-20261016.jpg" loading="lazy" alt="닭가슴살샐러드" width="320" height="240"><figcaption>닭가슴살샐러드 <small>건강식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-hl-002-20261227.jpg" loading="lazy" alt="연어샐러드" width="320" height="240"><figcaption>연어샐러드 <small>건강식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/tofu-salad.jpg" loading="lazy" alt="두부샐러드" width="320" height="240"><figcaption>두부샐러드 <small>건강식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-hl-004-20261227.jpg" loading="lazy" alt="그릭요거트볼" width="320" height="240"><figcaption>그릭요거트볼 <small>건강식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-hl-005-20261227.jpg" loading="lazy" alt="연어포케" width="320" height="240"><figcaption>연어포케 <small>건강식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-hl-006-20261227.jpg" loading="lazy" alt="참치포케" width="320" height="240"><figcaption>참치포케 <small>건강식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-hl-007-20261227.jpg" loading="lazy" alt="샐러드파스타" width="320" height="240"><figcaption>샐러드파스타 <small>건강식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/veg-20261227.jpg" loading="lazy" alt="채소비빔밥" width="320" height="240"><figcaption>채소비빔밥 <small>건강식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/konjac-noodle-salad.jpg" loading="lazy" alt="곤약면샐러드" width="320" height="240"><figcaption>곤약면샐러드 <small>건강식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-hl-010-20261227.jpg" loading="lazy" alt="렌틸수프" width="320" height="240"><figcaption>렌틸수프 <small>건강식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-hl-011-20261227.jpg" loading="lazy" alt="아보카도샌드위치" width="320" height="240"><figcaption>아보카도샌드위치 <small>건강식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/baekban-20261227.jpg" loading="lazy" alt="백반정식" width="320" height="240"><figcaption>백반정식 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/cheonggukjang.jpg" loading="lazy" alt="청국장" width="320" height="240"><figcaption>청국장 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-028-20261227.jpg" loading="lazy" alt="뼈해장국" width="320" height="240"><figcaption>뼈해장국 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/sundae-20261227.jpg" loading="lazy" alt="순대국밥" width="320" height="240"><figcaption>순대국밥 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-030-20261227.jpg" loading="lazy" alt="돼지국밥" width="320" height="240"><figcaption>돼지국밥 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-031-20261227.jpg" loading="lazy" alt="닭곰탕" width="320" height="240"><figcaption>닭곰탕 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-032-20261227.jpg" loading="lazy" alt="장터국밥" width="320" height="240"><figcaption>장터국밥 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-033-20261227.jpg" loading="lazy" alt="김치볶음밥" width="320" height="240"><figcaption>김치볶음밥 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/spam-kimchi-rice.jpg" loading="lazy" alt="스팸김치덮밥" width="320" height="240"><figcaption>스팸김치덮밥 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/tuna-bibimbap-20261016.jpg" loading="lazy" alt="참치비빔밥" width="320" height="240"><figcaption>참치비빔밥 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-036-20261227.jpg" loading="lazy" alt="낙지볶음밥" width="320" height="240"><figcaption>낙지볶음밥 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/soy-jjimdak.jpg" loading="lazy" alt="간장찜닭" width="320" height="240"><figcaption>간장찜닭 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-038-20261227.jpg" loading="lazy" alt="고추장불고기" width="320" height="240"><figcaption>고추장불고기 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/ssam-20261227.jpg" loading="lazy" alt="우렁쌈밥" width="320" height="240"><figcaption>우렁쌈밥 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-015-20261227.jpg" loading="lazy" alt="삼선짬뽕" width="320" height="240"><figcaption>삼선짬뽕 <small>중식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/brisket-jjamppong-20261016.jpg" loading="lazy" alt="차돌짬뽕" width="320" height="240"><figcaption>차돌짬뽕 <small>중식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/japtang-20261227.jpg" loading="lazy" alt="잡탕밥" width="320" height="240"><figcaption>잡탕밥 <small>중식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/nanjawans-rice.jpg" loading="lazy" alt="난자완스밥" width="320" height="240"><figcaption>난자완스밥 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-019-20261227.jpg" loading="lazy" alt="사천탕면" width="320" height="240"><figcaption>사천탕면 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-015-20261227.jpg" loading="lazy" alt="치킨가라아게동" width="320" height="240"><figcaption>치킨가라아게동 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-016-20261227.jpg" loading="lazy" alt="에비동" width="320" height="240"><figcaption>에비동 <small>일식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/grilled-salmon-set.jpg" loading="lazy" alt="연어구이정식" width="320" height="240"><figcaption>연어구이정식 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-018-20261227.jpg" loading="lazy" alt="모밀정식" width="320" height="240"><figcaption>모밀정식 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-019-20261227.jpg" loading="lazy" alt="카레돈카츠" width="320" height="240"><figcaption>카레돈카츠 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-020-20261227.jpg" loading="lazy" alt="니쿠우동" width="320" height="240"><figcaption>니쿠우동 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-021-20261227.jpg" loading="lazy" alt="오야코동" width="320" height="240"><figcaption>오야코동 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-015-20261227.jpg" loading="lazy" alt="바질페스토파스타" width="320" height="240"><figcaption>바질페스토파스타 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/rose-pasta.jpg" loading="lazy" alt="로제파스타" width="320" height="240"><figcaption>로제파스타 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-017-20261227.jpg" loading="lazy" alt="토마토리조또" width="320" height="240"><figcaption>토마토리조또 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-018-20261227.jpg" loading="lazy" alt="페퍼로니피자" width="320" height="240"><figcaption>페퍼로니피자 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-019-20261227.jpg" loading="lazy" alt="그릴드치킨샐러드" width="320" height="240"><figcaption>그릴드치킨샐러드 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/mushroom-sandwich.jpg" loading="lazy" alt="머쉬룸샌드위치" width="320" height="240"><figcaption>머쉬룸샌드위치 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-021-20261227.jpg" loading="lazy" alt="치킨퀘사디아" width="320" height="240"><figcaption>치킨퀘사디아 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/double-20261227.jpg" loading="lazy" alt="더블치즈버거" width="320" height="240"><figcaption>더블치즈버거 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/chicken-tender-set.jpg" loading="lazy" alt="치킨텐더세트" width="320" height="240"><figcaption>치킨텐더세트 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/bagel-sandwich.jpg" loading="lazy" alt="베이글샌드위치" width="320" height="240"><figcaption>베이글샌드위치 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/inari-sushi.jpg" loading="lazy" alt="유부초밥" width="320" height="240"><figcaption>유부초밥 <small>분식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-bs-014-20261227.jpg" loading="lazy" alt="돈까스김밥" width="320" height="240"><figcaption>돈까스김밥 <small>분식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/cheese-ramyeon-20261016.jpg" loading="lazy" alt="치즈라면" width="320" height="240"><figcaption>치즈라면 <small>분식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-bs-016-20261227.jpg" loading="lazy" alt="잔치국수" width="320" height="240"><figcaption>잔치국수 <small>분식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/fishcake-udon-20261016.jpg" loading="lazy" alt="어묵우동" width="320" height="240"><figcaption>어묵우동 <small>분식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-bs-018-20261227.jpg" loading="lazy" alt="고기만두" width="320" height="240"><figcaption>고기만두 <small>분식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-bs-019-20261227.jpg" loading="lazy" alt="비빔만두" width="320" height="240"><figcaption>비빔만두 <small>분식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/tteok-20261227.jpg" loading="lazy" alt="국물떡볶이" width="320" height="240"><figcaption>국물떡볶이 <small>분식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-013-20261227.jpg" loading="lazy" alt="그린커리" width="320" height="240"><figcaption>그린커리 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-014-20261227.jpg" loading="lazy" alt="레드커리" width="320" height="240"><figcaption>레드커리 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-015-20261227.jpg" loading="lazy" alt="하이난치킨라이스" width="320" height="240"><figcaption>하이난치킨라이스 <small>아시안</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/khao-man-gai.jpg" loading="lazy" alt="카오만가이" width="320" height="240"><figcaption>카오만가이 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-017-20261227.jpg" loading="lazy" alt="락사" width="320" height="240"><figcaption>락사 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-018-20261227.jpg" loading="lazy" alt="월남쌈" width="320" height="240"><figcaption>월남쌈 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-019-20261227.jpg" loading="lazy" alt="치킨티카마살라" width="320" height="240"><figcaption>치킨티카마살라 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-hl-013-20261227.jpg" loading="lazy" alt="닭가슴살포케" width="320" height="240"><figcaption>닭가슴살포케 <small>건강식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-hl-014-20261227.jpg" loading="lazy" alt="소고기샐러드" width="320" height="240"><figcaption>소고기샐러드 <small>건강식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-hl-015-20261227.jpg" loading="lazy" alt="병아리콩샐러드" width="320" height="240"><figcaption>병아리콩샐러드 <small>건강식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/salad-wrap.jpg" loading="lazy" alt="샐러드랩" width="320" height="240"><figcaption>샐러드랩 <small>건강식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/tuna-20261227.jpg" loading="lazy" alt="통밀참치샌드위치" width="320" height="240"><figcaption>통밀참치샌드위치 <small>건강식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/mayo-20261227.jpg" loading="lazy" alt="치킨마요덮밥" width="320" height="240"><figcaption>치킨마요덮밥 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/tuna-mayo-rice.jpg" loading="lazy" alt="참치마요덮밥" width="320" height="240"><figcaption>참치마요덮밥 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/bulgogi-lunchbox.jpg" loading="lazy" alt="소불고기도시락" width="320" height="240"><figcaption>소불고기도시락 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-lb-005-20261227.jpg" loading="lazy" alt="돈까스도시락" width="320" height="240"><figcaption>돈까스도시락 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-lb-007-20261227.jpg" loading="lazy" alt="카레도시락" width="320" height="240"><figcaption>카레도시락 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-lb-008-20261227.jpg" loading="lazy" alt="햄버그도시락" width="320" height="240"><figcaption>햄버그도시락 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/cup-rice-20261016.jpg" loading="lazy" alt="컵밥" width="320" height="240"><figcaption>컵밥 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/doshirak-20261227.jpg" loading="lazy" alt="편의점도시락" width="320" height="240"><figcaption>편의점도시락 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/fish-roe-stew-20261016.jpg" loading="lazy" alt="알탕" width="320" height="240"><figcaption>알탕 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/daegu-tang.jpg" loading="lazy" alt="대구탕" width="320" height="240"><figcaption>대구탕 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-043-20261227.jpg" loading="lazy" alt="고추장찌개" width="320" height="240"><figcaption>고추장찌개 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-044-20261227.jpg" loading="lazy" alt="닭볶음탕" width="320" height="240"><figcaption>닭볶음탕 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/mulhoe.jpg" loading="lazy" alt="물회" width="320" height="240"><figcaption>물회 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/ox-head-gukbap.jpg" loading="lazy" alt="소머리국밥" width="320" height="240"><figcaption>소머리국밥 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/tantan-noodles-20261016.jpg" loading="lazy" alt="탄탄면" width="320" height="240"><figcaption>탄탄면 <small>중식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/oyster-jjamppong-20261016.jpg" loading="lazy" alt="굴짬뽕" width="320" height="240"><figcaption>굴짬뽕 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-024-20261227.jpg" loading="lazy" alt="짜장밥" width="320" height="240"><figcaption>짜장밥 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-cn-025-20261227.jpg" loading="lazy" alt="딤섬정식" width="320" height="240"><figcaption>딤섬정식 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-022-20261227.jpg" loading="lazy" alt="마제소바" width="320" height="240"><figcaption>마제소바 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-023-20261227.jpg" loading="lazy" alt="규카츠정식" width="320" height="240"><figcaption>규카츠정식 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-jp-024-20261227.jpg" loading="lazy" alt="사바시오야키정식" width="320" height="240"><figcaption>사바시오야키정식 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-022-20261227.jpg" loading="lazy" alt="봉골레파스타" width="320" height="240"><figcaption>봉골레파스타 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-023-20261227.jpg" loading="lazy" alt="치킨필라프" width="320" height="240"><figcaption>치킨필라프 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ws-024-20261227.jpg" loading="lazy" alt="잠봉뵈르" width="320" height="240"><figcaption>잠봉뵈르 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-ff-018-20261227.jpg" loading="lazy" alt="불고기피자" width="320" height="240"><figcaption>불고기피자 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/kimchi-noodles-20261016.jpg" loading="lazy" alt="김치말이국수" width="320" height="240"><figcaption>김치말이국수 <small>분식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-020-20261227.jpg" loading="lazy" alt="분보후에" width="320" height="240"><figcaption>분보후에 <small>아시안</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-as-021-20261227.jpg" loading="lazy" alt="카오카무" width="320" height="240"><figcaption>카오카무 <small>아시안</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/pumpkin-20261227.jpg" loading="lazy" alt="단호박수프" width="320" height="240"><figcaption>단호박수프 <small>건강식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/tofu-noodle-pasta-20261016.jpg" loading="lazy" alt="두부면파스타" width="320" height="240"><figcaption>두부면파스타 <small>건강식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-lb-011-20261227.jpg" loading="lazy" alt="샐러드도시락" width="320" height="240"><figcaption>샐러드도시락 <small>건강식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/hotmayo-20261227.jpg" loading="lazy" alt="불닭마요덮밥" width="320" height="240"><figcaption>불닭마요덮밥 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-lb-013-20261227.jpg" loading="lazy" alt="명란마요덮밥" width="320" height="240"><figcaption>명란마요덮밥 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-001-20261227.jpg" loading="lazy" alt="뚝배기불고기" width="320" height="240"><figcaption>뚝배기불고기 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-002-20261227.jpg" loading="lazy" alt="추어탕" width="320" height="240"><figcaption>추어탕 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-003-20261227.jpg" loading="lazy" alt="동태찌개" width="320" height="240"><figcaption>동태찌개 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-004-20261227.jpg" loading="lazy" alt="낙지비빔밥" width="320" height="240"><figcaption>낙지비빔밥 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/korean-buffet.jpg" loading="lazy" alt="한식뷔페" width="320" height="240"><figcaption>한식뷔페 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-006-20261227.jpg" loading="lazy" alt="소불고기전골" width="320" height="240"><figcaption>소불고기전골 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/spicy-galbijjim-20261014.jpg" loading="lazy" alt="매운갈비찜" width="320" height="240"><figcaption>매운갈비찜 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/barley-rice-set.jpg" loading="lazy" alt="보리밥정식" width="320" height="240"><figcaption>보리밥정식 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/ganjajang-20261227.jpg" loading="lazy" alt="간짜장" width="320" height="240"><figcaption>간짜장 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-010-20261227.jpg" loading="lazy" alt="꿔바로우" width="320" height="240"><figcaption>꿔바로우 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-011-20261227.jpg" loading="lazy" alt="울면" width="320" height="240"><figcaption>울면 <small>중식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/jjamppong-rice.jpg" loading="lazy" alt="짬뽕밥" width="320" height="240"><figcaption>짬뽕밥 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-013-20261227.jpg" loading="lazy" alt="중화냉면" width="320" height="240"><figcaption>중화냉면 <small>중식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-014-20261227.jpg" loading="lazy" alt="소유라멘" width="320" height="240"><figcaption>소유라멘 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-015-20261227.jpg" loading="lazy" alt="회덮밥" width="320" height="240"><figcaption>회덮밥 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-016-20261227.jpg" loading="lazy" alt="김치나베돈카츠" width="320" height="240"><figcaption>김치나베돈카츠 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-017-20261227.jpg" loading="lazy" alt="알밥" width="320" height="240"><figcaption>알밥 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-018-20261227.jpg" loading="lazy" alt="수제버거" width="320" height="240"><figcaption>수제버거 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-019-20261227.jpg" loading="lazy" alt="경양식돈까스" width="320" height="240"><figcaption>경양식돈까스 <small>양식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/pizza-20261227.jpg" loading="lazy" alt="화덕피자" width="320" height="240"><figcaption>화덕피자 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-021-20261227.jpg" loading="lazy" alt="샌드위치&스프" width="320" height="240"><figcaption>샌드위치&스프 <small>건강식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/tteok-twigim-sundae-set.jpg" loading="lazy" alt="떡튀순세트" width="320" height="240"><figcaption>떡튀순세트 <small>분식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/burger-set.jpg" loading="lazy" alt="햄버거세트" width="320" height="240"><figcaption>햄버거세트 <small>양식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-024-20261227.jpg" loading="lazy" alt="수제비" width="320" height="240"><figcaption>수제비 <small>분식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/hansot-lunchbox.jpg" loading="lazy" alt="한솥도시락" width="320" height="240"><figcaption>한솥도시락 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-026-20261227.jpg" loading="lazy" alt="닭가슴살볶음밥" width="320" height="240"><figcaption>닭가슴살볶음밥 <small>건강식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/shabu-shabu-20261016.jpg" loading="lazy" alt="샤브샤브" width="320" height="240"><figcaption>샤브샤브 <small>건강식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-029-20261227.jpg" loading="lazy" alt="묵밥" width="320" height="240"><figcaption>묵밥 <small>건강식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/unagi-don.jpg" loading="lazy" alt="장어덮밥" width="320" height="240"><figcaption>장어덮밥 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-031-20261227.jpg" loading="lazy" alt="한우구이정식" width="320" height="240"><figcaption>한우구이정식 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-032-20261227.jpg" loading="lazy" alt="대게정식" width="320" height="240"><figcaption>대게정식 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-033-20261227.jpg" loading="lazy" alt="스페셜초밥" width="320" height="240"><figcaption>스페셜초밥 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-top-034-20261227.jpg" loading="lazy" alt="참치회덮밥" width="320" height="240"><figcaption>참치회덮밥 <small>일식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-047-20261227.jpg" loading="lazy" alt="콩국수" width="320" height="240"><figcaption>콩국수 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-048-20261227.jpg" loading="lazy" alt="막국수" width="320" height="240"><figcaption>막국수 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-049-20261227.jpg" loading="lazy" alt="김치찜" width="320" height="240"><figcaption>김치찜 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-kr-050-20261227.jpg" loading="lazy" alt="쭈꾸미볶음" width="320" height="240"><figcaption>쭈꾸미볶음 <small>한식</small></figcaption></figure>
+<figure data-kind="교체"><img src="../assets/menu-reviewed/catalog-hl-022-20261227.jpg" loading="lazy" alt="키토김밥" width="320" height="240"><figcaption>키토김밥 <small>건강식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/juk-20261227.jpg" loading="lazy" alt="전복죽" width="320" height="240"><figcaption>전복죽 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/bugeo-20261227.jpg" loading="lazy" alt="북엇국" width="320" height="240"><figcaption>북엇국 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/curryudon-20261227.jpg" loading="lazy" alt="카레우동" width="320" height="240"><figcaption>카레우동 <small>일식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/dak-20261227.jpg" loading="lazy" alt="닭한마리" width="320" height="240"><figcaption>닭한마리 <small>한식</small></figcaption></figure>
+<figure data-kind="유지"><img src="../assets/menu-reviewed/buta-20261227.jpg" loading="lazy" alt="부타동" width="320" height="240"><figcaption>부타동 <small>일식</small></figcaption></figure>
+<figure data-kind="추가"><img src="../assets/menu-reviewed/catalog-daily-006-20261227.jpg" loading="lazy" alt="소고기미역국" width="320" height="240"><figcaption>소고기미역국 <small>한식</small></figcaption></figure>
+<figure data-kind="추가"><img src="../assets/menu-reviewed/catalog-daily-007-20261227.jpg" loading="lazy" alt="닭칼국수" width="320" height="240"><figcaption>닭칼국수 <small>한식</small></figcaption></figure>
+<figure data-kind="추가"><img src="../assets/menu-reviewed/catalog-daily-008-20261227.jpg" loading="lazy" alt="콩비지찌개" width="320" height="240"><figcaption>콩비지찌개 <small>한식</small></figcaption></figure>
+<figure data-kind="추가"><img src="../assets/menu-reviewed/catalog-daily-009-20261227.jpg" loading="lazy" alt="만두전골" width="320" height="240"><figcaption>만두전골 <small>한식</small></figcaption></figure>
+</main>
+<script>
+const search = document.querySelector("input");
+const scope = document.querySelector("select");
+const photos = document.querySelectorAll("figure");
+function filter() {
+  const query = search.value.normalize().replace(/\s/g, "");
+  let count = 0;
+  for (const photo of photos) {
+    const matches = photo.textContent.normalize().replace(/\s/g, "").includes(query);
+    photo.hidden = !matches || (scope.value !== "" && !scope.value.includes(photo.dataset.kind));
+    if (!photo.hidden) count++;
+  }
+  document.querySelector("output").textContent = count + "개";
+  window.scrollTo(0, 0);
+}
+search.addEventListener("input", filter);
+scope.addEventListener("change", filter);
+</script>
+</html>

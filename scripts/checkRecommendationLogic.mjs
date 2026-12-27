@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  STRONG_MOOD_KEYS,
   getCandidateMenus,
   getLunchWeight,
   hasFastSignals,
@@ -119,9 +120,29 @@ for (const menu of menus) {
   assert(menu.quick === hasFastSignals(menu), `${menu.name}: quick 값과 실제 속도 신호가 다릅니다.`);
 }
 
-for (const mood of ["spicy", "soup", "hangover", "noTime", "diet"]) {
+const situationLabels = {
+  spicy: "매운 걸로", soup: "국물 필요", hangover: "해장 필요", noTime: "시간 없음", diet: "다이어트",
+  safe: "실패 금지", team: "팀점심", solo: "혼밥", comfort: "속 편하게", meeting: "미팅 전",
+  sleepy: "입맛 깨우기", rainy: "비 오는 날",
+};
+for (const [mood, label] of Object.entries(situationLabels)) {
   const candidates = getCandidateMenus(menus, filters({ moods: [mood] }));
-  assert(candidates.every((menu) => !menu.blockedMoods.includes(mood) && !menu.avoidMoods.includes(mood)), `${mood} 강한 필터에 차단/피하기 메뉴가 들어왔습니다.`);
+  const ids = new Set(candidates.map((item) => item.id));
+  for (const menu of eligibleMenus) {
+    if (menu.situation_tags.includes(label)) {
+      assert(ids.has(menu.id) && !menu.avoidMoods.includes(mood), `${menu.name}: ${label} 태그와 추천 조건이 충돌합니다.`);
+    }
+    if (menu.blockedMoods.includes(mood) || (STRONG_MOOD_KEYS.includes(mood) && menu.avoidMoods.includes(mood))) {
+      assert(!ids.has(menu.id), `${menu.name}: ${label} 조건에서 제외되지 않았습니다.`);
+    }
+    if (mood === "noTime" && menu.keywords.includes("빠름")) assert(ids.has(menu.id), `${menu.name}: 빠름 표시를 확인하세요.`);
+    if (mood === "soup" && menu.keywords.some((word) => word.includes("국물"))) assert(ids.has(menu.id), `${menu.name}: 국물 표시를 확인하세요.`);
+  }
+}
+
+const hangoverNames = new Set(getCandidateMenus(menus, filters({ moods: ["hangover"] })).map((menu) => menu.name));
+for (const name of ["단호박수프", "렌틸수프", "국물떡볶이", "김치나베돈카츠", "닭볶음탕"]) {
+  assert(!hangoverNames.has(name), `${name}: 국물만으로 해장 메뉴가 되면 안 됩니다.`);
 }
 
 for (const category of [...new Set(menus.map((menu) => menu.category))]) {
@@ -132,7 +153,9 @@ for (const category of [...new Set(menus.map((menu) => menu.category))]) {
 }
 
 const dietNames = new Set(getCandidateMenus(menus, filters({ moods: ["diet"] })).map((menu) => menu.name));
-assert(!dietNames.has("된장찌개") && !dietNames.has("순두부찌개"), "된장찌개 또는 순두부찌개가 다이어트 후보에 들어왔습니다.");
+for (const name of ["된장찌개", "순두부찌개", "마파두부밥", "유산슬덮밥", "갈치조림"]) {
+  assert(!dietNames.has(name), `${name}: 다이어트 후보에 들어왔습니다.`);
+}
 assert(isColdMenu(menus.find((menu) => menu.name === "냉면")), "냉면이 차가운 메뉴로 분류되지 않았습니다.");
 assert(isColdMenu(menus.find((menu) => menu.name === "중화냉면")), "중화냉면이 차가운 메뉴로 분류되지 않았습니다.");
 assert(isColdMenu(menus.find((menu) => menu.name === "묵밥")), "묵밥이 차가운 메뉴로 분류되지 않았습니다.");

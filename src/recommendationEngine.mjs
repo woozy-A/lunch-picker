@@ -199,33 +199,45 @@ function countSharedValues(left = [], right = []) {
   return left.filter((value) => rightValues.has(value)).length;
 }
 
-function scoreSimilarMenu(menu, featuredMenu) {
-  const sharedTags = countSharedValues(menu.tags, featuredMenu.tags);
-  const sharedIngredients = countSharedValues(menu.ingredients, featuredMenu.ingredients);
-  let score = sharedTags * 18 + sharedIngredients * 10;
+// These generic labels are common even on unrelated dishes (e.g. rice and vegetables).
+const GENERIC_INGREDIENTS = new Set(["밥", "쌀", "채소", "대파", "양파"]);
+function dishFamily(menu) {
+  if (hasTag(menu, ["hotpot"])) return "전골";
+  return menu.name.match(/짬뽕|짜장|국밥|칼국수|우동|라멘|비빔밥|김밥|떡볶이|돈카츠|버거|피자|포케|샌드위치|샐러드|파스타|볶음밥|마요덮밥|찌개|전골|만두/)?.[0];
+}
 
+function scoreSimilarMenu(menu, featuredMenu, filters) {
+  const sharedTags = countSharedValues(menu.tags, featuredMenu.tags);
+  const sharedIngredients = countSharedValues(menu.ingredients?.filter((item) => !GENERIC_INGREDIENTS.has(item)), featuredMenu.ingredients);
+  let score = sharedTags * 14 + sharedIngredients * 12;
+
+  const family = dishFamily(menu);
+  if (family && family === dishFamily(featuredMenu)) score += 32;
+  if (hasTag(menu, ["hotpot"]) !== hasTag(featuredMenu, ["hotpot"])) score -= 24;
   if (menu.category === featuredMenu.category) score += 26;
   if ((menu.soupLevel > 0) === (featuredMenu.soupLevel > 0)) score += 22;
-  if (menu.soupLevel > 0 && isColdMenu(menu) === isColdMenu(featuredMenu)) score += 14;
-  if (menu.priceLevel === featuredMenu.priceLevel) score += 16;
+  if (isColdMenu(menu) !== isColdMenu(featuredMenu)) score -= 48;
+  const budget = getMenuBudgetTag(menu);
+  const targetBudget = getMenuBudgetTag(featuredMenu);
+  if (budget === targetBudget) score += 16;
+  if (budget === "오늘은 써도 됨" && targetBudget === "가볍게") score -= 40;
   if (menu.spicy === featuredMenu.spicy) score += 10;
   if (menu.healthy === featuredMenu.healthy) score += 8;
   if (menu.quick === featuredMenu.quick) score += 6;
   if (menu.meat === featuredMenu.meat) score += 5;
 
-  return score + menu.baseLikes / 100;
+  return score + menu.baseLikes / 100 + Math.log2(getLunchWeight(menu, filters)) * 16;
 }
 
-export function getSimilarMenus(menus, featuredMenu, recent) {
+export function getSimilarMenus(menus, featuredMenu, recent, filters = {}) {
   if (!featuredMenu) return [];
 
   const ranked = menus.filter((menu) => menu.id !== featuredMenu.id)
-    .map((menu) => ({ ...menu, similarScore: scoreSimilarMenu(menu, featuredMenu) }))
+    .map((menu) => ({ ...menu, similarScore: scoreSimilarMenu(menu, featuredMenu, filters) }))
     .sort((a, b) => Number(recent.has(a.id)) - Number(recent.has(b.id)) || b.similarScore - a.similarScore);
 
   // Offer one close match and one different direction within the same filters.
-  const family = (menu) => menu.name.match(/짬뽕|짜장|국밥|우동|라멘|비빔밥|김밥|떡볶이|돈카츠|버거|피자|포케|샌드위치|샐러드|파스타|볶음밥|마요덮밥/)?.[0];
-  if (ranked.length < 3 || !family(ranked[0])) return ranked.slice(0, 2);
-  const other = ranked.find((menu) => family(menu) !== family(ranked[0]) && !recent.has(menu.id));
+  if (ranked.length < 3 || !dishFamily(ranked[0])) return ranked.slice(0, 2);
+  const other = ranked.find((menu) => dishFamily(menu) !== dishFamily(ranked[0]) && !recent.has(menu.id));
   return [ranked[0], other || ranked[1]];
 }

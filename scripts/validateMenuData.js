@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { createHash } = require("node:crypto");
 
 const projectRoot = path.resolve(__dirname, "..");
 const menuPath = path.join(projectRoot, "src/data/menus.json");
@@ -15,6 +16,7 @@ const imageReviewQueue = fs.existsSync(imageReviewQueuePath)
 const errors = [];
 const seenIds = new Set();
 const seenNames = new Set();
+const imageOwners = new Map();
 const numericRanges = {
   spiceLevel: [0, 3],
   soupLevel: [0, 2],
@@ -160,9 +162,20 @@ menus.forEach((menu) => {
   }
 
   const imageEntries = [...(Array.isArray(menu.imageUrls) ? menu.imageUrls : []), menu.imageUrl];
-  imageEntries.map(getImageUrl).filter(isLocalImage).forEach((url) => {
+  const localUrls = new Set(imageEntries.map(getImageUrl).filter(isLocalImage));
+  if (lunchPolicy?.enabled !== false && !/^(?:\.\/)?assets\/menu(?:-cache|-reviewed)?\//.test(menu.imageUrl)) {
+    report(menu, "자동 추천 메뉴에는 빌드에 포함되는 로컬 대표 사진이 필요합니다.");
+  }
+  localUrls.forEach((url) => {
     const assetPath = path.join(projectRoot, url.replace(/^\.\//, ""));
-    if (!fs.existsSync(assetPath)) report(menu, `로컬 이미지가 없습니다: ${url}`);
+    if (!fs.existsSync(assetPath) || !fs.statSync(assetPath).isFile()) return report(menu, `로컬 이미지가 없습니다: ${url}`);
+    if (lunchPolicy?.enabled === false) return;
+    const bytes = fs.readFileSync(assetPath);
+    if (!bytes.length) return report(menu, `이미지 파일이 비었습니다: ${url}`);
+    const digest = createHash("sha256").update(bytes).digest("hex");
+    const owner = imageOwners.get(digest);
+    if (owner && owner !== menu.name) report(menu, `${owner} 메뉴와 같은 이미지입니다: ${url}`);
+    imageOwners.set(digest, menu.name);
   });
 
   if (menu.imageReview?.status === "approved") {

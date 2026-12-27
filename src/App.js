@@ -560,8 +560,8 @@ import {
     const visibleMenus = React.useMemo(() => candidates.filter((menu) => !skippedIds.includes(menu.id)), [candidates, skippedIds]);
     const similarMenus = React.useMemo(() => {
       const recent = new Set([...recentIds, ...getRecentMealIds(history)]);
-      return getSimilarMenus(visibleMenus, featured, recent);
-    }, [visibleMenus, featured, recentIds, history]);
+      return getSimilarMenus(visibleMenus, featured, recent, filters);
+    }, [visibleMenus, featured, recentIds, history, filters]);
     const activeLabels = getActiveLabels(filters);
     const recentAvoidRecords = React.useMemo(() => getRecentAvoidRecords(history), [history]);
     const historyCalendar = React.useMemo(() => buildHistoryCalendar(history, calendarCursor), [history, calendarCursor]);

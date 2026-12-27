@@ -65,6 +65,18 @@ test("the two alternatives offer variety without reviving a recent or skipped ch
   assert.ok(next.every((item) => ![pick.id, recent.id, skipped.id].includes(item.id)));
 });
 
+test("lunch alternatives favor a similar meal, budget and serving temperature", () => {
+  const menus = JSON.parse(fs.readFileSync(new URL("../src/data/menus.json", import.meta.url), "utf8"));
+  const pool = getCandidateMenus(menus, { categories: [], moods: [], budget: "상관없음" });
+  const alternatives = (name) => getSimilarMenus(pool, pool.find((m) => m.name === name), new Set());
+  const buffet = alternatives("한식뷔페");
+  assert.ok(buffet.some((m) => m.name === "백반정식"));
+  assert.ok(buffet.every((m) => m.budget_tag !== "오늘은 써도 됨"));
+  assert.ok(alternatives("묵밥").every((m) => m.tags.includes("cold") || m.tags.includes("cold-soup")));
+  assert.ok(alternatives("닭칼국수").some((m) => m.name === "칼국수"));
+  assert.ok(alternatives("만두전골").some((m) => m.tags.includes("hotpot")));
+});
+
 test("narrow rerolls return older options before repeating a recent draw or meal", () => {
   const ids = ["curr", "last", "older", "oldest", "yesterday", "rejected"];
   const pool = ids.map((id) => ({ id }));

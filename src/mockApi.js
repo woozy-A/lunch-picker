@@ -233,14 +233,15 @@ function createLunchApi(global, uid = "") {
   function buildLunchRecord(menu, context, previousRecord) {
     const profile = context.profile || getProfile();
     const dateKey = context.date || getLocalDateKey();
-    const location = context.location || profile?.location || null;
+    // An explicit null means this search proceeded without location permission.
+    const location = context.location === undefined ? profile?.location || null : context.location;
     const isSameMenuAsPrevious = previousRecord && (previousRecord.menuId === menu.id || previousRecord.name === menu.name);
     const restaurantName = normalizeRestaurantName(context.restaurantName || (isSameMenuAsPrevious ? previousRecord?.restaurantName : ""));
     return {
       id: previousRecord?.id || `${dateKey}-${menu.id}-${Date.now()}`,
       anonymousId: profile?.anonymousId || "",
       nickname: profile?.nickname || "",
-      regionName: context.regionName || previousRecord?.regionName || "",
+      regionName: context.regionName ?? previousRecord?.regionName ?? "",
       locationLabel: location ? context.locationLabel || profile?.locationLabel || previousRecord?.locationLabel || "현재 위치" : "",
       location: location
         ? {

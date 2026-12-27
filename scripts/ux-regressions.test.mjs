@@ -25,6 +25,16 @@ function fixture() {
 }
 const menu = { id: "kimchi", name: "김치찌개", category: "한식" };
 
+test("a name-only restaurant search does not reuse old coordinates or region", () => {
+  const { api } = fixture();
+  api.saveProfile({ location: { latitude: 35, longitude: 129 }, locationLabel: "이전 위치" });
+  const record = api.buildLunchRecord(menu, { location: null, regionName: "", source: "restaurant" },
+    { regionName: "이전 위치", locationLabel: "이전 위치" });
+  assert.equal(record.location, null);
+  assert.equal(record.locationLabel, "");
+  assert.equal(record.regionName, "");
+});
+
 test("Google accounts and guests keep separate profiles, choices, skips and feedback", () => {
   const { api, forAccount, store } = fixture();
   api.saveProfile({ nickname: "비회원" });

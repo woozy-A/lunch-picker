@@ -1,6 +1,7 @@
 import MenuPhoto from "./MenuPhoto.jsx";
 import googleIcon from "./google-signin.svg";
 import { useLunchSync } from "./useLunchSync.js";
+import { menuMapUrl, searchNearby } from "./nearbySearch.mjs";
 import { createLunchAnalytics } from "./analytics.mjs";
 import { RefreshCw, ChevronLeft, ChevronRight, Download, Check, MapPin, SlidersHorizontal, CircleUserRound, Soup, X, Undo2, Trash2, Ban, Info, RotateCcw, Flame, Leaf, UserRound, Utensils, Wallet, CookingPot, UsersRound, LogOut } from "lucide-react";
 import {
@@ -239,15 +240,6 @@ import {
     return text;
   }
 
-  function escapeHtml(value) {
-    return String(value == null ? "" : value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
   function getMoodLabel(key) {
     return MOOD_OPTIONS.find((mood) => mood.key === key)?.label || key;
   }
@@ -292,15 +284,6 @@ import {
   function getProfileLocationLabel(profile) {
     if (!profile?.location) return "";
     return profile.locationLabel || "현재 위치";
-  }
-
-  function getMenuSearchUrl(menu, profile) {
-    const query = encodeURIComponent(menu.searchName || menu.name);
-    const location = profile?.location;
-    if (location?.latitude && location?.longitude) {
-      return `https://map.naver.com/p/search/${query}?c=${location.longitude},${location.latitude},15,0,0,0,dh`;
-    }
-    return `https://map.naver.com/p/search/${query}`;
   }
 
   function getFeedbackAdjustment(feedback) {
@@ -619,6 +602,9 @@ import {
     const [feedbackVersion, setFeedbackVersion] = React.useState(0);
     const [isFindingNearby, setIsFindingNearby] = React.useState(false);
     const [nearbyStatus, setNearbyStatus] = React.useState("");
+    const [blockedSearch, setBlockedSearch] = React.useState(null);
+    const cancelSearch = React.useRef(null);
+    React.useEffect(() => () => cancelSearch.current?.(), []);
     const [restaurantPrompt, setRestaurantPrompt] = React.useState(null);
     const [restaurantName, setRestaurantName] = React.useState("");
     const [isLoading, setIsLoading] = React.useState(true);
@@ -771,53 +757,6 @@ import {
       setProfilePromptContext("");
     }
 
-    function openSearchWindow(url, mapWindow) {
-      if (mapWindow && !mapWindow.closed) {
-        try {
-          mapWindow.opener = null;
-        } catch (error) {
-          // Some browsers block opener changes. Navigation is still the important part.
-        }
-        mapWindow.location.href = url;
-        return;
-      }
-      global.open(url, "_blank", "noreferrer");
-    }
-
-    function writeNearbyWaitingPage(mapWindow, menu) {
-      if (!mapWindow?.document || mapWindow.closed) return;
-      const menuName = escapeHtml(menu.name);
-      try {
-        mapWindow.document.open();
-        mapWindow.document.write(`<!doctype html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${menuName} 근처 식당 찾는 중</title>
-    <style>
-      :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fffaf2; color: #171512; }
-      main { width: min(420px, calc(100% - 40px)); padding: 28px; border: 1px solid #e9ddce; border-radius: 28px; background: #fffdf8; box-shadow: 0 20px 60px rgba(45, 37, 27, 0.12); }
-      span { display: inline-block; margin-bottom: 12px; padding: 7px 12px; border-radius: 999px; background: #e5f3ee; color: #196253; font-weight: 900; }
-      h1 { margin: 0 0 12px; font-size: 26px; line-height: 1.2; }
-      p { margin: 0; color: #6d665f; line-height: 1.55; font-size: 15px; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <span>위치 확인 중</span>
-      <h1>${menuName} 근처 식당을 찾고 있어요</h1>
-      <p>브라우저에서 위치 권한을 허용하면 현재 위치 기준으로 검색 결과가 열립니다. 권한을 거절하면 메뉴명으로만 검색합니다.</p>
-    </main>
-  </body>
-</html>`);
-        mapWindow.document.close();
-      } catch (error) {
-        // Cross-window write can fail in some browser privacy modes. The search fallback still works.
-      }
-    }
-
     function setTemporaryNearbyStatus(message, duration = 3200) {
       setNearbyStatus(message);
       window.setTimeout(() => {
@@ -825,19 +764,13 @@ import {
       }, duration);
     }
 
-    function openRestaurantPrompt(menu, context = {}) {
-      if (!menu || currentMenuRef.current !== menu.id) return;
-      const promptProfile = context.profile || profile;
-      const location = context.location || promptProfile?.location || null;
-      const locationLabel = context.locationLabel || getProfileLocationLabel(promptProfile) || "";
+    function openRestaurantPrompt(menu, location = null) {
       setRestaurantPrompt({
         menuId: menu.id,
         menuName: menu.name,
         category: menu.category,
-        regionName: context.regionName || locationLabel,
-        locationLabel,
+        locationLabel: getApproxLocationLabel(location),
         location,
-        openedAt: new Date().toISOString(),
       });
       setRestaurantName("");
     }
@@ -850,72 +783,31 @@ import {
     function findNearby(menu = featured) {
       if (!menu || isFindingNearby) return;
       analytics.nearby(menu.id);
-      const fallbackUrl = getMenuSearchUrl(menu);
-
-      if (!global.navigator?.geolocation) {
-        global.open(fallbackUrl, "_blank", "noreferrer");
-        setToast("이 브라우저는 위치 확인을 지원하지 않아 메뉴명으로 검색합니다.");
-        setTemporaryNearbyStatus("위치 확인을 지원하지 않아 메뉴명으로만 검색을 엽니다.");
-        openRestaurantPrompt(menu, {
-          regionName: profileLocationLabel,
-          locationLabel: profileLocationLabel,
-          location: profile?.location || null,
-        });
-        return;
-      }
-
-      const mapWindow = global.open("", "_blank");
-      writeNearbyWaitingPage(mapWindow, menu);
+      setBlockedSearch(null);
+      setNearbyStatus("");
       setIsFindingNearby(true);
-      setNearbyStatus(`${menu.name} 근처 식당을 찾기 위해 위치 권한을 확인하고 있습니다.`);
-      setToast("위치 권한을 확인해주세요. 허용하면 현재 위치 기준으로 찾습니다.");
-
-      global.navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const location = {
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude,
-            accuracy: Math.round(position.coords.accuracy || 0),
-            capturedAt: new Date().toISOString(),
-          };
+      cancelSearch.current = searchNearby(global, menu, (result, location) => {
+        cancelSearch.current = null;
+        setIsFindingNearby(false);
+        if (result === "cancelled") return;
+        if (result === "blocked") {
+          setBlockedSearch(menu);
+          return;
+        }
+        if (currentMenuRef.current !== menu.id) return;
+        if (location) {
           const locationLabel = getApproxLocationLabel(location);
-          let savedProfile = { ...localProfile, regionName: "", locationLabel, location };
           try {
-            savedProfile = api.saveProfile(savedProfile);
-            setLocalProfile(savedProfile);
+            setLocalProfile(api.saveProfile({ regionName: "", locationLabel, location }));
           } catch {
-            // Searching is still possible when browser storage is unavailable.
+            // Map search still works without browser storage.
           }
-          openSearchWindow(getMenuSearchUrl(menu, { location }), mapWindow);
-          openRestaurantPrompt(menu, {
-            profile: savedProfile,
-            regionName: locationLabel,
-            locationLabel,
-            location,
-          });
-          setToast(`${locationLabel} 기준으로 ${menu.name}을 찾습니다.`);
-          setTemporaryNearbyStatus(`${locationLabel} 기준으로 ${menu.name} 검색을 열었습니다.`);
-          setIsFindingNearby(false);
-        },
-        (locationError) => {
-          const denied = locationError.code === locationError.PERMISSION_DENIED;
-          const fallbackMessage = denied ? "위치 권한 없이 메뉴명으로 검색을 엽니다." : "위치를 가져오지 못해 메뉴명으로 검색을 엽니다.";
-          openSearchWindow(fallbackUrl, mapWindow);
-          openRestaurantPrompt(menu, {
-            regionName: profileLocationLabel,
-            locationLabel: profileLocationLabel,
-            location: profile?.location || null,
-          });
-          setToast(denied ? "위치 권한 없이 메뉴명으로 검색합니다." : "위치를 가져오지 못해 메뉴명으로 검색합니다.");
-          setTemporaryNearbyStatus(fallbackMessage);
-          setIsFindingNearby(false);
-        },
-        {
-          enableHighAccuracy: true,
-          timeout: 10000,
-          maximumAge: 1000 * 60 * 5,
-        },
-      );
+          setTemporaryNearbyStatus(`${locationLabel} 기준으로 ${menu.name} 검색을 열었어요.`);
+        } else {
+          setTemporaryNearbyStatus("위치 없이 메뉴명으로 검색을 열었어요.");
+        }
+        openRestaurantPrompt(menu, location);
+      });
     }
 
     function recommend(nextCandidates = candidates, { nextFilters = filters, resetSkipped = false, rejected, reroll = false } = {}) {
@@ -1049,6 +941,8 @@ import {
     }
 
     function pickSpecificMenu(menu, reroll = false) {
+      setBlockedSearch(null);
+      setNearbyStatus("");
       // The draw is final immediately. Only the old photo stays for the transition.
       const previous = reroll && resultRef.current?.querySelector(".verdict-photo img");
       const animate = previous?.naturalWidth && !global.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1110,9 +1004,9 @@ import {
         selectedMoods: filters.moods,
         moodLabels: filters.moods.map(getMoodLabel),
         budgetMode: filters.budget,
-        regionName: restaurantPrompt.regionName || restaurantPrompt.locationLabel || profileLocationLabel,
-        locationLabel: restaurantPrompt.locationLabel || profileLocationLabel,
-        location: restaurantPrompt.location || profile?.location || null,
+        regionName: restaurantPrompt.locationLabel,
+        locationLabel: restaurantPrompt.locationLabel,
+        location: restaurantPrompt.location,
       }, `${trimmedRestaurantName}, 내 점심로그에 저장했어요.`);
       if (!saved) return;
       closeRestaurantPrompt();
@@ -1307,6 +1201,15 @@ import {
                           </button>
                         </div>
                       </aside>
+                    )}
+                    {blockedSearch?.id === featured.id && (
+                      <p className="nearby-status" role="status">
+                        새 탭이 차단됐어요.{" "}
+                        <a href={menuMapUrl(featured)} target="_blank" rel="noreferrer"
+                          onClick={() => { setBlockedSearch(null); openRestaurantPrompt(featured); }}>
+                          네이버 지도에서 {featured.name} 검색
+                        </a>
+                      </p>
                     )}
                     {nearbyStatus && (
                       <p className="nearby-status" role="status">

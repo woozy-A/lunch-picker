@@ -37,6 +37,8 @@ jobs:
         run: npm run check:data
 
       - name: Build
+        env:
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: npm run build
 
       - name: Upload Pages artifact

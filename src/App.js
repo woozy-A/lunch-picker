@@ -1077,8 +1077,8 @@ import {
       return (
         <main className="app-shell">
           <section className="empty-state">
-            <h1>오늘의 메뉴를 준비하고 있어요</h1>
-            <p className="muted">메뉴 후보를 불러오고 있습니다.</p>
+            <h1>밥픽 · 오늘 점심 뭐 먹지?</h1>
+            <p className="muted" role="status">오늘의 메뉴를 준비하고 있어요.</p>
           </section>
         </main>
       );
@@ -1098,7 +1098,10 @@ import {
     return (
       <main className="app-shell">
         <header className="top-bar">
-          <div className="brand"><Soup size={32} strokeWidth={2.4} aria-hidden="true" />밥픽</div>
+          <h1 className="brand">
+            <Soup size={32} strokeWidth={2.4} aria-hidden="true" />밥픽
+            <span className="visually-hidden"> · 직장인 점심 메뉴 추천</span>
+          </h1>
           <nav className="view-switch" aria-label="화면 선택">
             <button aria-pressed={view === "pick"} onClick={() => setView("pick")}>오늘의 메뉴</button>
             <button aria-pressed={view === "history"} onClick={() => setView("history")}>점심 기록</button>
@@ -1143,7 +1146,7 @@ import {
                   <div className="verdict-copy">
                     <div className="verdict-label"><strong>{isFeaturedSaved ? "오늘의 점심" : "오늘의 픽"}</strong><span>{featured.category}</span></div>
                     <div aria-live="polite" aria-atomic="true" className="dish-text">
-                      <h1 key={featured.id} className={getMenuNameSizeClass(featured.name)}>{featured.name}</h1>
+                      <h2 key={featured.id} className={getMenuNameSizeClass(featured.name)}>{featured.name}</h2>
                       <p>{getMenuCatchphrase(featured)}</p>
                     </div>
                     <div className="traits">

@@ -54,7 +54,7 @@ import { X } from "lucide-react";
             </div>
 
             <section className="filter-section">
-              <h3>주요 재료</h3>
+              <h3>{menu.exampleName && menu.exampleName !== menu.name ? `${menu.exampleName}의 주요 재료` : "주요 재료"}</h3>
               <ul className="ingredient-list">
                 {menu.ingredients.map((ingredient) => (
                   <li className="chip" key={ingredient}>

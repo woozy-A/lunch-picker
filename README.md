@@ -43,9 +43,9 @@ node scripts/cacheMenuImages.js --limit=8 --per-menu=3 --delay=1600
 
 ## 구현 범위
 
-- 250개 메뉴 데이터베이스: 자동 추천 245개, 중복·사이드 5개는 기록 호환성을 위해 보관
+- 메뉴 데이터 257개 중 11개는 기록 전용. 나머지 246개에서 식당을 고르는 기준으로 묶은 185가지 점심을 추천
 - [직장인 단골 14종과 메뉴 검토 근거](reports/LUNCH_REFRESH_2026-12-27.md): 일반 추첨과 별개로 적용하는 선택 조건
-- 별미·특별식 22개는 조절 가능한 상대 가중치로 빈도 조정. 법카·월급날 선택 시 고급 메뉴의 기본 빈도 복원
+- 기본 추천 185가지 중 169가지는 동일 확률, 별미·특별식 16가지는 상대 가중치로 빈도 조정
 - 직장인 상황 기반 필터링: 월급 전, 해장, 혼밥, 팀점심 등
 - 기본·종류·예산·단골 추첨은 인기 점수와 무관하게 전체 후보에서 선택. 입맛·상황은 필수 조건을 지킨 전체 후보에서 적합도에 따라 가중 추첨
 - 최근 먹은 메뉴 회피와 "오늘은 아님" 피드백 반영
@@ -63,5 +63,6 @@ node scripts/cacheMenuImages.js --limit=8 --per-menu=3 --delay=1600
 - `src/DetailModal.js`: 상세/피드백 모달
 - `src/mockApi.js`: 메뉴 로딩, 피드백 저장, 인기 순위 Mock API
 - `src/data/menus.json`: 메뉴 데이터
+- `src/data/lunchGroups.json`: 한 식당에서 고르는 옵션과 검색어. 첫 ID가 대표 ID, aliases는 점심 기록용 별칭
 - `scripts/validateMenuData.js`: 메뉴 필드와 로컬 사진 경로 검사
 - `.github/workflows/deploy-pages.yml`: GitHub Pages 자동 배포

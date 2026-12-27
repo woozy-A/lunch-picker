@@ -10,6 +10,7 @@ const imageReviewQueuePath = path.join(projectRoot, "reports/menu-image-review-q
 const menus = JSON.parse(fs.readFileSync(menuPath, "utf8"));
 const filterDataset = JSON.parse(fs.readFileSync(filterDatasetPath, "utf8"));
 const recommendationRules = JSON.parse(fs.readFileSync(recommendationRulesPath, "utf8"));
+const lunchGroups = require("../src/data/lunchGroups.json");
 const imageReviewQueue = fs.existsSync(imageReviewQueuePath)
   ? JSON.parse(fs.readFileSync(imageReviewQueuePath, "utf8"))
   : [];
@@ -186,6 +187,34 @@ menus.forEach((menu) => {
   }
 });
 
+// A topping or alternative spelling must never create another ticket in the draw.
+const groupedIds = new Set();
+const choiceByName = new Map();
+function registerName(name, id) {
+  const key = name.replace(/\s+/g, "");
+  if (!key || (choiceByName.has(key) && choiceByName.get(key) !== id)) {
+    errors.push(`점심 이름 또는 별칭이 중복되거나 비어 있습니다: ${name}`);
+  }
+  choiceByName.set(key, id);
+}
+for (const group of lunchGroups) {
+  if (!group.ids.length) errors.push(`${group.name}: 대표 메뉴가 없습니다.`);
+  for (const id of group.ids) {
+    const menu = menus.find((item) => item.id === id);
+    if (!menu || menu.lunchRecommendation?.enabled === false || groupedIds.has(id)) {
+      errors.push(`${group.name}: 없는 메뉴, 제외된 메뉴 또는 중복 묶음입니다: ${id}`);
+    }
+    groupedIds.add(id);
+    if (menu) registerName(menu.name, group.ids[0]);
+  }
+  registerName(group.name, group.ids[0]);
+  if (group.searchName) registerName(group.searchName, group.ids[0]);
+  for (const alias of group.aliases || []) registerName(alias, group.ids[0]);
+}
+for (const menu of menus) {
+  if (!groupedIds.has(menu.id)) registerName(menu.name, menu.id);
+}
+
 const reviewQueueIds = new Set();
 Object.keys(recommendationRules.lunchOverrides || {}).forEach((id) => {
   if (!seenIds.has(id)) errors.push(`점심 추천 규칙에 존재하지 않는 메뉴가 있습니다: ${id}`);
@@ -217,6 +246,9 @@ if (filterDataset.length !== menus.length) {
 filterDataset.forEach((item, index) => {
   if (item.name !== menus[index]?.name) {
     errors.push(`필터 데이터 ${index + 1}번 메뉴 순서가 menus.json과 다릅니다.`);
+  }
+  if (item.description !== menus[index]?.description) {
+    errors.push(`필터 데이터 ${index + 1}번 메뉴 설명이 menus.json과 다릅니다.`);
   }
   if (JSON.stringify(item.walletTags || []) !== JSON.stringify(menus[index]?.walletTags || [])) {
     errors.push(`필터 데이터 ${index + 1}번 메뉴의 walletTags가 menus.json과 다릅니다.`);

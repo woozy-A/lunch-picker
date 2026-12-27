@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import { test } from "node:test";
-import { getAvailableCandidates, getCandidateMenus, getSimilarMenus, pickRecommendation, getLunchWeight } from "../src/recommendationEngine.mjs";
+import {
+  findRecordedMenu, getAvailableCandidates, getCandidateMenus, getSimilarMenus, pickRecommendation,
+  getLunchWeight, lunchChoiceId, recordedChoiceId,
+} from "../src/recommendationEngine.mjs";
 
 const source = fs.readFileSync(new URL("../src/mockApi.js", import.meta.url), "utf8")
   .replace('new URL("./data/menus.json", import.meta.url)', 'new URL("http://example.invalid/menus.json")');
@@ -111,11 +114,71 @@ test("explicit rejections survive every repetition fallback", () => {
 test("narrow real-menu reproduction never revives rejected udon", () => {
   const menus = JSON.parse(fs.readFileSync(new URL("../src/data/menus.json", import.meta.url), "utf8"));
   const pool = getCandidateMenus(menus, { categories: ["일식"], moods: ["hangover", "noTime"], budget: "월급날" });
-  const udon = pool.find((item) => item.name === "니쿠우동");
-  assert.ok(udon);
+  const udon = pool.find((item) => item.name === "우동");
+  assert.equal(udon.exampleName, "니쿠우동");
+  assert.equal(udon.searchName, "우동");
+  assert.equal(udon.id, lunchChoiceId(udon.exampleId));
   const remaining = getAvailableCandidates(pool, { skippedIds: [udon.id], recentIds: pool.map((item) => item.id) });
   assert.ok(remaining.length);
   assert.ok(remaining.every((item) => item.id !== udon.id));
+});
+
+test("a restaurant choice gets one ticket across filters, irrespective of topping count", () => {
+  const menus = JSON.parse(fs.readFileSync(new URL("../src/data/menus.json", import.meta.url), "utf8"));
+  const groups = JSON.parse(fs.readFileSync(new URL("../src/data/lunchGroups.json", import.meta.url), "utf8"));
+  for (const filter of [{}, { moods: ["diet"] }, { moods: ["spicy"] }, { budget: "법카" }, { categories: ["건강식"] }]) {
+    const filters = { categories: [], budget: "상관없음", moods: [], ...filter };
+    const pool = getCandidateMenus(menus, filters);
+    for (const group of groups) {
+      const variants = menus.filter((m) => group.ids.includes(m.id));
+      const matches = variants.filter((m) => getCandidateMenus([m], filters).length);
+      const tickets = pool.filter((m) => group.ids.includes(m.id));
+      assert.equal(tickets.length, matches.length ? 1 : 0, group.name);
+      if (!matches.length) continue;
+      const [choice] = tickets;
+      assert.equal(choice.name, group.name);
+      assert.equal(choice.id, group.ids[0]);
+      const example = matches.find((item) => item.id === choice.exampleId);
+      assert.equal(choice.imageUrl, example.imageUrl);
+      assert.equal(choice.searchName, group.searchName || group.name);
+      assert.ok(!getSimilarMenus(pool, choice, new Set(), filters).some((m) => m.id === choice.id));
+    }
+  }
+});
+
+test("manual toppings and previous IDs avoid the same restaurant choice without renaming history", () => {
+  const menus = JSON.parse(fs.readFileSync(new URL("../src/data/menus.json", import.meta.url), "utf8"));
+  const pool = getCandidateMenus(menus, { categories: [], budget: "상관없음", moods: [] });
+  const sot = pool.find((m) => m.name === "솥밥");
+  assert.equal(findRecordedMenu(menus, "전복 솥밥").id, sot.id);
+  assert.equal(findRecordedMenu(menus, "스테이크솥밥").id, sot.id);
+  assert.equal(findRecordedMenu(menus, "솥밥 말고 집밥"), null);
+  const yesterday = { menuId: "manual-연어솥밥", name: "연어솥밥" };
+  const oldLunch = { menuId: "hl-006", name: "참치포케" };
+  const historyIds = [yesterday, oldLunch].map((record) => recordedChoiceId(record, menus));
+  const skippedIds = [lunchChoiceId("ff-003")];
+  const available = getAvailableCandidates(pool, { historyIds, skippedIds });
+  assert.ok(!available.some((m) => ["솥밥", "포케", "햄버거세트"].includes(m.name)));
+  assert.equal(oldLunch.name, "참치포케");
+  assert.equal(yesterday.name, "연어솥밥");
+});
+
+test("added dishes keep distinct tastes, budgets and serving temperatures", () => {
+  const menus = JSON.parse(fs.readFileSync(new URL("../src/data/menus.json", import.meta.url), "utf8"));
+  const draw = (moods = [], budget = "상관없음") => getCandidateMenus(menus, { categories: [], moods, budget });
+  const names = draw().map((m) => m.name);
+  for (const name of ["솥밥", "오리주물럭", "육회비빔밥", "치킨까스", "고기국수", "초계국수", "두부전골", "비빔밥", "김밥", "키토김밥"]) {
+    assert.equal(names.filter((item) => item === name).length, 1, name);
+  }
+  for (const name of ["난자완스밥", "감바스정식", "탄두리치킨", "치킨텐더세트", "단호박수프", "렌틸수프"]) {
+    assert.ok(!names.includes(name), name);
+  }
+  assert.ok(draw([], "법카").some((m) => m.name === "육회비빔밥"));
+  assert.ok(draw(["spicy", "team"]).some((m) => m.name === "오리주물럭"));
+  assert.ok(!draw(["solo"]).some((m) => m.name === "오리주물럭"));
+  assert.ok(!draw(["noTime"]).some((m) => m.name === "솥밥"));
+  assert.ok(draw(["soup"]).find((m) => m.name === "초계국수").tags.includes("cold"));
+  assert.ok(!draw(["spicy"]).some((m) => m.name === "굴짬뽕"));
 });
 
 test("rejections persist without a 24-menu limit and clear explicitly", () => {

@@ -137,6 +137,7 @@ const normalizedFilterDataset = filterDataset.map((item) => {
   if (!menu) throw new Error(`필터 데이터 메뉴를 찾지 못했습니다: ${item.name}`);
   return {
     ...item,
+    description: menu.description,
     situation_tags: menu.situation_tags,
     budget_tag: menu.budget_tag,
     walletTags: menu.walletTags,

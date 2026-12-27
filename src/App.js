@@ -1,6 +1,7 @@
 import MenuPhoto from "./MenuPhoto.jsx";
 import { RefreshCw, ChevronLeft, ChevronRight, Download, Check, MapPin, SlidersHorizontal, CircleUserRound, Soup, X, Undo2, Trash2, Ban, Info, RotateCcw, Flame, Leaf, UserRound, Utensils, Wallet, CookingPot, UsersRound } from "lucide-react";
 import {
+  findRecordedMenu,
   getAvailableCandidates,
   getSimilarMenus,
   getCandidateMenus as buildCandidateMenus,
@@ -9,8 +10,12 @@ import {
   hasTag,
   isColdMenu,
   isFastMenu,
+  isLunchRecommendationEnabled,
+  lunchChoiceId,
+  lunchChoiceName,
   matchesBudgetFilter,
   pickRecommendation,
+  recordedChoiceId,
   scoreMenu as calculateMenuScore,
 } from "./recommendationEngine.mjs";
 
@@ -168,11 +173,11 @@ import {
     });
   }
 
-  function getRecentMealIds(history = []) {
+  function getRecentMealIds(history, menus) {
     const recentKeys = new Set([getDateKey(), shiftDateKey(-1), shiftDateKey(-2)]);
     return history
       .filter((record) => recentKeys.has(getRecordDateKey(record)))
-      .map((record) => record.menuId)
+      .map((record) => recordedChoiceId(record, menus))
       .filter(Boolean);
   }
 
@@ -334,7 +339,7 @@ import {
 
   function getMenuCatchphrase(menu) {
     if (!menu) return "";
-    return MENU_CATCHPHRASES[menu.name] || menu.description || `${menu.name}, 오늘 점심 후보로 충분합니다.`;
+    return MENU_CATCHPHRASES[menu.exampleName || menu.name] || menu.description || `${menu.name}, 오늘 점심 후보로 충분합니다.`;
   }
 
   function getDisplayKeywords(menu) {
@@ -533,7 +538,7 @@ import {
     const [featured, setFeatured] = React.useState(null);
     const [outgoingPhoto, setOutgoingPhoto] = React.useState(null);
     const [recentIds, setRecentIds] = React.useState([]);
-    const [skippedIds, setSkippedIds] = React.useState(() => app.api.getSkippedMenuIds());
+    const [skippedIds, setSkippedIds] = React.useState(() => [...new Set(app.api.getSkippedMenuIds().map(lunchChoiceId))]);
     const [selectedMenu, setSelectedMenu] = React.useState(null);
     const [toast, setToast] = React.useState("");
     const [feedbackVersion, setFeedbackVersion] = React.useState(0);
@@ -560,9 +565,9 @@ import {
       : 0, [isFilterOpen, menus, draftFilters, skippedIds]);
     const visibleMenus = React.useMemo(() => candidates.filter((menu) => !skippedIds.includes(menu.id)), [candidates, skippedIds]);
     const similarMenus = React.useMemo(() => {
-      const recent = new Set([...recentIds, ...getRecentMealIds(history)]);
+      const recent = new Set([...recentIds, ...getRecentMealIds(history, menus)]);
       return getSimilarMenus(visibleMenus, featured, recent, filters);
-    }, [visibleMenus, featured, recentIds, history, filters]);
+    }, [visibleMenus, featured, recentIds, history, menus, filters]);
     const activeLabels = getActiveLabels(filters);
     const recentAvoidRecords = React.useMemo(() => getRecentAvoidRecords(history), [history]);
     const historyCalendar = React.useMemo(() => buildHistoryCalendar(history, calendarCursor), [history, calendarCursor]);
@@ -573,9 +578,10 @@ import {
           .sort((a, b) => new Date(b.decidedAt || 0) - new Date(a.decidedAt || 0)),
       [history, selectedCalendarDate],
     );
-    const menuNameOptions = React.useMemo(() => [...new Set(menus.map((menu) => menu.name))].sort((a, b) => a.localeCompare(b, "ko-KR")), [menus]);
+    const menuNameOptions = React.useMemo(() => [...new Set(menus.filter(isLunchRecommendationEnabled).map(lunchChoiceName))]
+      .sort((a, b) => a.localeCompare(b, "ko-KR")), [menus]);
     const profileLocationLabel = getProfileLocationLabel(profile);
-    const isFeaturedSaved = Boolean(featured && history.some((record) => record.date === getDateKey() && record.menuId === featured.id));
+    const isFeaturedSaved = Boolean(featured && history.some((record) => record.date === getDateKey() && recordedChoiceId(record, menus) === featured.id));
 
     function refreshHistory() {
       setHistory(app.api.getLunchHistory?.() || []);
@@ -811,7 +817,7 @@ import {
       const available = getAvailableCandidates(nextCandidates, {
         skippedIds: resetSkipped ? [] : rejected ? [...skippedIds, rejected.id] : skippedIds,
         recentIds,
-        historyIds: getRecentMealIds(history),
+        historyIds: getRecentMealIds(history, menus),
         currentId: featured?.id,
       });
       const next = pickRecommendation(available, nextFilters);
@@ -820,7 +826,7 @@ import {
         setFeatured(null);
         return;
       }
-      if (next.id === featured?.id) {
+      if (next.id === featured?.id && next.exampleId === featured.exampleId) {
         setToast("이 조건에 맞는 메뉴가 하나뿐이에요.");
         return;
       }
@@ -873,16 +879,6 @@ import {
       setManualMenuName(records[0]?.name || "");
     }
 
-    function findMenuByName(name) {
-      const trimmedName = name.trim();
-      if (!trimmedName) return null;
-      return (
-        menus.find((menu) => menu.name === trimmedName) ||
-        menus.find((menu) => menu.searchName === trimmedName) ||
-        null
-      );
-    }
-
     function saveManualHistory() {
       const trimmedName = manualMenuName.trim();
       if (!trimmedName) {
@@ -890,7 +886,7 @@ import {
         return;
       }
 
-      const matchedMenu = findMenuByName(trimmedName);
+      const matchedMenu = findRecordedMenu(menus, trimmedName);
       const manualMenu = matchedMenu ? { ...matchedMenu, name: trimmedName } : {
         id: `manual-${trimmedName.replace(/\s+/g, "-")}`,
         name: trimmedName,
@@ -990,13 +986,12 @@ import {
       }
       if (!restaurantPrompt) return;
 
-      const promptMenu =
-        menus.find((menu) => menu.id === restaurantPrompt.menuId) ||
-        (featured?.id === restaurantPrompt.menuId ? featured : null) || {
-          id: restaurantPrompt.menuId,
-          name: restaurantPrompt.menuName,
-          category: restaurantPrompt.category || "직접 입력",
-        };
+      // Adding a restaurant must not replace the recorded dish with a sample topping.
+      const today = history.find((record) => record.date === getDateKey());
+      const sameLunch = today && recordedChoiceId(today, menus) === restaurantPrompt.menuId;
+      const promptMenu = sameLunch
+        ? { id: today.menuId, name: today.name, category: today.category }
+        : { id: restaurantPrompt.menuId, name: restaurantPrompt.menuName, category: restaurantPrompt.category };
 
       const saved = mutateHistory(getDateKey(), () => app.api.saveRestaurantSelection(promptMenu, {
         profile,
@@ -1045,7 +1040,7 @@ import {
           const savedHistory = app.api.getLunchHistory?.() || [];
           const initialCandidates = getCandidateMenus(menuData, DEFAULT_FILTERS);
           const initialPool = getAvailableCandidates(initialCandidates, {
-            historyIds: getRecentMealIds(savedHistory), skippedIds: app.api.getSkippedMenuIds(),
+            historyIds: getRecentMealIds(savedHistory, menuData), skippedIds,
           });
           const savedProfile = app.api.getProfile?.();
           setMenus(menuData);

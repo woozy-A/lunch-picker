@@ -3465,9 +3465,9 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "초밥밥",
-      "생선",
-      "와사비"
+      "초밥용 밥",
+      "생선회",
+      "고추냉이"
     ],
     "tags": [
       "seafood",
@@ -3825,7 +3825,7 @@
     "id": "jp-005",
     "name": "돈코츠라멘",
     "category": "일식",
-    "description": "진한 돼지뼈 육수와 면으로 포만감이 큰 메뉴입니다.",
+    "description": "면이 불기 전에 한 젓가락. 차슈를 살짝 적셔 먹으면 진한 돼지뼈 육수가 배어들어요.",
     "priceLevel": "보통",
     "price": 11000,
     "prepMinutes": 12,
@@ -4852,7 +4852,7 @@
     "id": "ws-002",
     "name": "토마토파스타",
     "category": "양식",
-    "description": "새콤한 토마토소스가 부담 없이 들어가는 점심 파스타입니다.",
+    "description": "포크로 돌돌 감은 면에 새콤한 토마토소스가 따라와요. 남은 소스는 빵으로 쓱.",
     "priceLevel": "보통",
     "price": 12500,
     "prepMinutes": 13,
@@ -5476,7 +5476,7 @@
     "id": "ws-009",
     "name": "마르게리타피자",
     "category": "양식",
-    "description": "토마토, 바질, 치즈가 단순하게 어울리는 피자 메뉴입니다.",
+    "description": "갓 구운 피자 한 조각을 반으로 접어 보세요. 토마토와 바질 향이 치즈 사이로 올라와요.",
     "priceLevel": "보통",
     "price": 14000,
     "prepMinutes": 16,
@@ -5647,9 +5647,9 @@
       "reason": "마늘 오일에 담긴 새우와 빵"
     },
     "lunchRecommendation": {
-      "enabled": true,
-      "weight": 0.25,
-      "reason": "빵을 곁들이면 식사가 되지만 단독 점심 정식의 구성과 판매처 편차가 큼."
+      "enabled": false,
+      "weight": 0,
+      "reason": "감바스정식은 단독 점심으로 주문할 수 있는 곳이 한정적이라 기록용으로만 유지."
     }
   },
   {
@@ -9092,9 +9092,9 @@
       "reason": "붉은 향신료에 구운 닭다리와 민트 소스"
     },
     "lunchRecommendation": {
-      "enabled": true,
-      "weight": 0.25,
-      "reason": "탄두리치킨 단품보다 커리·난·밥 세트가 한 끼로 명확함."
+      "enabled": false,
+      "weight": 0,
+      "reason": "탄두리치킨 단품 대신 난과 밥을 곁들이는 인도커리를 추천."
     }
   },
   {
@@ -9192,7 +9192,7 @@
     "id": "hl-001",
     "name": "닭가슴살샐러드",
     "category": "건강식",
-    "description": "단백질과 채소를 빠르게 챙길 수 있는 가장 실용적인 선택입니다.",
+    "description": "아삭한 채소에 닭가슴살을 얹고 드레싱은 먹기 직전에 가볍게 버무려요.",
     "priceLevel": "보통",
     "price": 10500,
     "prepMinutes": 6,
@@ -10149,9 +10149,9 @@
       "reason": "렌틸콩과 당근이 보이는 수프"
     },
     "lunchRecommendation": {
-      "enabled": true,
-      "weight": 0.25,
-      "reason": "렌틸수프 단품은 판매처와 식사 구성 확인이 필요한 별미."
+      "enabled": false,
+      "weight": 0,
+      "reason": "렌틸수프 단품은 기록용으로만 유지."
     }
   },
   {
@@ -12032,9 +12032,9 @@
       "reason": "메뉴명, 구성, 음식 중심 구도와 식욕도를 대조해 승인한 밥픽 제작 이미지"
     },
     "lunchRecommendation": {
-      "enabled": true,
-      "weight": 0.5,
-      "reason": "난자완스밥은 식당별 주문 가능 여부를 확인할 필요가 있는 중식 별미."
+      "enabled": false,
+      "weight": 0,
+      "reason": "난자완스밥은 일반 중국집에서 한 그릇으로 주문하기 어려워 기록용으로만 유지."
     }
   },
   {
@@ -13601,9 +13601,9 @@
       "reason": "치킨텐더, 감자튀김, 소스와 콜슬로가 분리된 세트 사진"
     },
     "lunchRecommendation": {
-      "enabled": true,
-      "weight": 0.5,
-      "reason": "텐더 세트는 식사 가능하지만 사이드 성격도 있는 선택지."
+      "enabled": false,
+      "weight": 0,
+      "reason": "텐더는 사이드 메뉴로 보고 한 끼로는 치킨까스를 추천."
     }
   },
   {
@@ -14741,7 +14741,7 @@
     "lunchRecommendation": {
       "enabled": true,
       "weight": 0.5,
-      "reason": "전문점형 닭고기밥. 비슷한 카오만가이와 합산 노출이 쏠리지 않게 조절."
+      "reason": "전문점형 닭고기밥으로 지역에 따라 판매처가 적음."
     }
   },
   {
@@ -14835,7 +14835,7 @@
     "lunchRecommendation": {
       "enabled": true,
       "weight": 0.5,
-      "reason": "태국식 닭고기밥. 비슷한 하이난치킨라이스와 합산 노출을 조절."
+      "reason": "전문점형 닭고기밥으로 지역에 따라 판매처가 적음."
     }
   },
   {
@@ -18497,9 +18497,9 @@
       "reason": "조리된 단호박 수프 한 그릇"
     },
     "lunchRecommendation": {
-      "enabled": true,
-      "weight": 0.25,
-      "reason": "단호박수프 단품보다 샌드위치와 스프 세트를 우선 제안."
+      "enabled": false,
+      "weight": 0,
+      "reason": "단호박수프 단품 대신 샌드위치와 수프를 함께 추천."
     }
   },
   {
@@ -18896,9 +18896,10 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "뚝배기불고기",
-      "밥",
-      "채소"
+      "소고기",
+      "당면",
+      "양파",
+      "버섯"
     ],
     "tags": [
       "rice",
@@ -18989,9 +18990,9 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "추어탕",
-      "밥",
-      "채소"
+      "미꾸라지",
+      "시래기",
+      "들깻가루"
     ],
     "tags": [
       "rice",
@@ -19078,9 +19079,10 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "동태찌개",
-      "밥",
-      "채소"
+      "동태",
+      "무",
+      "두부",
+      "대파"
     ],
     "tags": [
       "rice",
@@ -19167,9 +19169,10 @@
     "quick": false,
     "spicy": true,
     "ingredients": [
-      "낙지비빔밥",
+      "낙지",
+      "콩나물",
       "밥",
-      "채소"
+      "고추장"
     ],
     "tags": [
       "rice",
@@ -19446,9 +19449,9 @@
     "quick": false,
     "spicy": true,
     "ingredients": [
-      "매운갈비찜",
-      "밥",
-      "채소"
+      "갈비",
+      "고춧가루",
+      "감자"
     ],
     "tags": [
       "rice",
@@ -19537,9 +19540,9 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "보리밥정식",
-      "밥",
-      "채소"
+      "보리밥",
+      "나물",
+      "강된장"
     ],
     "tags": [
       "rice",
@@ -19624,16 +19627,18 @@
     "prepMinutes": 11,
     "calories": 680,
     "healthy": false,
-    "meat": false,
+    "meat": true,
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "간짜장",
-      "밥",
-      "채소"
+      "중화면",
+      "춘장",
+      "양파",
+      "돼지고기"
     ],
     "tags": [
-      "rice"
+      "noodle",
+      "meat"
     ],
     "rating": 4.6,
     "baseLikes": 300,
@@ -19717,9 +19722,9 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "꿔바로우",
-      "밥",
-      "채소"
+      "돼지고기",
+      "감자전분",
+      "새콤달콤한 소스"
     ],
     "tags": [
       "meat",
@@ -19900,9 +19905,10 @@
     "quick": false,
     "spicy": true,
     "ingredients": [
-      "짬뽕밥",
       "밥",
-      "채소"
+      "해산물",
+      "채소",
+      "고춧가루"
     ],
     "tags": [
       "rice",
@@ -19992,9 +19998,10 @@
     "quick": true,
     "spicy": false,
     "ingredients": [
-      "중화냉면",
-      "밥",
-      "채소"
+      "중화면",
+      "차가운 육수",
+      "오이",
+      "해산물"
     ],
     "tags": [
       "quick",
@@ -20084,12 +20091,12 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "소유라멘",
-      "밥",
-      "채소"
+      "라멘면",
+      "간장육수",
+      "차슈"
     ],
     "tags": [
-      "rice",
+      "noodle",
       "soup"
     ],
     "rating": 4.4,
@@ -20175,9 +20182,10 @@
     "quick": true,
     "spicy": false,
     "ingredients": [
-      "회덮밥",
+      "생선회",
       "밥",
-      "채소"
+      "채소",
+      "초고추장"
     ],
     "tags": [
       "rice",
@@ -20359,9 +20367,10 @@
     "quick": true,
     "spicy": false,
     "ingredients": [
-      "알밥",
+      "날치알",
       "밥",
-      "채소"
+      "김치",
+      "김"
     ],
     "tags": [
       "rice",
@@ -20450,12 +20459,14 @@
     "quick": true,
     "spicy": false,
     "ingredients": [
-      "수제버거",
-      "밥",
-      "채소"
+      "번",
+      "소고기패티",
+      "양상추",
+      "토마토"
     ],
     "tags": [
-      "western"
+      "western",
+      "meat"
     ],
     "rating": 4.6,
     "baseLikes": 300,
@@ -20539,9 +20550,10 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "경양식돈까스",
-      "밥",
-      "채소"
+      "돼지고기",
+      "빵가루",
+      "브라운소스",
+      "양배추"
     ],
     "tags": [
       "western",
@@ -20625,15 +20637,14 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "화덕피자",
-      "밥",
-      "채소"
+      "도우",
+      "모차렐라",
+      "토마토소스"
     ],
     "tags": [
-      "western",
+      "pizza",
       "team",
-      "premium",
-      "light"
+      "premium"
     ],
     "rating": 4.4,
     "baseLikes": 270,
@@ -20711,9 +20722,9 @@
     "quick": true,
     "spicy": false,
     "ingredients": [
-      "샌드위치",
-      "밥",
-      "채소"
+      "빵",
+      "채소",
+      "수프"
     ],
     "tags": [
       "healthy",
@@ -20888,7 +20899,7 @@
     "id": "top-023",
     "name": "햄버거세트",
     "category": "양식",
-    "description": "빠르게 주문하고 빠르게 먹을 수 있는 대표적인 점심 타임세이버입니다.",
+    "description": "버거 한입, 감자튀김 한두 개. 중간에 시원한 탄산 한 모금이면 딱 좋아요.",
     "priceLevel": "저렴",
     "price": 8500,
     "prepMinutes": 7,
@@ -20898,12 +20909,13 @@
     "quick": true,
     "spicy": false,
     "ingredients": [
-      "햄버거세트",
-      "밥",
-      "채소"
+      "번",
+      "패티",
+      "채소",
+      "감자튀김"
     ],
     "tags": [
-      "western",
+      "burger",
       "quick"
     ],
     "rating": 4.6,
@@ -20987,9 +20999,10 @@
     "quick": true,
     "spicy": false,
     "ingredients": [
-      "수제비",
-      "밥",
-      "채소"
+      "밀가루 반죽",
+      "감자",
+      "애호박",
+      "육수"
     ],
     "tags": [
       "quick",
@@ -21070,19 +21083,19 @@
     "id": "top-025",
     "name": "한솥도시락",
     "category": "한식",
-    "description": "검증된 구성의 따뜻한 도시락으로 빠르게 점심을 해결하기 좋습니다.",
+    "description": "따뜻한 밥에 고기 반찬 한 점. 한 칸씩 골라 먹다 보면 어느새 빈 도시락이에요.",
     "priceLevel": "저렴",
     "price": 8500,
     "prepMinutes": 7,
     "calories": 680,
     "healthy": false,
-    "meat": false,
+    "meat": true,
     "quick": true,
     "spicy": false,
     "ingredients": [
-      "한솥도시락",
       "밥",
-      "채소"
+      "고기 반찬",
+      "김치"
     ],
     "tags": [
       "rice",
@@ -21172,9 +21185,10 @@
     "quick": true,
     "spicy": false,
     "ingredients": [
-      "닭가슴살볶음밥",
+      "닭가슴살",
       "밥",
-      "채소"
+      "당근",
+      "양파"
     ],
     "tags": [
       "healthy",
@@ -21266,15 +21280,17 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "샤브샤브",
-      "밥",
-      "채소"
+      "소고기",
+      "배추",
+      "버섯",
+      "육수"
     ],
     "tags": [
       "healthy",
       "light",
       "soup",
-      "team"
+      "team",
+      "hotpot"
     ],
     "rating": 4.4,
     "baseLikes": 270,
@@ -21445,9 +21461,10 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "묵밥",
+      "도토리묵",
       "밥",
-      "채소"
+      "김치",
+      "차가운 육수"
     ],
     "tags": [
       "healthy",
@@ -21536,9 +21553,10 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "장어덮밥",
+      "장어",
       "밥",
-      "채소"
+      "간장소스",
+      "생강"
     ],
     "tags": [
       "rice",
@@ -21629,13 +21647,13 @@
     "prepMinutes": 14,
     "calories": 820,
     "healthy": false,
-    "meat": false,
+    "meat": true,
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "한우구이정식",
+      "한우",
       "밥",
-      "채소"
+      "쌈채소"
     ],
     "tags": [
       "rice",
@@ -21734,9 +21752,9 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "대게정식",
+      "대게",
       "밥",
-      "채소"
+      "반찬"
     ],
     "tags": [
       "rice",
@@ -21831,9 +21849,10 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "스페셜초밥",
-      "밥",
-      "채소"
+      "초밥용 밥",
+      "생선회",
+      "해산물",
+      "고추냉이"
     ],
     "tags": [
       "rice",
@@ -21915,7 +21934,7 @@
         "월급날",
         "법카"
       ],
-      "reason": "스페셜초밥은 일반 초밥세트와 구분되는 특별식으로 유지."
+      "reason": "초밥 중 고급 구성은 예산을 명시한 경우에 우선."
     }
   },
   {
@@ -21932,9 +21951,10 @@
     "quick": false,
     "spicy": false,
     "ingredients": [
-      "참치회덮밥",
+      "참치회",
       "밥",
-      "채소"
+      "채소",
+      "초고추장"
     ],
     "tags": [
       "rice",
@@ -23256,6 +23276,642 @@
       "status": "approved",
       "reviewedAt": "2026-12-27",
       "reason": "만두와 채소를 둘러 담은 전골"
+    }
+  },
+  {
+    "id": "daily-010",
+    "name": "솥밥",
+    "category": "한식",
+    "description": "갓 지은 밥은 덜어 두고 솥에 물을 부어 두세요. 한 그릇 비울 때쯤 구수한 누룽지가 기다려요.",
+    "situation_tags": [
+      "혼밥",
+      "팀점심",
+      "미팅 전",
+      "실패 금지"
+    ],
+    "budget_tag": "오늘은 써도 됨",
+    "walletTags": [
+      "월급날",
+      "법카"
+    ],
+    "priceLevel": "프리미엄",
+    "healthy": false,
+    "meat": true,
+    "quick": false,
+    "spicy": false,
+    "ingredients": [
+      "쌀",
+      "소고기 또는 전복",
+      "쪽파",
+      "양념간장"
+    ],
+    "tags": [
+      "rice",
+      "set"
+    ],
+    "baseLikes": 250,
+    "spiceLevel": 0,
+    "soupLevel": 0,
+    "heaviness": 2,
+    "speed": 1,
+    "priceTier": 3,
+    "soloFit": 4,
+    "teamFit": 4,
+    "meetingSafe": 4,
+    "hangoverFit": 0,
+    "recommendedMoods": [
+      "solo",
+      "team",
+      "meeting",
+      "safe"
+    ],
+    "blockedMoods": [
+      "spicy",
+      "soup",
+      "noTime",
+      "diet",
+      "hangover"
+    ],
+    "confidence": 0.85,
+    "reviewReason": "",
+    "keywords": [
+      "갓 지은 밥",
+      "누룽지",
+      "든든함",
+      "법카"
+    ],
+    "avoidMoods": [],
+    "imageUrl": "./assets/menu-reviewed/sotbap-lunch.jpg",
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/sotbap-lunch.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "솥밥 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "솥밥 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
+    "imageSearchKeywords": [
+      "솥밥",
+      "솥밥 음식 사진",
+      "솥밥 점심 메뉴"
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "1인용 쇠솥과 밥 위의 구운 소고기, 양념장이 보이는 솥밥 한 상"
+    }
+  },
+  {
+    "id": "daily-011",
+    "name": "육회비빔밥",
+    "category": "한식",
+    "description": "참기름을 두른 육회에 아삭한 배채를 올렸어요. 노른자를 톡 터뜨려 밥과 함께 비벼요.",
+    "situation_tags": [
+      "혼밥",
+      "미팅 전"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날",
+      "법카"
+    ],
+    "priceLevel": "보통",
+    "healthy": false,
+    "meat": true,
+    "quick": false,
+    "spicy": false,
+    "ingredients": [
+      "소고기 육회",
+      "밥",
+      "배",
+      "달걀",
+      "참기름"
+    ],
+    "tags": [
+      "rice",
+      "beef",
+      "fresh"
+    ],
+    "baseLikes": 250,
+    "spiceLevel": 1,
+    "soupLevel": 0,
+    "heaviness": 2,
+    "speed": 2,
+    "priceTier": 2,
+    "soloFit": 5,
+    "teamFit": 3,
+    "meetingSafe": 3,
+    "hangoverFit": 0,
+    "recommendedMoods": [
+      "solo",
+      "meeting"
+    ],
+    "blockedMoods": [
+      "spicy",
+      "soup",
+      "diet",
+      "hangover"
+    ],
+    "confidence": 0.85,
+    "reviewReason": "",
+    "keywords": [
+      "고소함",
+      "아삭한 배",
+      "혼밥 좋음",
+      "법카"
+    ],
+    "avoidMoods": [],
+    "imageUrl": "./assets/menu-reviewed/yukhoe-lunch.jpg",
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/yukhoe-lunch.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "육회비빔밥 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "육회비빔밥 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
+    "imageSearchKeywords": [
+      "육회비빔밥",
+      "육회비빔밥 음식 사진",
+      "육회비빔밥 점심 메뉴"
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "놋그릇에 밥과 채 썬 육회, 배, 채소, 노른자가 함께 보이는 비빔밥"
+    }
+  },
+  {
+    "id": "daily-012",
+    "name": "오리주물럭",
+    "category": "한식",
+    "description": "매콤하게 볶은 오리고기에 숨이 살짝 죽은 부추를 곁들여요. 불판에 남은 양념은 볶음밥 차례예요.",
+    "situation_tags": [
+      "매운 걸로",
+      "팀점심",
+      "비 오는 날"
+    ],
+    "budget_tag": "오늘은 써도 됨",
+    "walletTags": [
+      "월급날",
+      "법카"
+    ],
+    "priceLevel": "프리미엄",
+    "healthy": false,
+    "meat": true,
+    "quick": false,
+    "spicy": true,
+    "ingredients": [
+      "오리고기",
+      "부추",
+      "고추장",
+      "양파"
+    ],
+    "tags": [
+      "duck",
+      "spicy",
+      "team",
+      "meat"
+    ],
+    "baseLikes": 250,
+    "spiceLevel": 2,
+    "soupLevel": 0,
+    "heaviness": 3,
+    "speed": 1,
+    "priceTier": 3,
+    "soloFit": 1,
+    "teamFit": 5,
+    "meetingSafe": 0,
+    "hangoverFit": 0,
+    "recommendedMoods": [
+      "spicy",
+      "team",
+      "rainy"
+    ],
+    "blockedMoods": [
+      "solo",
+      "meeting",
+      "comfort",
+      "noTime",
+      "diet",
+      "soup",
+      "hangover"
+    ],
+    "confidence": 0.85,
+    "reviewReason": "",
+    "keywords": [
+      "매콤",
+      "쌈 채소",
+      "팀점심",
+      "법카"
+    ],
+    "avoidMoods": [],
+    "imageUrl": "./assets/menu-reviewed/ori-lunch.jpg",
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/ori-lunch.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "오리주물럭 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "오리주물럭 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
+    "imageSearchKeywords": [
+      "오리주물럭",
+      "오리주물럭 음식 사진",
+      "오리주물럭 점심 메뉴"
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "넓은 무쇠 불판 위 얇게 썬 양념 오리고기와 부추"
+    },
+    "lunchRecommendation": {
+      "enabled": true,
+      "weight": 0.5,
+      "restoreOnBudgets": [
+        "법카"
+      ],
+      "reason": "불판에서 여럿이 나눠 먹는 오리주물럭은 시간 여유가 필요."
+    }
+  },
+  {
+    "id": "daily-013",
+    "name": "치킨까스",
+    "category": "양식",
+    "description": "바삭한 튀김옷 아래 하얀 닭고기가 도톰해요. 소스를 살짝 찍고 양배추 한입으로 마무리해요.",
+    "situation_tags": [
+      "혼밥",
+      "실패 금지",
+      "팀점심"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ],
+    "priceLevel": "보통",
+    "healthy": false,
+    "meat": true,
+    "quick": false,
+    "spicy": false,
+    "ingredients": [
+      "닭고기",
+      "빵가루",
+      "양배추",
+      "밥"
+    ],
+    "tags": [
+      "chicken",
+      "fried",
+      "set"
+    ],
+    "baseLikes": 250,
+    "spiceLevel": 0,
+    "soupLevel": 0,
+    "heaviness": 3,
+    "speed": 2,
+    "priceTier": 2,
+    "soloFit": 4,
+    "teamFit": 4,
+    "meetingSafe": 2,
+    "hangoverFit": 0,
+    "recommendedMoods": [
+      "solo",
+      "safe",
+      "team"
+    ],
+    "blockedMoods": [
+      "comfort",
+      "diet",
+      "spicy",
+      "soup",
+      "hangover"
+    ],
+    "confidence": 0.85,
+    "reviewReason": "",
+    "keywords": [
+      "바삭함",
+      "실패 낮음",
+      "든든함"
+    ],
+    "avoidMoods": [
+      "meeting"
+    ],
+    "imageUrl": "./assets/menu-reviewed/chicken-katsu-lunch.jpg",
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/chicken-katsu-lunch.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "치킨까스 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "치킨까스 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
+    "imageSearchKeywords": [
+      "치킨까스",
+      "치킨까스 음식 사진",
+      "치킨까스 점심 메뉴"
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "빵가루를 입힌 닭고기 단면과 밥, 양배추, 소스를 곁들인 한 접시"
+    }
+  },
+  {
+    "id": "daily-014",
+    "name": "고기국수",
+    "category": "한식",
+    "description": "뽀얀 돼지 육수에 중면을 말고 수육을 얹었어요. 고기 한 점에 면을 돌돌 감아 보세요.",
+    "situation_tags": [
+      "국물 필요",
+      "해장 필요",
+      "혼밥",
+      "비 오는 날"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ],
+    "priceLevel": "보통",
+    "healthy": false,
+    "meat": true,
+    "quick": false,
+    "spicy": false,
+    "ingredients": [
+      "중면",
+      "돼지고기",
+      "사골 육수",
+      "대파"
+    ],
+    "tags": [
+      "pork",
+      "noodle",
+      "soup"
+    ],
+    "baseLikes": 250,
+    "spiceLevel": 0,
+    "soupLevel": 2,
+    "heaviness": 2,
+    "speed": 2,
+    "priceTier": 2,
+    "soloFit": 5,
+    "teamFit": 3,
+    "meetingSafe": 2,
+    "hangoverFit": 3,
+    "recommendedMoods": [
+      "soup",
+      "hangover",
+      "solo",
+      "rainy"
+    ],
+    "blockedMoods": [
+      "diet",
+      "spicy"
+    ],
+    "confidence": 0.85,
+    "reviewReason": "",
+    "keywords": [
+      "진한 국물",
+      "수육",
+      "든든함"
+    ],
+    "avoidMoods": [
+      "meeting"
+    ],
+    "imageUrl": "./assets/menu-reviewed/gogi-guksu-lunch.jpg",
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/gogi-guksu-lunch.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "고기국수 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "고기국수 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
+    "imageSearchKeywords": [
+      "고기국수",
+      "고기국수 음식 사진",
+      "고기국수 점심 메뉴"
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "뽀얀 육수 속 중면과 가지런히 올린 제주식 돼지 수육"
+    },
+    "lunchRecommendation": {
+      "enabled": true,
+      "weight": 0.5,
+      "reason": "고기국수는 제주식 전문점이 필요한 별미."
+    }
+  },
+  {
+    "id": "daily-015",
+    "name": "초계국수",
+    "category": "한식",
+    "description": "살얼음 낀 새콤한 육수에 가늘게 찢은 닭고기가 듬뿍. 겨자는 취향껏 풀어 드세요.",
+    "situation_tags": [
+      "국물 필요",
+      "혼밥",
+      "입맛 깨우기"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ],
+    "priceLevel": "보통",
+    "healthy": false,
+    "meat": true,
+    "quick": false,
+    "spicy": false,
+    "ingredients": [
+      "소면",
+      "닭고기",
+      "오이",
+      "무절임",
+      "식초"
+    ],
+    "tags": [
+      "noodle",
+      "cold",
+      "cold-soup",
+      "soup",
+      "chicken"
+    ],
+    "baseLikes": 250,
+    "spiceLevel": 0,
+    "soupLevel": 2,
+    "heaviness": 1,
+    "speed": 2,
+    "priceTier": 2,
+    "soloFit": 5,
+    "teamFit": 3,
+    "meetingSafe": 3,
+    "hangoverFit": 1,
+    "recommendedMoods": [
+      "soup",
+      "solo",
+      "sleepy"
+    ],
+    "blockedMoods": [
+      "spicy",
+      "hangover",
+      "diet"
+    ],
+    "confidence": 0.85,
+    "reviewReason": "",
+    "keywords": [
+      "시원한 국물",
+      "새콤함",
+      "가벼움"
+    ],
+    "avoidMoods": [
+      "rainy"
+    ],
+    "imageUrl": "./assets/menu-reviewed/chogye-lunch.jpg",
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/chogye-lunch.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "초계국수 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "초계국수 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
+    "imageSearchKeywords": [
+      "초계국수",
+      "초계국수 음식 사진",
+      "초계국수 점심 메뉴"
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "스테인리스 대접에 차가운 육수와 소면, 찢은 닭고기와 오이채가 보이는 초계국수"
+    },
+    "lunchRecommendation": {
+      "enabled": true,
+      "weight": 0.5,
+      "reason": "초계국수는 계절에 따라 주문하기 어려운 별미."
+    }
+  },
+  {
+    "id": "daily-016",
+    "name": "두부전골",
+    "category": "한식",
+    "description": "두툼한 두부 사이사이에 버섯과 배추를 넣고 보글보글 끓여요. 국물이 밴 두부 한 점을 밥 위에 올려 보세요.",
+    "situation_tags": [
+      "국물 필요",
+      "팀점심",
+      "비 오는 날"
+    ],
+    "budget_tag": "평범하게",
+    "walletTags": [
+      "월급날"
+    ],
+    "priceLevel": "보통",
+    "healthy": false,
+    "meat": false,
+    "quick": false,
+    "spicy": false,
+    "ingredients": [
+      "두부",
+      "배추",
+      "버섯",
+      "대파",
+      "고춧가루"
+    ],
+    "tags": [
+      "hotpot",
+      "tofu",
+      "soup",
+      "team"
+    ],
+    "baseLikes": 250,
+    "spiceLevel": 1,
+    "soupLevel": 2,
+    "heaviness": 2,
+    "speed": 1,
+    "priceTier": 2,
+    "soloFit": 1,
+    "teamFit": 5,
+    "meetingSafe": 2,
+    "hangoverFit": 2,
+    "recommendedMoods": [
+      "soup",
+      "team",
+      "rainy"
+    ],
+    "blockedMoods": [
+      "spicy",
+      "solo",
+      "noTime",
+      "diet",
+      "hangover"
+    ],
+    "confidence": 0.85,
+    "reviewReason": "",
+    "keywords": [
+      "따뜻한 국물",
+      "팀점심",
+      "버섯"
+    ],
+    "avoidMoods": [],
+    "imageUrl": "./assets/menu-reviewed/dubu-jeongol-lunch.jpg",
+    "imageUrls": [
+      {
+        "url": "./assets/menu-reviewed/dubu-jeongol-lunch.jpg",
+        "sourceName": "밥픽 제작 이미지",
+        "sourceUrl": "",
+        "title": "두부전골 대표 이미지",
+        "license": "프로젝트 제작 이미지"
+      }
+    ],
+    "imageSourceName": "밥픽 제작 이미지",
+    "imageSourceUrl": "",
+    "imageTitle": "두부전골 대표 이미지",
+    "imageAuthor": "밥픽",
+    "imageLicense": "프로젝트 제작 이미지",
+    "imageSearchKeywords": [
+      "두부전골",
+      "두부전골 음식 사진",
+      "두부전골 점심 메뉴"
+    ],
+    "imageReview": {
+      "status": "approved",
+      "reviewedAt": "2026-12-27",
+      "reason": "버너 위 넓은 전골냄비에 두툼한 두부와 버섯, 배추가 보이는 구성"
     }
   }
 ]

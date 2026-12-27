@@ -8,6 +8,7 @@ import {
   hasFastSignals,
   isColdMenu,
   isLunchRecommendationEnabled,
+  lunchChoiceId,
   matchesBudgetFilter,
   pickRecommendation,
 } from "../src/recommendationEngine.mjs";
@@ -28,9 +29,12 @@ function filters(overrides = {}) {
 
 const defaultCandidates = getCandidateMenus(menus, DEFAULT_FILTERS);
 const eligibleMenus = menus.filter(isLunchRecommendationEnabled);
-assert(defaultCandidates.length === eligibleMenus.length, `자동 추천 대상이 누락됐습니다: ${defaultCandidates.length}/${eligibleMenus.length}`);
+const choices = new Set(eligibleMenus.map((menu) => lunchChoiceId(menu.id)));
+assert(defaultCandidates.length === choices.size, "기본 추천에서 대표 메뉴가 누락되거나 중복됐습니다.");
 const excludedIds = new Set(menus.filter((menu) => !isLunchRecommendationEnabled(menu)).map((menu) => menu.id));
-assert(excludedIds.size === 5, `검수에서 제외한 5개 메뉴와 다릅니다: ${excludedIds.size}`);
+for (const [id, policy] of Object.entries(rules.lunchOverrides)) {
+  assert(excludedIds.has(id) === !policy.enabled, `${id}: 추천 제외 규칙이 반영되지 않았습니다.`);
+}
 
 const reachableIds = new Set();
 const totalWeight = defaultCandidates.reduce((sum, menu) => sum + getLunchWeight(menu, DEFAULT_FILTERS), 0);
@@ -41,7 +45,7 @@ defaultCandidates.forEach((menu) => {
   reachableIds.add(pickRecommendation(defaultCandidates, DEFAULT_FILTERS, { random }).id);
   cumulativeWeight += weight;
 });
-assert(reachableIds.size === eligibleMenus.length, `아무거나에서 도달 가능한 메뉴가 ${reachableIds.size}개뿐입니다.`);
+assert([...choices].every((id) => reachableIds.has(id)), `아무거나에서 도달 가능한 메뉴가 ${reachableIds.size}개뿐입니다.`);
 assert(![...reachableIds].some((id) => excludedIds.has(id)), "제외 메뉴가 추첨에 포함됐습니다.");
 assert(pickRecommendation(menus.filter((menu) => excludedIds.has(menu.id)), DEFAULT_FILTERS) === null, "제외 메뉴만 있는 풀에서 추첨이 됐습니다.");
 
@@ -98,8 +102,9 @@ assert(chineseCandidates.every((menu) => menu.spiceLevel >= 2 && menu.soupLevel 
 
 const companyCardCandidates = getCandidateMenus(menus, filters({ budget: "법카" }));
 const companyCardNames = new Set(companyCardCandidates.map((menu) => menu.name));
-assert(companyCardCandidates.length === rules.companyCardMenus.length, `법카 후보 수가 규칙 파일과 다릅니다: ${companyCardCandidates.length}`);
-for (const name of rules.companyCardMenus) assert(companyCardNames.has(name), `법카 후보에서 빠진 메뉴입니다: ${name}`);
+const companyChoices = new Set(menus.filter((menu) => rules.companyCardMenus.includes(menu.name)).map((menu) => lunchChoiceId(menu.id)));
+assert(companyCardCandidates.length === companyChoices.size, `법카 후보 수가 규칙 파일과 다릅니다: ${companyCardCandidates.length}`);
+assert(companyCardCandidates.every((menu) => companyChoices.has(menu.id) && matchesBudgetFilter(menu, "법카")), "법카 메뉴가 아닌 후보가 섞였습니다.");
 for (const name of ["한우구이정식", "대게정식", "스페셜초밥", "장어덮밥"]) {
   const menu = menus.find((item) => item.name === name);
   assert(getLunchWeight(menu, DEFAULT_FILTERS) < 1, `${name}: 기본 빈도가 낮아지지 않았습니다.`);
@@ -127,16 +132,19 @@ const situationLabels = {
 };
 for (const [mood, label] of Object.entries(situationLabels)) {
   const candidates = getCandidateMenus(menus, filters({ moods: [mood] }));
-  const ids = new Set(candidates.map((item) => item.id));
+  const ids = new Set(candidates.map((item) => item.exampleId || item.id));
+  const choiceIds = new Set(candidates.map((item) => item.id));
+  assert(choiceIds.size === candidates.length, `${label}: 같은 메뉴가 중복 추첨됩니다.`);
   for (const menu of eligibleMenus) {
+    const included = choiceIds.has(lunchChoiceId(menu.id));
     if (menu.situation_tags.includes(label)) {
-      assert(ids.has(menu.id) && !menu.avoidMoods.includes(mood), `${menu.name}: ${label} 태그와 추천 조건이 충돌합니다.`);
+      assert(included && !menu.avoidMoods.includes(mood) && !menu.blockedMoods.includes(mood), `${menu.name}: ${label} 태그와 추천 조건이 충돌합니다.`);
     }
     if (menu.blockedMoods.includes(mood) || (STRONG_MOOD_KEYS.includes(mood) && menu.avoidMoods.includes(mood))) {
       assert(!ids.has(menu.id), `${menu.name}: ${label} 조건에서 제외되지 않았습니다.`);
     }
-    if (mood === "noTime" && menu.keywords.includes("빠름")) assert(ids.has(menu.id), `${menu.name}: 빠름 표시를 확인하세요.`);
-    if (mood === "soup" && menu.keywords.some((word) => word.includes("국물"))) assert(ids.has(menu.id), `${menu.name}: 국물 표시를 확인하세요.`);
+    if (mood === "noTime" && menu.keywords.includes("빠름")) assert(included && hasFastSignals(menu), `${menu.name}: 빠름 표시를 확인하세요.`);
+    if (mood === "soup" && menu.keywords.some((word) => word.includes("국물"))) assert(included && menu.soupLevel > 0, `${menu.name}: 국물 표시를 확인하세요.`);
   }
 }
 

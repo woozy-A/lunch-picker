@@ -1,3 +1,5 @@
+import lunchGroups from "./data/lunchGroups.json" with { type: "json" };
+
 export const STRONG_MOOD_KEYS = ["spicy", "soup", "hangover", "noTime", "diet"];
 
 const FAST_TAGS = ["fast", "quick", "portable", "sandwich", "burger", "wrap", "kimbap"];
@@ -8,6 +10,35 @@ const CLASSICS = new Set([
   "백반정식", "김치찌개", "편의점도시락", "제육볶음", "순두부찌개", "햄치즈샌드위치",
   "순대국밥", "돈카츠정식", "된장찌개", "비빔밥", "김밥", "짜장면", "부대찌개", "칼국수",
 ]);
+
+// The first ID is the stable lunch choice. Other IDs remain valid for past meals.
+const groupsById = new Map(lunchGroups.flatMap((group) => group.ids.map((id) => [id, group])));
+export function lunchChoiceId(id) {
+  return groupsById.get(id)?.ids[0] ?? id;
+}
+
+export function lunchChoiceName(menu) {
+  return groupsById.get(menu.id)?.name || menu.name;
+}
+
+const compactName = (name) => name.replace(/\s+/g, "");
+export function findRecordedMenu(menus, name) {
+  const key = compactName(name);
+  if (!key) return null;
+  const exact = menus.find((menu) => compactName(menu.name) === key);
+  if (exact) return exact;
+  const group = lunchGroups.find((item) =>
+    [item.name, item.searchName, ...(item.aliases || [])].some((alias) => alias && compactName(alias) === key));
+  if (group) return menus.find((menu) => menu.id === group.ids[0]) || null;
+  return menus.find((menu) => compactName(menu.searchName || "") === key) || null;
+}
+
+export function recordedChoiceId(record, menus) {
+  const menu = record.menuId && !String(record.menuId).startsWith("manual-")
+    ? menus.find((item) => item.id === record.menuId)
+    : findRecordedMenu(menus, record.name || "");
+  return lunchChoiceId(menu?.lunchRecommendation?.replacementId || menu?.id || record.menuId);
+}
 
 export function hasTag(menu, tags) {
   const menuTags = Array.isArray(menu?.tags) ? menu.tags : [];
@@ -148,9 +179,26 @@ export function getCandidateMenus(menus, filters, options = {}) {
   const pool = applyMoodFilters(budgetFiltered, filters);
   const score = options.scoreMenu || ((menu) => scoreMenu(menu, filters));
 
-  return pool
-    .map((menu) => ({ ...menu, decisionScore: score(menu) }))
-    .sort((a, b) => b.decisionScore - a.decisionScore);
+  // Filter recipes first, then give each lunch one ticket, not one per topping.
+  const choices = new Map();
+  const matchTaste = filters.moods.some((mood) => mood !== "classic");
+  for (const menu of pool) {
+    const group = groupsById.get(menu.id);
+    const id = lunchChoiceId(menu.id);
+    const choice = group ? {
+      ...menu, id, name: group.name, searchName: group.searchName || group.name,
+      exampleId: menu.id, exampleName: menu.name,
+    } : menu;
+    const decisionScore = score(choice);
+    const previous = choices.get(id);
+    if (previous && group) {
+      if (matchTaste && decisionScore !== previous.decisionScore) {
+        if (decisionScore < previous.decisionScore) continue;
+      } else if (group.ids.indexOf(menu.id) >= group.ids.indexOf(previous.exampleId)) continue;
+    }
+    choices.set(id, { ...choice, decisionScore });
+  }
+  return [...choices.values()].sort((a, b) => b.decisionScore - a.decisionScore);
 }
 
 export function getAvailableCandidates(candidates, { skippedIds = [], recentIds = [], historyIds = [], currentId } = {}) {

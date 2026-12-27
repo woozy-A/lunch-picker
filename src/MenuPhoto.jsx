@@ -5,6 +5,7 @@ function PhotoContent({ menu, info, className = "", compact, eager, onOpen }) {
   const [failed, setFailed] = React.useState(Boolean(info?.isFallback || !info?.url));
   const [loaded, setLoaded] = React.useState(false);
   const credit = window.LunchApp.images.getImageCreditLabel(info);
+  const example = menu.exampleName && menu.exampleName !== menu.name ? menu.exampleName : "";
   const Container = compact ? "span" : "figure";
   return (
     <Container className={`${className} menu-photo ${failed ? "is-unavailable" : ""}`}>
@@ -15,7 +16,7 @@ function PhotoContent({ menu, info, className = "", compact, eager, onOpen }) {
           <span>사진 준비 중</span>
         </span>
       ) : (
-        <img src={info.url} alt={compact ? "" : `${menu.name} 사진`} loading={eager ? "eager" : "lazy"}
+        <img src={info.url} alt={compact ? "" : `${example || menu.name} 사진`} loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : "auto"}
           onLoad={() => { setLoaded(true); window.LunchApp.images.recordImageUse(menu, info); }}
           onError={() => setFailed(true)} />
@@ -24,7 +25,7 @@ function PhotoContent({ menu, info, className = "", compact, eager, onOpen }) {
       {!compact && loaded && !failed && (info.sourceUrl || !onOpen) && (
         <figcaption>{info.sourceUrl ?
           <a href={info.sourceUrl} target="_blank" rel="noreferrer">{credit || "사진 출처"}</a>
-          : credit || "밥픽"}</figcaption>
+          : [example, credit === "밥픽 제작 이미지" ? "AI 예시 이미지" : credit || "밥픽"].filter(Boolean).join(" · ")}</figcaption>
       )}
     </Container>
   );

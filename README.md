@@ -57,11 +57,18 @@ node scripts/cacheMenuImages.js --limit=8 --per-menu=3 --delay=1600
 - 메뉴 사진, 근처 식당 검색, 식당 선택 기록 흐름
 - 월별 점심 캘린더와 기록 내려받기
 
+### 확인 사항 (2026-12-28)
+
+- 공개 버전 `0d517fc`: Google 로그인 후 직접 결정한 메뉴를 Firestore 원본과 다른 브라우저에서 새로고침한 점심 기록 양쪽에서 확인했습니다.
+- 다음 배포 전 로컬 확인: 다른 메뉴를 연속으로 눌러도 사진은 좌우로 섞이고 최종 메뉴만 표시됩니다. 동작 줄이기 모드에서는 즉시 바뀝니다.
+- 근처 검색은 클릭 후 지도 탭에서 위치를 요청하고, 거절하거나 3초가 지나면 위치 없이 검색합니다. 이 시간은 네이버 지도 로딩을 제외합니다. 권한 및 지연은 가상 위치로 확인했으며, 다음 배포 시 휴대폰에서 첫 권한 요청과 지도를 확인하세요.
+
 ## 파일 구조
 
 - `index.html`: SPA 진입점
 - `src/main.jsx`: Vite 앱 부팅 진입점
 - `src/App.js`: 추천 로직과 전체 화면 흐름
+- `src/nearbySearch.mjs`: 위치 요청, 대기 시간 제한 및 네이버 지도 연결
 - `src/firebaseAuth.mjs`: Firebase Authentication 세션, Google 로그인 팝업 및 로그아웃
 - `src/firestore.mjs`, `src/useLunchSync.js`: 회원 기록 동기화 및 충돌 처리
 - `firestore.rules`: 계정별 접근 제한 및 저장 필드 검증

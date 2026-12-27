@@ -594,7 +594,7 @@ import {
     const [draftFilters, setDraftFilters] = React.useState(DEFAULT_FILTERS);
     const [isFilterOpen, setIsFilterOpen] = React.useState(false);
     const [featured, setFeatured] = React.useState(null);
-    const [outgoingPhoto, setOutgoingPhoto] = React.useState(null);
+    const [shuffle, setShuffle] = React.useState(null);
     const [recentIds, setRecentIds] = React.useState([]);
     const [skippedIds, setSkippedIds] = React.useState(() => [...new Set(api.getSkippedMenuIds().map(lunchChoiceId))]);
     const [selectedMenu, setSelectedMenu] = React.useState(null);
@@ -821,6 +821,7 @@ import {
       const next = pickRecommendation(available, nextFilters);
       if (!next) {
         closeRestaurantPrompt();
+        setShuffle(null);
         setFeatured(null);
         return;
       }
@@ -943,10 +944,16 @@ import {
     function pickSpecificMenu(menu, reroll = false) {
       setBlockedSearch(null);
       setNearbyStatus("");
-      // The draw is final immediately. Only the old photo stays for the transition.
+      // Reuse a loaded suggestion as a decorative card, never as another draw.
       const previous = reroll && resultRef.current?.querySelector(".verdict-photo img");
-      const animate = previous?.naturalWidth && !global.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setOutgoingPhoto(animate ? previous.currentSrc : null);
+      if (previous?.naturalWidth && !global.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const nextUrl = app.images.getMenuImageInfo(menu).url;
+        const spare = [...document.querySelectorAll(".candidate-main img")].find((img) =>
+          img.naturalWidth && img.currentSrc !== previous.currentSrc && img.getAttribute("src") !== nextUrl);
+        setShuffle({ previous: previous.currentSrc, spare: spare?.currentSrc });
+      } else {
+        setShuffle(null);
+      }
       setFeatured(menu);
       setRecentIds((ids) => [menu.id, ...ids.filter((id) => id !== menu.id)].slice(0, 18));
       closeRestaurantPrompt();
@@ -1073,7 +1080,7 @@ import {
     }, [waitingForAccount]);
 
     React.useEffect(() => {
-      if (view !== "pick") setOutgoingPhoto(null);
+      if (view !== "pick") setShuffle(null);
     }, [view]);
 
     React.useEffect(() => {
@@ -1145,21 +1152,24 @@ import {
                 )}
               </section>
               {featured ? (
-                <section ref={resultRef} className={`verdict${outgoingPhoto ? " is-rolling" : ""}`} aria-label="오늘의 추천 메뉴">
+                <section ref={resultRef} className={`verdict${shuffle ? " is-rolling" : ""}`} aria-label="오늘의 추천 메뉴">
                   <div className="photo-reel">
                     <MenuPhoto menu={featured} className="verdict-photo" eager onOpen={() => setSelectedMenu(featured)} />
-                    {outgoingPhoto && (
-                      <img key={outgoingPhoto} className="outgoing-photo" src={outgoingPhoto} alt="" aria-hidden="true"
-                        onAnimationEnd={() => setOutgoingPhoto(null)} />
+                    {shuffle && (
+                      <React.Fragment key={featured.id}>
+                        {shuffle.spare && <img className="shuffle-photo" src={shuffle.spare} alt="" aria-hidden="true" />}
+                        <img className="outgoing-photo" src={shuffle.previous} alt="" aria-hidden="true"
+                          onAnimationEnd={() => setShuffle(null)} />
+                      </React.Fragment>
                     )}
                   </div>
                   <div className="verdict-copy">
-                    <div className="verdict-label"><strong>{isFeaturedSaved ? "오늘의 점심" : "오늘의 픽"}</strong><span>{featured.category}</span></div>
+                    <div className="verdict-label"><strong>{isFeaturedSaved ? "오늘의 점심" : "오늘의 픽"}</strong><span key={featured.id}>{featured.category}</span></div>
                     <div aria-live="polite" aria-atomic="true" className="dish-text">
                       <h2 key={featured.id} className={getMenuNameSizeClass(featured.name)}>{featured.name}</h2>
-                      <p>{getMenuCatchphrase(featured)}</p>
+                      <p key={`copy-${featured.id}`}>{getMenuCatchphrase(featured)}</p>
                     </div>
-                    <div className="traits">
+                    <div key={featured.id} className="traits">
                       {getDisplayKeywords(featured).map((word) => <span key={word}>{word}</span>)}
                     </div>
                     <div className="action-row">

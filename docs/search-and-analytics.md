@@ -1,11 +1,11 @@
 # 밥픽 검색 및 통계 연결
 
-대표 주소: [https://woozy-a.github.io/lunch-picker/](https://woozy-a.github.io/lunch-picker/). 별도 DB 없이 검색 노출과 메뉴 선택을 따로 살펴봅니다. 검색용 HTML과 [사이트맵](https://woozy-a.github.io/lunch-picker/sitemap.xml)은 계정 없이도 제공됩니다. 소유 확인과 통계 연결은 아래 값을 설정해야 완료됩니다.
+대표 주소: [https://woozy-a.github.io/lunch-picker/](https://woozy-a.github.io/lunch-picker/). 별도 DB 없이 검색 노출과 메뉴 선택을 따로 살펴봅니다. 검색용 HTML과 [사이트맵](https://woozy-a.github.io/lunch-picker/sitemap.xml)은 계정 없이도 제공됩니다. Google 소유 확인 태그는 Vite가 기본으로 넣으며, 통계는 측정 ID 설정과 방문자 동의가 필요합니다.
 
 ## 1. Google 검색 노출
 
 1. [Search Console](https://search.google.com/search-console/welcome)에 로그인합니다. **URL 접두사** 속성에 `https://woozy-a.github.io/lunch-picker/`를 넣습니다. 끝의 슬래시까지 포함합니다.
-2. 다른 확인 방법에서 **HTML 태그**를 선택합니다. `<meta name="google-site-verification" content="이부분">`의 `content` 값만 아래 배포 설정에 넣습니다. 확인 전에는 창을 닫지 않아도 됩니다.
+2. 다른 확인 방법에서 **HTML 태그**를 선택합니다. `content` 값이 `vite.config.mjs`의 기본값과 같으면 추가 설정은 필요 없습니다. 별도 배포 변수를 지정하면 기본값을 대체합니다.
 3. 배포가 완료되면 **확인**을 누릅니다. 소유권 유지를 위해 태그를 지우지 않습니다.
 4. **Sitemaps**에서 `sitemap.xml`을 제출하고, **URL 검사**에 대표 주소를 넣어 색인 생성을 요청합니다. 검색 결과 반영은 보장되지 않으며 즉시 나타나지 않을 수 있습니다.
 5. **실적 → 검색 결과**에서 검색어, 노출 수, 클릭 수를 확인합니다. 검색 유입만 집계하므로 사이트 전체 방문 수와는 다릅니다.
@@ -37,7 +37,7 @@
 
 | 저장소 변수 이름 | 값 |
 | --- | --- |
-| `GOOGLE_SITE_VERIFICATION` | HTML 태그의 content 값만 |
+| `GOOGLE_SITE_VERIFICATION` | 선택 사항. 비어 있으면 기본 태그 사용, 지정하면 해당 content 값으로 교체 |
 | `VITE_GA_MEASUREMENT_ID` | GA4 웹 스트림의 G- 측정 ID |
 
 변수를 바꾼 뒤 [Deploy Babpick to GitHub Pages](https://github.com/woozy-A/lunch-picker/actions/workflows/deploy-pages.yml)에서 **Run workflow → main**으로 새 배포를 실행합니다. 변수를 저장만 하면 이미 게시된 HTML과 JS는 바뀌지 않습니다. 측정 ID를 제거하고 재배포하면 새로 여는 페이지의 통계 기능은 꺼집니다.

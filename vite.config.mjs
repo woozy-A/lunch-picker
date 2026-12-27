@@ -42,10 +42,8 @@ export default defineConfig({
   plugins: [
     {
       name: "google-site-verification",
-      apply: "build",
       transformIndexHtml() {
-        const token = process.env.GOOGLE_SITE_VERIFICATION?.trim();
-        if (!token) return;
+        const token = process.env.GOOGLE_SITE_VERIFICATION?.trim() || "SDrL1wnHITO0vQRVhjcDXp4lkCEJqvZRLukSYPHPOwA";
         if (!/^[\w-]+$/.test(token)) throw new Error("Use only the Google verification tag's content value.");
         return [{ tag: "meta", attrs: { name: "google-site-verification", content: token }, injectTo: "head" }];
       },

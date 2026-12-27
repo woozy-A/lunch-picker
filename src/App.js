@@ -1,14 +1,14 @@
 import MenuPhoto from "./MenuPhoto.jsx";
-import { RotateCw, ChevronLeft, ChevronRight, Download, Check, MapPin, SlidersHorizontal, CalendarDays, Utensils, X, Undo2, Trash2 } from "lucide-react";
+import { Shuffle, ChevronLeft, ChevronRight, Download, Check, MapPin, SlidersHorizontal, CircleUserRound, Soup, X, Undo2, Trash2, Ban, Info, RotateCcw, Flame, Leaf, UserRound, Utensils, Wallet, CookingPot, UsersRound } from "lucide-react";
 import {
   getAvailableCandidates,
+  getSimilarMenus,
   getCandidateMenus as buildCandidateMenus,
   getMenuBudgetTag,
   hasActiveFilters,
   hasTag,
   isColdMenu,
   isFastMenu,
-  isLunchRecommendationEnabled,
   matchesBudgetFilter,
   pickRecommendation,
   scoreMenu as calculateMenuScore,
@@ -25,6 +25,7 @@ import {
   };
 
   const MOOD_OPTIONS = [
+    { key: "classic", label: "직장인 단골" },
     { key: "noTime", label: "시간 없음" },
     { key: "hangover", label: "해장 필요" },
     { key: "solo", label: "혼밥" },
@@ -40,23 +41,15 @@ import {
   ];
 
   const PRESET_OPTIONS = [
-    { id: "preset-spicy", question: "매운 게 땡기세요?", filters: { ...DEFAULT_FILTERS, moods: ["spicy"] } },
-    { id: "preset-hangover", question: "어제 과음하셨나요?", filters: { ...DEFAULT_FILTERS, moods: ["hangover", "soup"] } },
-    { id: "preset-diet", question: "다이어트 중이세요?", filters: { ...DEFAULT_FILTERS, moods: ["diet"] } },
-    { id: "preset-rain", question: "비 오면 국물이죠?", filters: { ...DEFAULT_FILTERS, moods: ["rainy", "soup"] } },
-    { id: "preset-meeting", question: "회의 전이라 깔끔하게?", filters: { ...DEFAULT_FILTERS, moods: ["meeting", "comfort"] } },
-    { id: "preset-team", question: "팀원 반대 없는 걸로?", filters: { ...DEFAULT_FILTERS, moods: ["team", "safe"] } },
-    { id: "preset-solo", question: "혼자 빨리 먹을까요?", filters: { ...DEFAULT_FILTERS, moods: ["solo", "noTime"] } },
-    { id: "preset-payday", question: "월급날 느낌 낼까요?", filters: { ...DEFAULT_FILTERS, budget: "월급날" } },
-    { id: "preset-broke", question: "월급 전 방어전인가요?", filters: { ...DEFAULT_FILTERS, budget: "월급 전" } },
-    { id: "preset-company-card", question: "법카 찬스인가요?", filters: { ...DEFAULT_FILTERS, budget: "법카" } },
-    { id: "preset-chinese", question: "중식 한 방 갈까요?", filters: { ...DEFAULT_FILTERS, categories: ["중식"] } },
-    { id: "preset-korean", question: "든든한 한식으로?", filters: { ...DEFAULT_FILTERS, categories: ["한식"], moods: ["safe"] } },
-    { id: "preset-asian", question: "동남아 기분 낼까요?", filters: { ...DEFAULT_FILTERS, categories: ["아시안"] } },
-    { id: "preset-comfort", question: "속 편한 걸로 갈까요?", filters: { ...DEFAULT_FILTERS, moods: ["comfort"] } },
-    { id: "preset-sleepy", question: "입맛 좀 깨워볼까요?", filters: { ...DEFAULT_FILTERS, moods: ["sleepy"] } },
-    { id: "preset-bunsik", question: "분식으로 스트레스 풀까요?", filters: { ...DEFAULT_FILTERS, categories: ["분식"], moods: ["spicy"] } },
+    { id: "classic", question: "직장인 단골", icon: Utensils },
+    { id: "solo", question: "혼밥", icon: UserRound },
+    { id: "spicy", question: "매콤하게", icon: Flame },
+    { id: "soup", question: "국물 한 그릇", icon: CookingPot },
+    { id: "diet", question: "가볍게", icon: Leaf },
+    { id: "team", question: "팀 점심", icon: UsersRound },
+    { id: "budget", question: "월급 전", icon: Wallet },
   ];
+
   const LOCATION_ANCHORS = [
     { name: "여의도", latitude: 37.5219, longitude: 126.9246 },
     { name: "강남역", latitude: 37.4979, longitude: 127.0276 },
@@ -71,189 +64,43 @@ import {
   ];
 
   const MENU_CATCHPHRASES = {
-    김치찌개: "보글보글 김치가 끓으면 밥 한 공기는 이미 결재 완료.",
-    된장찌개: "구수한 냄새 한 숟갈이면 점심이 집밥 쪽으로 기웁니다.",
-    순두부찌개: "몽글몽글 순두부에 달걀 톡, 속까지 얼큰하게 정리됩니다.",
-    부대찌개: "햄, 라면, 김치 총출동. 점심 회의보다 빠른 합의안.",
-    대구탕: "흰 대구 살과 시원한 국물, 속을 맑게 정리합니다.",
-    소머리국밥: "진한 국물과 푸짐한 고기, 오후 체력을 뚝배기로 채웁니다.",
-    제육볶음: "빨간 양념에 밥 비비는 순간, 오후 에너지가 재충전됩니다.",
-    불고기덮밥: "달큰한 불고기가 밥 위에 착지하면 실패 확률이 낮아집니다.",
-    비빔밥: "나물과 고추장 한 바퀴. 비비는 순간 고민도 같이 섞입니다.",
-    돌솥비빔밥: "치익 소리와 누룽지까지, 점심에 작은 보너스가 붙습니다.",
-    갈비탕: "맑은 국물에 갈비 한 점. 오늘은 기력 회복 쪽으로 갑니다.",
-    설렁탕: "소금 톡, 파 듬뿍. 담백하게 오래 가는 점심입니다.",
-    삼계탕: "닭 한 마리로 오후 체력을 선결제하는 보양식 카드.",
-    냉면: "시원한 육수 한 모금이면 더위와 졸음이 동시에 물러납니다.",
-    콩나물국밥: "아삭한 콩나물과 뜨끈한 국물, 해장은 조용히 강합니다.",
-    보쌈정식: "수육 한 점에 김치 얹으면 팀 점심 표정이 부드러워집니다.",
-    닭갈비: "철판 위 매콤한 닭갈비, 볶음밥까지 이미 마음속 예약.",
-    오징어볶음: "탱글한 오징어와 빨간 양념. 밥 위에 올리면 끝납니다.",
-    쌈밥정식: "상추 한 장에 밥과 쌈장, 점심을 야무지게 접어 먹습니다.",
-    돼지불백: "얇게 구운 고기에 달큰한 불향, 밥도둑이 근무 시작합니다.",
-    육개장: "대파 향 나는 얼큰한 국물로 오후의 잠을 밀어냅니다.",
-    감자탕: "등뼈와 감자가 푸짐하게 버티는 든든한 국물 판결.",
-    떡갈비정식: "부드러운 떡갈비 한 입이면 정식의 품격이 올라갑니다.",
-    생선구이: "생구는 결국 생선구이. 노릇한 생선과 흰밥이면 점심이 단정해집니다.",
-    갈치조림: "양념 밴 무와 갈치살, 밥 위에서 조림의 힘이 납니다.",
-    차돌된장밥: "차돌의 고소함과 된장의 구수함이 한 그릇에서 만납니다.",
-    짜장면: "춘장 코팅된 면발을 비비면 점심 고민도 까맣게 정리됩니다.",
-    짬뽕: "빨간 국물 한 숟갈이면 속이 확 풀리는 중식 구조대.",
-    탕수육: "바삭한 고기에 새콤달콤 소스, 중식집 합의안은 이쪽입니다.",
-    마파두부밥: "부드러운 두부에 얼얼한 소스, 밥이 알아서 따라옵니다.",
-    볶음밥: "계란과 밥을 빠르게 볶아낸 기본기. 고민 길 때 숟가락이 먼저 갑니다.",
-    고추잡채밥: "아삭한 피망과 고기볶음, 꽃빵 없이도 밥 위에서 충분합니다.",
-    유산슬덮밥: "부드러운 해산물 소스가 오늘 점심을 살짝 고급지게 만듭니다.",
-    잡채밥: "당면의 탱글함과 밥의 든든함, 탄수화물이 사이좋은 날.",
-    깐풍기정식: "매콤달콤 닭튀김 한 점에 밥숟가락이 빨라집니다.",
-    마라탕: "얼얼한 국물에 재료를 고르는 순간, 취향 회의는 끝.",
-    마라샹궈: "국물 없이 강하게 볶아내는 마라의 직진형 점심.",
-    우육면: "진한 소고기 국물과 면발, 한 그릇 안에 여행 기분.",
-    중화비빔밥: "불맛 재료와 매콤 양념을 비비면 숟가락 속도가 붙습니다.",
-    초밥세트: "한 점씩 고르는 재미로 점심이 조용히 특별해집니다.",
-    사케동: "연어가 밥 위에 누우면 깔끔한 행복이 됩니다.",
-    규동: "달큰한 소고기와 양파, 빠르게 먹어도 든든한 일본식 한 그릇.",
-    가츠동: "돈카츠와 달걀이 밥을 덮으면 위로가 바삭하게 옵니다.",
-    돈코츠라멘: "진한 돼지뼈 국물에 면발을 말아 오후를 버팁니다.",
-    미소라멘: "구수한 미소 국물 한 모금, 라멘도 부드러운 날이 있습니다.",
-    우동: "통통한 면발과 따뜻한 국물, 속 편한 점심의 안정권.",
-    냉소바: "차가운 소바를 후루룩, 더운 날 머리가 맑아집니다.",
-    돈카츠정식: "바삭한 돈카츠에 밥과 장국, 정식은 괜히 정식이 아닙니다.",
-    오코노미야키: "가쓰오부시 춤추는 철판 위, 점심이 축제처럼 굽힙니다.",
-    야키소바: "소스 향 면발을 볶아내면 가벼운 여행 기분이 납니다.",
-    "일본식 카레라이스": "걸쭉한 카레와 밥, 숟가락 하나로 끝나는 안정감.",
-    텐동: "튀김이 밥 위에 줄 서면 바삭한 결론이 납니다.",
-    나베정식: "작은 냄비 하나에 따뜻함을 담아 속을 천천히 풀어줍니다.",
-    알리오올리오: "마늘과 올리브오일만으로도 점심 분위기가 바뀝니다.",
-    토마토파스타: "상큼한 토마토 소스에 면발을 감아 산뜻하게 갑니다.",
-    크림파스타: "부드러운 크림이 면을 감싸면 오늘은 포근한 쪽입니다.",
-    라자냐: "겹겹이 쌓인 치즈와 소스, 포크가 들어갈 때 이미 승리.",
-    리조또: "크리미한 쌀알 한 숟갈이면 점심이 부드럽게 정리됩니다.",
-    스테이크덮밥: "고기 한 점과 밥 한 숟갈, 점심에 힘이 붙습니다.",
-    함박스테이크: "소스 머금은 함박 한 조각이면 어린 시절 기분까지 옵니다.",
-    치킨스테이크: "닭고기를 담백하게 구워 오후를 무겁지 않게 넘깁니다.",
-    마르게리타피자: "토마토, 바질, 치즈. 단순해서 더 강한 피자 공식.",
-    감바스정식: "마늘 오일 속 새우를 건지면 점심이 살짝 휴양지입니다.",
-    오므라이스: "폭신한 달걀 이불 아래 볶음밥이 얌전히 기다립니다.",
-    미트볼스파게티: "미트볼 하나, 면 한 포크. 익숙한 즐거움이 강합니다.",
-    클럽샌드위치: "겹겹이 쌓은 샌드위치처럼 점심 만족도도 층층이.",
-    치즈버거: "패티와 치즈가 손 안에 들어오면 점심은 빠르게 해결.",
-    불고기버거: "달큰한 불고기 소스가 버거를 한국식으로 설득합니다.",
-    치킨버거: "바삭한 치킨 한 입에 점심 시간이 경쾌해집니다.",
-    새우버거: "탱글한 새우 패티로 가볍게 바다 쪽 기분을 냅니다.",
-    베이컨버거: "짭짤한 베이컨 한 장이 버거의 존재감을 키웁니다.",
-    타코: "또띠아 안에 고기와 살사, 손으로 먹는 점심의 리듬.",
-    브리또: "한 손에 말아 든 든든함, 바쁜 점심에 강한 선택.",
-    핫도그: "소시지와 빵의 직선 승부, 빨리 먹기엔 이만한 게 없습니다.",
-    치킨랩: "닭고기와 채소를 또띠아에 감아 깔끔하게 들고 갑니다.",
-    피쉬버거: "담백한 생선 패티가 버거판에 조용히 다른 맛을 냅니다.",
-    햄치즈샌드위치: "햄과 치즈의 오래된 콤비, 급한 점심도 안정적으로.",
-    떡볶이: "빨간 떡 하나 집는 순간, 분식의 심장이 뜁니다.",
-    라볶이: "라면과 떡볶이가 만나면 탄수화물 회의가 만장일치.",
-    순대: "소금이냐 쌈장이냐보다 중요한 건 지금 순대가 당긴다는 사실.",
-    튀김세트: "바삭함을 모아놓은 접시, 떡볶이 국물 대기 중입니다.",
-    김밥: "한 줄에 밥과 반찬을 말아 넣은 점심의 압축 파일.",
-    참치김밥: "참치마요가 들어가면 김밥 한 줄도 제법 든든해집니다.",
-    라면: "후루룩 한 젓가락에 익숙한 위로가 바로 올라옵니다.",
-    쫄면: "탱글한 면과 매콤새콤 양념, 입맛 깨우기엔 확실합니다.",
-    비빔국수: "새콤달콤 빨간 양념에 면을 비비면 여름이 가까워집니다.",
-    칼국수: "손칼국수 같은 두툼한 면발이 국물 속에서 든든합니다.",
-    만두국: "동동 뜬 만두를 건져 먹으면 속이 편안해집니다.",
-    떡만둣국: "떡과 만두가 같이 들어오면 든든함이 두 배입니다.",
-    쌀국수: "맑은 국물에 숙주와 고수, 한 그릇으로 가볍게 리셋.",
-    분짜: "숯불 고기와 면을 소스에 적시면 점심이 산뜻해집니다.",
-    팟타이: "새콤달콤 볶음면에 땅콩 톡, 기분 전환용 한 접시.",
-    푸팟퐁커리: "부드러운 커리와 게살 풍미가 밥을 부르는 태국식 유혹.",
-    나시고랭: "달걀 얹은 볶음밥으로 동남아 향이 살짝 올라옵니다.",
-    미고랭: "달큰짭짤 볶음면 한 접시면 평범한 점심이 바뀝니다.",
-    카오팟: "가볍게 볶은 태국식 밥, 라임 한 조각이면 완성.",
-    똠얌쌀국수: "새콤하고 얼큰한 국물로 잠든 입맛을 깨웁니다.",
-    반미: "바삭한 바게트 속 고기와 채소, 한 입에 베트남 점심.",
-    인도커리세트: "커리와 난을 번갈아 찍으면 점심이 천천히 풍성해집니다.",
-    탄두리치킨: "향신료 입은 닭고기가 오늘 점심에 색을 더합니다.",
-    케밥라이스: "고기와 소스, 밥을 한 접시에 담아 든든하게 갑니다.",
-    닭가슴살샐러드: "담백한 단백질과 채소로 가볍지만 허전하지 않게.",
-    연어샐러드: "연어 한 조각 올라가면 샐러드도 충분히 점심답습니다.",
-    두부샐러드: "부드러운 두부와 채소로 속 편한 균형을 맞춥니다.",
-    그릭요거트볼: "요거트와 과일, 그래놀라로 산뜻한 점심 휴식.",
-    연어포케: "연어와 밥, 채소를 한 볼에 담아 깔끔하게 섞습니다.",
-    참치포케: "참치의 담백함이 포케볼을 점심답게 채워줍니다.",
-    샐러드파스타: "차갑고 산뜻한 면과 채소, 무겁지 않은 파스타 모드.",
-    채소비빔밥: "채소 듬뿍 비벼서 가볍지만 밥심은 챙깁니다.",
-    곤약면샐러드: "가벼운 면발로 점심은 먹되 졸음은 덜 데려옵니다.",
-    렌틸수프: "렌틸콩이 잔잔하게 포만감을 채워주는 따뜻한 선택.",
-    아보카도샌드위치: "부드러운 아보카도가 빵 사이에서 여유를 만듭니다.",
-    백반정식: "국, 밥, 반찬이 차려지면 점심의 기본기가 살아납니다.",
-    가정식백반: "오늘은 엄마 손맛 쪽으로 마음이 기우는 백반입니다.",
-    청국장: "진한 구수함이 호불호를 뚫고 밥을 부릅니다.",
-    뼈해장국: "뼈다귀와 얼큰한 국물, 해장은 이름값을 합니다.",
-    순대국밥: "순대와 국밥이 만나면 뜨끈한 든든함이 바로 옵니다.",
-    돼지국밥: "뽀얀 국물에 밥 말아 넣으면 오후까지 배가 든든합니다.",
-    닭곰탕: "맑은 닭국물 한 그릇으로 속을 차분히 데웁니다.",
-    장터국밥: "펄펄 끓는 국밥 한 그릇, 시장의 힘이 들어옵니다.",
-    김치볶음밥: "김치와 밥을 볶으면 냉장고도 점심도 살아납니다.",
-    스팸김치덮밥: "스팸의 짭짤함과 김치의 새콤함이 밥 위에서 합의.",
-    참치비빔밥: "참치 한 캔 감성으로 비빔밥이 더 든든해집니다.",
-    낙지볶음밥: "낙지의 매콤한 힘으로 숟가락에 탄력이 붙습니다.",
-    간장찜닭: "달큰짭짤한 찜닭 소스가 당면과 밥을 동시에 부릅니다.",
-    고추장불고기: "고추장 양념 입은 고기가 밥 한 공기를 빠르게 비웁니다.",
-    우렁쌈밥: "우렁쌈장 한 숟갈이면 쌈밥의 설득력이 올라갑니다.",
-    삼선짬뽕: "해산물 듬뿍 들어간 짬뽕, 국물의 깊이가 한 단계 위.",
-    차돌짬뽕: "차돌 기름이 빨간 국물에 녹아 묵직한 해장을 만듭니다.",
-    잡탕밥: "해산물과 채소가 걸쭉하게 모여 밥 위를 덮습니다.",
-    난자완스밥: "부드러운 고기완자와 소스가 밥을 고급스럽게 감쌉니다.",
-    사천탕면: "얼큰하고 향긋한 국물 면으로 점심에 불을 켭니다.",
-    치킨가라아게동: "바삭한 가라아게가 밥 위에 앉으면 젓가락이 빨라집니다.",
-    에비동: "통통한 새우튀김이 덮밥 위에서 바삭하게 주장합니다.",
-    연어구이정식: "노릇하게 구운 연어와 밥, 깔끔한 정식의 안정감.",
-    모밀정식: "차가운 모밀과 곁들임으로 점심을 산뜻하게 정리합니다.",
-    카레돈카츠: "카레와 돈카츠가 만나면 바삭함도 소스도 포기하지 않습니다.",
-    니쿠우동: "고기 얹은 우동 한 그릇, 따뜻함에 든든함을 더합니다.",
-    오야코동: "닭고기와 달걀이 밥 위에서 이름처럼 가족 회의 중.",
-    바질페스토파스타: "바질 향이 올라오면 파스타가 산뜻한 쪽으로 갑니다.",
-    로제파스타: "토마토와 크림 사이, 모두가 고개 끄덕이는 핑크빛 타협.",
-    토마토리조또: "토마토의 산뜻함과 쌀의 든든함이 한 숟갈에 옵니다.",
-    페퍼로니피자: "짭짤한 페퍼로니와 치즈, 나눠 먹는 점심의 빠른 합의.",
-    그릴드치킨샐러드: "구운 닭고기가 올라가면 샐러드도 확실한 식사가 됩니다.",
-    머쉬룸샌드위치: "버섯 향과 빵의 조합으로 조용히 든든한 한 끼.",
-    치킨퀘사디아: "치즈 늘어나는 또띠아 속 치킨, 손이 먼저 갑니다.",
-    더블치즈버거: "치즈도 패티도 두껍게, 오늘은 단순하게 강합니다.",
-    치킨텐더세트: "바삭한 텐더와 감자, 찍어 먹는 재미까지 포함.",
-    햄버거세트: "버거 한 입, 감튀 한 입, 콜라로 마무리하는 빠른 점심.",
-    베이글샌드위치: "쫀득한 베이글 사이에 점심을 단단히 끼워 넣습니다.",
-    유부초밥: "달큰한 유부 속 밥 한입, 가볍게 먹어도 기분 좋습니다.",
-    돈까스김밥: "김밥 속 돈까스 한 줄로 바삭함까지 말아 넣었습니다.",
-    치즈라면: "뜨끈한 라면에 치즈 한 장, 익숙한 행복이 녹아듭니다.",
-    잔치국수: "맑은 육수와 소면, 이름처럼 점심에 작은 잔치가 납니다.",
-    어묵우동: "어묵과 우동 국물이 만나면 속이 금방 풀립니다.",
-    고기만두: "한입 베어 물면 육즙이 조용히 점심을 설득합니다.",
-    비빔만두: "바삭한 만두와 매콤한 채소무침, 입맛 깨우는 조합.",
-    국물떡볶이: "국물까지 떠먹는 떡볶이, 매운맛이 오래 남습니다.",
-    그린커리: "초록 커리의 향긋함이 평범한 밥을 다른 나라로 보냅니다.",
-    레드커리: "붉은 커리 한 숟갈로 점심에 매콤한 방향 전환.",
-    하이난치킨라이스: "부드러운 닭고기와 향긋한 밥, 조용히 우아한 점심.",
-    카오만가이: "닭고기와 생강 소스가 담백함을 아주 설득력 있게 만듭니다.",
-    락사: "코코넛 커리 국물과 면발, 낯선 듯 중독적인 한 그릇.",
-    월남쌈: "라이스페이퍼에 채소와 고기를 말아 산뜻하게 갑니다.",
-    치킨티카마살라: "진한 커리 속 닭고기, 밥이든 난이든 다 받습니다.",
-    닭가슴살포케: "단백질과 채소를 한 볼에 담아 운동한 척하기 좋습니다.",
-    소고기샐러드: "샐러드에 소고기가 올라가면 가벼움도 든든해집니다.",
-    병아리콩샐러드: "고소한 병아리콩이 조용히 배를 채워주는 건강한 한 그릇.",
-    샐러드랩: "채소를 또띠아에 감아 바쁜 점심도 깔끔하게.",
-    통밀참치샌드위치: "통밀빵과 참치로 빠르게 먹어도 속은 든든하게.",
-    치킨마요덮밥: "치킨과 마요의 짭짤고소한 합작, 숟가락이 멈추기 어렵습니다.",
-    참치마요덮밥: "참치마요는 편안합니다. 빠르고 익숙하고 배신이 적습니다.",
-    소불고기도시락: "달큰한 소불고기로 도시락도 꽤 근사해집니다.",
-    돈까스도시락: "바삭한 메인 하나면 도시락 뚜껑 열 때 기분이 납니다.",
-    카레도시락: "카레가 밥을 덮으면 도시락도 숟가락 하나로 정리됩니다.",
-    햄버그도시락: "함박 소스가 밥에 스며들면 빠른 점심도 만족스럽습니다.",
-    컵밥: "컵 하나에 밥과 토핑, 시간이 없을수록 강해지는 메뉴.",
-    편의점도시락: "가성비와 속도의 현실적인 타협, 오늘도 꽤 쓸 만합니다.",
-    장어덮밥: "윤기 도는 장어와 밥, 오늘 지갑이 고개를 끄덕이면 갑니다.",
-    한우구이정식: "한우 한 점에 점심의 격이 갑자기 올라갑니다.",
-    대게정식: "대게살을 발라 먹는 순간, 점심이 작은 회식이 됩니다.",
-    스페셜초밥: "초밥 한 점씩 올리면 오후의 기분도 정갈해집니다.",
-    참치회덮밥: "참치와 채소를 비비면 산뜻하지만 꽤 든든한 한 그릇.",
+    김치찌개: "푹 익은 김치에 돼지고기 한 점. 국물은 흰밥에 자작하게 비벼 드세요.",
+    된장찌개: "애호박과 두부를 큼직하게 썰어 넣고 된장으로 구수하게 끓인 뚝배기예요.",
+    순두부찌개: "보글보글 끓을 때 달걀 하나 톡. 몽글한 순두부와 얼큰한 국물을 한 숟갈에 떠 보세요.",
+    부대찌개: "김치와 햄을 넣고 끓인 국물에 라면 사리까지. 면부터 건져 나눠 먹기 좋아요.",
+    제육볶음: "매콤하게 볶은 돼지고기를 상추에 한 쌈. 남은 양념엔 밥을 비벼 보세요.",
+    불고기덮밥: "얇게 썬 소고기와 양파를 달큰하게 볶아 밥 위에 올렸어요.",
+    비빔밥: "나물은 듬뿍, 참기름은 한 바퀴. 고추장은 입맛에 맞게 조금씩 풀어 보세요.",
+    돌솥비빔밥: "바닥에 밥을 살짝 눌러 두세요. 마지막에 긁어 먹는 누룽지가 별미예요.",
+    보쌈정식: "부드러운 수육에 아삭한 보쌈김치를 한 장씩 걸쳐 먹는 한 상.",
+    백반정식: "갓 지은 밥에 따끈한 국, 그날그날 바뀌는 반찬을 조금씩 맛보는 재미가 있어요.",
+    감자탕: "등뼈에 붙은 살을 발라 먹고, 마지막엔 남은 국물에 김가루를 넣고 밥을 볶아요.",
+    생선구이: "노릇하게 구운 껍질 밑에 촉촉한 흰 살. 갓 지은 밥에 한 점 올려 보세요.",
+    떡갈비정식: "달짝지근하게 양념한 고기를 도톰하게 빚어 숯불에 구운 한 상이에요.",
+    쌈밥정식: "깻잎과 상추를 겹치고 고기 한 점, 밥 한 술, 쌈장 조금을 올려요.",
+    우렁쌈밥: "쌈 채소 위에 밥을 놓고 쫄깃한 우렁이 든 강된장을 얹어 한입에 쏙.",
+    순대국밥: "뚝배기 가득 순대와 고기, 송송 썬 대파. 들깻가루를 한 술 더하면 한결 고소해요.",
+    칼국수: "따끈한 육수에 넓적하게 썬 면을 말았어요. 갓 버무린 겉절이와 잘 어울려요.",
+    돈카츠정식: "바삭한 빵가루 속에 두툼한 돼지고기. 첫 조각은 소금에 살짝 찍어 보세요.",
+    김밥: "참기름 바른 김에 달걀과 단무지, 채소를 꼭꼭 말았어요. 끝 조각은 먼저 드세요.",
+    짜장면: "면에 춘장을 고루 비벼 한 젓가락. 중간중간 새콤한 단무지를 곁들이세요.",
+    간짜장: "아삭한 양파와 춘장을 센 불에 볶아 면과 따로 내요. 먹기 직전에 쓱 비벼 보세요.",
+    짬뽕: "센 불에 볶은 채소와 해물로 맛을 낸 얼큰한 국물. 면발에도 불향이 배어 있어요.",
+    잡탕밥: "새우와 오징어, 청경채를 걸쭉한 소스에 볶아 밥에 곁들여요.",
+    우동: "탱글탱글한 면과 맑은 가쓰오 육수. 쪽파와 유부를 건져 먹는 맛도 좋아요.",
+    햄치즈샌드위치: "폭신한 빵 사이에 짭조름한 햄, 치즈와 아삭한 채소를 차곡차곡 쌓았어요.",
+    편의점도시락: "밥에 고기 반찬, 달걀말이까지 한 팩에. 멀리 나가기 어려운 날에 좋아요.",
+    치킨마요덮밥: "잘게 썬 치킨과 달걀지단 위에 마요네즈와 달큰한 간장 소스를 둘렀어요.",
+    참치마요덮밥: "잘게 풀어낸 참치와 마요네즈를 따뜻한 밥에 살살 섞고 김가루를 솔솔.",
+    불닭마요덮밥: "화끈한 닭고기에 고소한 마요네즈를 둘러 밥과 함께 비벼요.",
+    리조또: "크림이 밴 쌀알에 버섯 향이 은근하게 남아요. 따뜻할 때 한 숟갈씩 떠 드세요.",
+    라면: "꼬불꼬불한 면에 달걀과 대파를 넣고 양은 냄비에 끓였어요. 곁에는 잘 익은 김치.",
+    국물떡볶이: "달큰하고 매콤한 국물에 말랑한 떡과 어묵을 푹 담가 숟가락으로 떠먹어요.",
+    더블치즈버거: "구운 패티 두 장 사이로 녹아든 치즈. 새콤한 피클이 한입마다 씹혀요.",
+    닭가슴살포케: "한입 크기로 썬 닭가슴살과 채소, 곡물을 원하는 만큼 섞어 먹는 한 그릇.",
+    한우구이정식: "불판에서 갓 구운 한우를 소금에 살짝 찍고, 밥과 반찬을 곁들이는 한 상.",
+    장어덮밥: "간장 양념을 발라 구운 장어와 밥에 생강채를 곁들이면 끝맛이 깔끔해요.",
+    대게정식: "다리마다 찬 달큼한 대게 살을 발라 먹고, 게딱지에 밥을 비벼 마무리해요.",
   };
 
   function getDateKey(date = new Date()) {
@@ -377,18 +224,6 @@ import {
     }).format(date);
   }
 
-  function getPresetOptions(limit = 6) {
-    return [...PRESET_OPTIONS].sort(() => Math.random() - 0.5).slice(0, limit);
-  }
-
-  function cloneFilters(filters = DEFAULT_FILTERS) {
-    return {
-      categories: [...(filters.categories || [])],
-      moods: [...(filters.moods || [])],
-      budget: filters.budget || "상관없음",
-    };
-  }
-
   function escapeCsv(value) {
     const text = value == null ? "" : String(value);
     if (/[",\n]/.test(text)) return `"${text.replace(/"/g, '""')}"`;
@@ -459,20 +294,6 @@ import {
     return `https://map.naver.com/p/search/${query}`;
   }
 
-  function getBudgetRelaxationNotice(menus, filters) {
-    if (filters.budget === "상관없음") return "";
-
-    const eligibleMenus = menus.filter(isLunchRecommendationEnabled);
-    const categoryFiltered = filters.categories.length
-      ? eligibleMenus.filter((menu) => filters.categories.includes(menu.category))
-      : eligibleMenus;
-    const hasBudgetMatch = categoryFiltered.some((menu) => matchesBudgetFilter(menu, filters.budget));
-    if (hasBudgetMatch) return "";
-
-    const categoryLabel = filters.categories.length ? filters.categories.join(" · ") : "현재 조건";
-    return `${categoryLabel}에는 ${filters.budget} 지갑 조건에 맞는 메뉴가 없어, 지갑 조건만 풀고 골랐어요.`;
-  }
-
   function getFeedbackAdjustment(menu) {
     const feedback = app.api?.getFeedback(menu.id);
     if (!feedback?.verdict) return 0;
@@ -504,44 +325,6 @@ import {
     });
   }
 
-  function countSharedValues(left = [], right = []) {
-    const rightValues = new Set(right);
-    return left.filter((value) => rightValues.has(value)).length;
-  }
-
-  function scoreSimilarMenu(menu, featuredMenu) {
-    const sharedTags = countSharedValues(menu.tags, featuredMenu.tags);
-    const sharedIngredients = countSharedValues(menu.ingredients, featuredMenu.ingredients);
-    let score = sharedTags * 18 + sharedIngredients * 10;
-
-    if (menu.category === featuredMenu.category) score += 46;
-    if (menu.priceLevel === featuredMenu.priceLevel) score += 16;
-    if (menu.spicy === featuredMenu.spicy) score += 10;
-    if (menu.healthy === featuredMenu.healthy) score += 8;
-    if (menu.quick === featuredMenu.quick) score += 6;
-    if (menu.meat === featuredMenu.meat) score += 5;
-
-    return score + menu.baseLikes / 100;
-  }
-
-  function getSimilarMenus(menus, featuredMenu, limit = 2) {
-    if (!featuredMenu) return [];
-
-    return menus
-      .filter((menu) => menu.id !== featuredMenu.id)
-      .map((menu) => ({ ...menu, similarScore: scoreSimilarMenu(menu, featuredMenu) }))
-      .sort((a, b) => b.similarScore - a.similarScore)
-      .slice(0, limit);
-  }
-
-  function buildRollNames(candidates, finalMenu) {
-    const names = candidates
-      .map((menu) => menu.name)
-      .filter((name) => name !== finalMenu.name);
-    const shuffledNames = [...names].sort(() => Math.random() - 0.5);
-    return [...shuffledNames.slice(0, 5), finalMenu.name];
-  }
-
   function getMenuNameSizeClass(name) {
     const length = [...(name || "")].length;
     if (length >= 8) return "is-tight";
@@ -554,71 +337,29 @@ import {
     return MENU_CATCHPHRASES[menu.name] || menu.description || `${menu.name}, 오늘 점심 후보로 충분합니다.`;
   }
 
-  function getDisplayKeywords(menu, limit = 4) {
-    if (!menu) return [];
-    const fallbackKeywords = [
-      menu.spiceLevel >= 2 ? "매콤" : "",
-      menu.soupLevel >= 2 ? "국물" : "",
-      menu.speed >= 3 ? "빠름" : "",
+  function getDisplayKeywords(menu) {
+    const prefers = (mood) => !menu.blockedMoods.includes(mood) && !menu.avoidMoods.includes(mood);
+    const traits = [
+      menu.spiceLevel >= 2 && prefers("spicy") && "매콤함",
+      menu.soupLevel >= 1 && prefers("soup") && (isColdMenu(menu) ? "시원한 국물" : "따뜻한 국물"),
+      menu.soloFit >= 4 && prefers("solo") && (menu.teamFit < 4 || menu.soloFit > menu.teamFit) && "혼밥",
+      menu.teamFit >= 4 && prefers("team") && "여럿이 함께",
       menu.heaviness >= 2 ? "든든함" : "가벼움",
-      menu.soloFit >= 4 ? "혼밥 좋음" : "",
-      menu.meetingSafe >= 3 ? "실패 낮음" : "",
-    ];
-
-    return [...new Set([...(menu.keywords || []), ...fallbackKeywords].filter(Boolean))].slice(0, limit);
-  }
-
-  function getFlowGuideCopy(flowStep, hasFilters) {
-    if (flowStep === "done") {
-      return {
-        eyebrow: "기록 완료",
-        heading: "오늘 점심은 저장됐어요",
-        reason: "다른 메뉴로 바꾸면 오늘 기록도 새 메뉴로 덮어쓸 수 있습니다.",
-      };
-    }
-
-    if (flowStep === "restaurant") {
-      return {
-        eyebrow: "식당 기록",
-        heading: "어디서 먹을까요?",
-        reason: "식당도 내 점심로그에 남겨두세요.",
-      };
-    }
-
-    if (flowStep === "nearby") {
-      return {
-        eyebrow: "메뉴 결정됨",
-        heading: "이제 근처 식당을 찾으면 돼요",
-        reason: "오늘 먹을 메뉴는 기록됐어요. 필요하면 현재 위치 기준으로 식당을 찾아보세요.",
-      };
-    }
-
-    if (flowStep === "decision") {
-      return {
-        eyebrow: hasFilters ? "조건 적용 중" : "아무거나 준비됨",
-        heading: hasFilters ? "입맛에 맞춰 골랐어요" : "오늘은 아무거나",
-        reason: "다른 게 좋으면 오늘은 아님이나 다른 메뉴로 바로 다시 돌릴 수 있습니다.",
-      };
-    }
-
-    return {
-      eyebrow: hasFilters ? "조건 적용 중" : "아무거나 모드",
-      heading: hasFilters ? "입맛에 맞춰 골랐어요" : "오늘 입맛은?",
-      reason: hasFilters
-        ? "마음에 안 들면 오늘은 아님으로 빼고, 다른 메뉴로 바로 다시 고르면 됩니다."
-        : "",
-    };
+      isFastMenu(menu) && prefers("noTime") && "빠른 한 끼",
+    ].filter(Boolean);
+    return traits.slice(0, 3);
   }
 
   function buildReason(menu, filters) {
     if (!menu) return "";
 
+    if (filters.moods.length === 1 && filters.moods.includes("classic")) return "직장인 점심 설문과 주문 사례를 참고해 고른 단골 메뉴예요.";
     if (!hasActiveFilters(filters)) {
       return "지금은 조건이 없어 넓게 섞은 랜덤 추천입니다. 오늘 상태를 넣으면 그 조건에 맞춰 더 분명하게 고릅니다.";
     }
 
     if (filters.budget === "월급 전" && matchesBudgetFilter(menu, "월급 전")) {
-      return "월급 전 방어전에는 가성비가 먼저입니다.";
+      return "월급 전이라 가격 부담이 적은 메뉴로 골랐어요.";
     }
     if (filters.budget === "월급날" && matchesBudgetFilter(menu, "월급날")) {
       return "월급날에는 너무 아끼지 말고 점심 만족도도 같이 봤습니다.";
@@ -644,7 +385,7 @@ import {
       return "매운 걸로 고른 만큼 확실히 자극 있는 메뉴만 후보에 남겼습니다.";
     }
     if (filters.moods.includes("team") && menu.teamFit >= 3) {
-      return "여럿이 가도 반대가 적은 안전한 합의안입니다.";
+      return "여럿이 함께 먹기 좋은 메뉴예요.";
     }
     if (filters.moods.includes("meeting") && menu.meetingSafe >= 3) {
       return "미팅 전에는 냄새와 부담을 줄이는 쪽이 이깁니다.";
@@ -663,34 +404,12 @@ import {
     if (filters.moods.includes("comfort") && menu.spiceLevel <= 1 && menu.heaviness <= 2) {
       return "속을 괴롭히지 않고 오후 업무로 복귀하기 좋습니다.";
     }
-    if (getMenuBudgetTag(menu) === "가볍게") return "고민은 짧게, 지출은 가볍게 가는 메뉴입니다.";
+    if (getMenuBudgetTag(menu) === "가볍게") return "가격 부담이 적은 편이라 가볍게 한 끼 먹기 좋아요.";
     if (menu.spicy) return "입맛을 깨우는 쪽으로 결론 냈습니다.";
     return getMenuCatchphrase(menu);
   }
 
-  function getOfficeLine(menu, filters) {
-    if (!menu) return "";
-    if (filters.moods.includes("diet")) return `오늘은 가볍게 ${menu.name}으로 갑시다.`;
-    if (filters.moods.includes("safe")) return `${menu.name}이면 적어도 회의실에서 불만은 덜 나옵니다.`;
-    if (filters.moods.includes("noTime")) return `멀리 가지 말고 ${menu.name}으로 점심 시간을 지켜봅시다.`;
-    if (filters.moods.includes("team")) return `오늘 팀 점심은 ${menu.name}으로 깔끔하게 합의합시다.`;
-    return `오늘은 ${menu.name}. 더 고민하면 점심시간만 사라집니다.`;
-  }
-
-  function runVerdictAnimation() {
-    const prefersReducedMotion = global.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion || !global.gsap) {
-      return;
-    }
-
-    global.gsap.fromTo(
-      ".verdict-stamp",
-      { opacity: 0, rotate: -7, scale: 1.08 },
-      { opacity: 1, rotate: -5, scale: 1, duration: 0.18, ease: "power2.out" },
-    );
-  }
-
-  function PresetStrip({ presets, onSelect }) {
+  function PresetStrip({ presets, onSelect, filters }) {
     const rowRef = React.useRef(null);
     const [edges, setEdges] = React.useState({ left: false, right: false });
     React.useEffect(() => {
@@ -701,17 +420,22 @@ import {
       row.addEventListener("scroll", update);
       update();
       return () => { observer.disconnect(); row.removeEventListener("scroll", update); };
-    }, []);
+    }, [presets]);
     function move(direction) {
-      rowRef.current.scrollBy({ left: direction * rowRef.current.clientWidth * 0.8,
+      rowRef.current.scrollBy({ left: direction * rowRef.current.clientWidth,
         behavior: global.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }
     return (
       <div className="preset-scroll-box">
         <div className="chip-row preset-row" ref={rowRef} id="lunch-presets" aria-label="추천 프리셋">
-          {presets.map((preset) => <button className="preset-chip" key={preset.id} onClick={() => onSelect(preset)}>{preset.question}</button>)}
+          {presets.map(({ id, question, icon: Icon }) => (
+            <button className="preset-chip" key={id} onClick={() => onSelect(id)}
+              aria-pressed={id === "budget" ? filters.budget === "월급 전" : filters.moods.includes(id)}>
+              <Icon size={16} aria-hidden="true" />{question}
+            </button>
+          ))}
         </div>
-        <div className="preset-controls">
+        <div className="preset-controls" hidden={!edges.left && !edges.right}>
           <button className="icon-button" title="이전 프리셋" aria-label="이전 프리셋" aria-controls="lunch-presets" disabled={!edges.left} onClick={() => move(-1)}><ChevronLeft size={18} /></button>
           <button className="icon-button" title="다음 프리셋" aria-label="다음 프리셋" aria-controls="lunch-presets" disabled={!edges.right} onClick={() => move(1)}><ChevronRight size={18} /></button>
         </div>
@@ -779,7 +503,7 @@ import {
 
             <div className="privacy-note">
               <strong>저장 방식</strong>
-              <p className="muted small">개인 기록은 내 브라우저에 저장합니다. 나중에 DB를 붙이면 지역 통계는 위치를 허용한 검색/결정만 익명 숫자로 집계합니다.</p>
+              <p className="muted small">이 브라우저에만 저장돼요. 다른 기기와 동기화되지 않아요.</p>
             </div>
 
             <div className="modal-actions">
@@ -809,13 +533,9 @@ import {
     const [featured, setFeatured] = React.useState(null);
     const [recentIds, setRecentIds] = React.useState([]);
     const [skippedIds, setSkippedIds] = React.useState(() => app.api.getSkippedMenuIds());
-    const [isDeciding, setIsDeciding] = React.useState(false);
-    const [rollingName, setRollingName] = React.useState("");
-    const [stampKey, setStampKey] = React.useState(0);
     const [selectedMenu, setSelectedMenu] = React.useState(null);
     const [toast, setToast] = React.useState("");
     const [feedbackVersion, setFeedbackVersion] = React.useState(0);
-    const [flowStep, setFlowStep] = React.useState("taste");
     const [isFindingNearby, setIsFindingNearby] = React.useState(false);
     const [nearbyStatus, setNearbyStatus] = React.useState("");
     const [restaurantPrompt, setRestaurantPrompt] = React.useState(null);
@@ -827,21 +547,24 @@ import {
     const [manualMenuName, setManualMenuName] = React.useState("");
     const [undoChange, setUndoChange] = React.useState(null);
     const [pendingDeleteDate, setPendingDeleteDate] = React.useState("");
-    const [mobileView, setMobileView] = React.useState("pick");
-    const rollTimerRef = React.useRef(null);
-    const rollEndTimerRef = React.useRef(null);
+    const [view, setView] = React.useState("pick");
+    const resultRef = React.useRef(null);
+    const currentMenuRef = React.useRef(null);
+    currentMenuRef.current = featured?.id;
 
     const categories = React.useMemo(() => [...new Set(menus.map((menu) => menu.category))], [menus]);
     const candidates = React.useMemo(() => getCandidateMenus(menus, filters), [menus, filters, feedbackVersion]);
-    const lunchMenuCount = React.useMemo(() => menus.filter(isLunchRecommendationEnabled).length, [menus]);
+    const draftCount = React.useMemo(() => isFilterOpen
+      ? buildCandidateMenus(menus, draftFilters).filter((menu) => !skippedIds.includes(menu.id)).length
+      : 0, [isFilterOpen, menus, draftFilters, skippedIds]);
     const visibleMenus = React.useMemo(() => candidates.filter((menu) => !skippedIds.includes(menu.id)), [candidates, skippedIds]);
-    const similarMenus = React.useMemo(() => getSimilarMenus(visibleMenus, featured), [visibleMenus, featured]);
-    const activeLabels = React.useMemo(() => getActiveLabels(filters), [filters]);
-    const hasFilters = React.useMemo(() => hasActiveFilters(filters), [filters]);
-    const budgetRelaxationNotice = React.useMemo(() => getBudgetRelaxationNotice(menus, filters), [menus, filters]);
+    const similarMenus = React.useMemo(() => {
+      const recent = new Set([...recentIds, ...getRecentMealIds(history)]);
+      return getSimilarMenus(visibleMenus, featured, recent);
+    }, [visibleMenus, featured, recentIds, history]);
+    const activeLabels = getActiveLabels(filters);
     const recentAvoidRecords = React.useMemo(() => getRecentAvoidRecords(history), [history]);
     const historyCalendar = React.useMemo(() => buildHistoryCalendar(history, calendarCursor), [history, calendarCursor]);
-    const presetOptions = React.useMemo(() => getPresetOptions(6), []);
     const selectedCalendarRecords = React.useMemo(
       () =>
         history
@@ -850,15 +573,8 @@ import {
       [history, selectedCalendarDate],
     );
     const menuNameOptions = React.useMemo(() => [...new Set(menus.map((menu) => menu.name))].sort((a, b) => a.localeCompare(b, "ko-KR")), [menus]);
-    const selectedFeedback = selectedMenu ? app.api.getFeedback(selectedMenu.id) : { verdict: "" };
-    const profileName = profile?.nickname || "익명 미식가";
     const profileLocationLabel = getProfileLocationLabel(profile);
     const isFeaturedSaved = Boolean(featured && history.some((record) => record.date === getDateKey() && record.menuId === featured.id));
-    const flowCopy = React.useMemo(() => getFlowGuideCopy(flowStep, hasFilters), [flowStep, hasFilters]);
-    const isTasteStep = flowStep === "taste";
-    const isDecisionStep = flowStep === "decision";
-    const isNearbyStep = flowStep === "nearby";
-    const isRestaurantStep = flowStep === "restaurant" && restaurantPrompt;
 
     function refreshHistory() {
       setHistory(app.api.getLunchHistory?.() || []);
@@ -897,7 +613,7 @@ import {
       const date = parseDateKey(undoChange.date);
       if (date) setCalendarCursor(new Date(date.getFullYear(), date.getMonth(), 1));
       setManualMenuName(undoChange.previousRecord?.name || "");
-      if (undoChange.date === getDateKey()) closeRestaurantPrompt("decision");
+      if (undoChange.date === getDateKey()) closeRestaurantPrompt();
       setUndoChange(null);
       setFeedbackVersion((version) => version + 1);
       setToast("변경 전 기록으로 되돌렸어요.");
@@ -905,7 +621,7 @@ import {
 
     function deleteHistory(date) {
       if (mutateHistory(date, () => app.api.replaceLunchRecord(date, null), `${formatDateKey(date)} 기록을 삭제했어요.`)) {
-        if (date === getDateKey()) closeRestaurantPrompt("decision");
+        if (date === getDateKey()) closeRestaurantPrompt();
       }
     }
 
@@ -918,7 +634,14 @@ import {
     }
 
     function saveProfile(nextProfile) {
-      const savedProfile = app.api.saveProfile(nextProfile);
+      let savedProfile;
+      try {
+        savedProfile = app.api.saveProfile(nextProfile);
+      } catch {
+        setIsProfileOpen(false);
+        setToast("닉네임을 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.");
+        return;
+      }
       setProfile(savedProfile);
       setIsProfileOpen(false);
       setProfilePromptContext("");
@@ -992,7 +715,7 @@ import {
     }
 
     function openRestaurantPrompt(menu, context = {}) {
-      if (!menu) return;
+      if (!menu || currentMenuRef.current !== menu.id) return;
       const promptProfile = context.profile || profile;
       const location = context.location || promptProfile?.location || null;
       const locationLabel = context.locationLabel || getProfileLocationLabel(promptProfile) || "";
@@ -1006,17 +729,11 @@ import {
         openedAt: new Date().toISOString(),
       });
       setRestaurantName("");
-      setFlowStep("restaurant");
     }
 
-    function closeRestaurantPrompt(nextStep = "") {
+    function closeRestaurantPrompt() {
       setRestaurantPrompt(null);
       setRestaurantName("");
-      if (nextStep) {
-        setFlowStep(nextStep);
-      } else if (flowStep === "restaurant") {
-        setFlowStep("done");
-      }
     }
 
     function findNearby(menu = featured) {
@@ -1050,13 +767,13 @@ import {
             capturedAt: new Date().toISOString(),
           };
           const locationLabel = getApproxLocationLabel(location);
-          const savedProfile = app.api.saveProfile({
-            ...(profile || {}),
-            regionName: "",
-            locationLabel,
-            location,
-          });
-          setProfile(savedProfile);
+          let savedProfile = { ...profile, regionName: "", locationLabel, location };
+          try {
+            savedProfile = app.api.saveProfile(savedProfile);
+            setProfile(savedProfile);
+          } catch {
+            // Searching is still possible when browser storage is unavailable.
+          }
           openSearchWindow(getMenuSearchUrl(menu, { location }), mapWindow);
           openRestaurantPrompt(menu, {
             profile: savedProfile,
@@ -1089,94 +806,61 @@ import {
       );
     }
 
-    function recommend(nextCandidates = candidates, options = {}) {
-      if (isDeciding) return;
-      if (!nextCandidates.length) {
-        window.clearInterval(rollTimerRef.current);
-        window.clearTimeout(rollEndTimerRef.current);
-        setFeatured(null);
-        setRollingName("");
-        setIsDeciding(false);
-        setToast("조건에 딱 맞는 메뉴가 없어요. 상태를 조금 풀어주세요.");
-        return;
-      }
-
-      const availableCandidates = getAvailableCandidates(nextCandidates, {
-        skippedIds: [...(options.ignoreSkipped ? [] : skippedIds), ...(options.extraBlockedIds || [])],
-        recentIds: options.ignoreHistory ? [] : recentIds,
-        historyIds: options.ignoreHistory ? [] : getRecentMealIds(history),
-        currentId: options.ignoreCurrent ? null : featured?.id,
+    function recommend(nextCandidates = candidates, { nextFilters = filters, resetSkipped = false, rejected } = {}) {
+      const available = getAvailableCandidates(nextCandidates, {
+        skippedIds: resetSkipped ? [] : rejected ? [...skippedIds, rejected.id] : skippedIds,
+        recentIds,
+        historyIds: getRecentMealIds(history),
+        currentId: featured?.id,
       });
-
-      const nextFeatured = pickRecommendation(availableCandidates, options.filters || filters);
-      if (!nextFeatured) {
+      const next = pickRecommendation(available, nextFilters);
+      if (!next) {
+        closeRestaurantPrompt();
         setFeatured(null);
-        setRollingName("");
-        setToast("남은 메뉴가 없어요. 조건을 바꾸거나 제외 목록을 초기화해주세요.");
         return;
       }
-
-      if (!options.ignoreCurrent && availableCandidates.length === 1 && nextFeatured.id === featured?.id) {
-        setToast("지금 조건에는 이 메뉴만 남았어요. 입맛을 바꾸면 더 고를 수 있어요.");
+      if (next.id === featured?.id) {
+        setToast("이 조건에 맞는 메뉴가 하나뿐이에요.");
         return;
       }
-
-      window.clearInterval(rollTimerRef.current);
-      window.clearTimeout(rollEndTimerRef.current);
-
-      const rollNames = buildRollNames(availableCandidates, nextFeatured);
-      let rollIndex = 0;
-      setToast(options.startToast || "");
-      closeRestaurantPrompt("decision");
-      setIsDeciding(true);
-      setRollingName(rollNames[rollIndex] || nextFeatured.name);
-
-      rollTimerRef.current = window.setInterval(() => {
-        rollIndex = (rollIndex + 1) % rollNames.length;
-        setRollingName(rollNames[rollIndex]);
-      }, 160);
-
-      rollEndTimerRef.current = window.setTimeout(() => {
-        window.clearInterval(rollTimerRef.current);
-        setFeatured(nextFeatured);
-        setRollingName(nextFeatured.name);
-        setIsDeciding(false);
-        setStampKey((key) => key + 1);
-        setRecentIds((previousIds) => [nextFeatured.id, ...previousIds.filter((id) => id !== nextFeatured.id)].slice(0, 18));
-        const doneToast = typeof options.doneToast === "function" ? options.doneToast(nextFeatured) : options.doneToast;
-        setToast(doneToast || `오늘의 픽은 ${nextFeatured.name}!`);
-      }, 780);
+      pickSpecificMenu(next);
+      setToast(rejected ? `오늘은 ${rejected.name} 제외` : "");
     }
 
-    function applyFilters() {
-      applyFiltersAndRecommend(draftFilters);
-    }
-
-    function applyFiltersAndRecommend(nextFilters) {
-      setFlowStep("decision");
-      setDraftFilters(nextFilters);
+    function applyFilters(nextFilters = draftFilters, resetSkipped = false) {
       setFilters(nextFilters);
-      setRecentIds([]);
       setIsFilterOpen(false);
-      window.setTimeout(() => {
-        const nextCandidates = getCandidateMenus(menus, nextFilters);
-        recommend(nextCandidates, { ignoreCurrent: true, filters: nextFilters });
-      }, 0);
+      recommend(getCandidateMenus(menus, nextFilters), { nextFilters, resetSkipped });
+      if (resetSkipped) {
+        setSkippedIds([]);
+        try { app.api.saveSkippedMenuIds([]); } catch { setToast("이 화면에서만 제외 목록을 초기화했어요."); }
+      }
     }
 
     function resetFilters() {
-      setFlowStep("decision");
-      setDraftFilters(DEFAULT_FILTERS);
-      setFilters(DEFAULT_FILTERS);
-      setRecentIds([]);
-      setSkippedIds([]);
-      try { app.api.saveSkippedMenuIds([]); } catch { setToast("이 화면에서 제외 목록을 초기화했어요."); }
-      setIsFilterOpen(false);
-      window.setTimeout(() => recommend(getCandidateMenus(menus, DEFAULT_FILTERS), { ignoreCurrent: true, ignoreSkipped: true, filters: DEFAULT_FILTERS }), 0);
+      applyFilters(DEFAULT_FILTERS, true);
     }
 
-    function applyPreset(preset) {
-      applyFiltersAndRecommend(cloneFilters(preset.filters));
+    function applyPreset(id) {
+      const next = { ...filters };
+      if (id === "budget") {
+        next.budget = filters.budget === "월급 전" ? "상관없음" : "월급 전";
+      } else {
+        next.moods = filters.moods.includes(id)
+          ? filters.moods.filter((mood) => mood !== id)
+          : [...filters.moods, id];
+      }
+      if (!buildCandidateMenus(menus, next).some((item) => !skippedIds.includes(item.id))) {
+        setDraftFilters(next);
+        setIsFilterOpen(true);
+        return;
+      }
+      applyFilters(next);
+    }
+
+    function editTaste() {
+      setDraftFilters(filters);
+      setIsFilterOpen(true);
     }
 
     function selectCalendarDate(dateKey) {
@@ -1262,15 +946,14 @@ import {
     }
 
     function pickSpecificMenu(menu) {
-      window.clearInterval(rollTimerRef.current);
-      window.clearTimeout(rollEndTimerRef.current);
       setFeatured(menu);
-      setRollingName(menu.name);
-      setIsDeciding(false);
-      setStampKey((key) => key + 1);
-      setRecentIds((previousIds) => [menu.id, ...previousIds.filter((id) => id !== menu.id)].slice(0, 18));
-      closeRestaurantPrompt("decision");
-      setToast(`오늘의 픽을 ${menu.name}으로 바꿨어요.`);
+      setRecentIds((ids) => [menu.id, ...ids.filter((id) => id !== menu.id)].slice(0, 18));
+      closeRestaurantPrompt();
+      setSelectedMenu(null);
+      setToast("");
+      if (resultRef.current?.getBoundingClientRect().top < 0) {
+        resultRef.current.scrollIntoView({ block: "start" });
+      }
     }
 
     function decideMenu(menu = featured) {
@@ -1288,7 +971,7 @@ import {
       if (!saved) return;
       saveOptionalFeedback(menu.id, { verdict: "accepted" });
       if (selectedMenu?.id === menu.id) setSelectedMenu(null);
-      setFlowStep("nearby");
+      if (featured?.id !== menu.id) pickSpecificMenu(menu);
       if (!profile) {
         setShowProfileNudge(true);
       }
@@ -1322,11 +1005,11 @@ import {
         location: restaurantPrompt.location || profile?.location || null,
       }), `${trimmedRestaurantName}, 내 점심로그에 저장했어요.`);
       if (!saved) return;
-      closeRestaurantPrompt("done");
+      closeRestaurantPrompt();
     }
 
     function rejectMenu(menu = featured) {
-      if (!menu || isDeciding) return;
+      if (!menu) return;
       saveOptionalFeedback(menu.id, { verdict: "rejected" });
       const nextSkippedIds = [menu.id, ...skippedIds.filter((id) => id !== menu.id)];
       setSkippedIds(nextSkippedIds);
@@ -1334,14 +1017,8 @@ import {
       if (selectedMenu?.id === menu.id) setSelectedMenu(null);
       setFeedbackVersion((version) => version + 1);
 
-      const nextCandidates = getCandidateMenus(menus, filters).filter((candidate) => !nextSkippedIds.includes(candidate.id));
-      recommend(nextCandidates, {
-        ignoreCurrent: true,
-        filters,
-        extraBlockedIds: nextSkippedIds,
-        startToast: `${menu.name}은 오늘 후보에서 빼고 다시 고르는 중입니다.`,
-        doneToast: (nextMenu) => `${menu.name}은 빼고 ${nextMenu.name}으로 다시 골랐습니다.`,
-      });
+      if (featured?.id === menu.id) recommend(candidates, { rejected: menu });
+      else setToast(`오늘은 ${menu.name} 제외`);
     }
 
     function handleFeedback(verdict) {
@@ -1370,7 +1047,9 @@ import {
           setHistory(savedHistory);
           setProfile(savedProfile);
           setIsProfileOpen(false);
-          setFeatured(pickRecommendation(initialPool, DEFAULT_FILTERS));
+          const initial = pickRecommendation(initialPool, DEFAULT_FILTERS);
+          setFeatured(initial);
+          if (initial) setRecentIds([initial.id]);
         } catch (loadError) {
           setError(loadError.message);
         } finally {
@@ -1389,20 +1068,6 @@ import {
       const timer = window.setTimeout(() => setToast(""), 2400);
       return () => window.clearTimeout(timer);
     }, [toast]);
-
-    React.useEffect(() => {
-      if (featured) {
-        setRollingName(featured.name);
-        window.setTimeout(runVerdictAnimation, 100);
-      }
-    }, [featured, stampKey]);
-
-    React.useEffect(() => {
-      return () => {
-        window.clearInterval(rollTimerRef.current);
-        window.clearTimeout(rollEndTimerRef.current);
-      };
-    }, []);
 
     if (isLoading) {
       return (
@@ -1429,22 +1094,15 @@ import {
     return (
       <main className="app-shell">
         <header className="top-bar">
-          <div className="brand">
-            <span className="brand-mark">밥</span>
-            <div className="brand-text">
-              <span className="brand-title">밥픽</span>
-              <span className="brand-subtitle">상태 보고 10초 컷. 먹은 건 기억.</span>
-            </div>
-          </div>
-          <div className="profile-chip">
-            <div>
-              <strong>{profileName}</strong>
-              <span>{profileLocationLabel ? `${profileLocationLabel} 기준` : "위치 미설정"}</span>
-            </div>
-            <button className="btn btn-quiet" type="button" onClick={() => openProfileSettings()}>
-              설정
-            </button>
-          </div>
+          <div className="brand"><Soup size={32} strokeWidth={2.4} aria-hidden="true" />밥픽</div>
+          <nav className="view-switch" aria-label="화면 선택">
+            <button aria-pressed={view === "pick"} onClick={() => setView("pick")}>오늘의 메뉴</button>
+            <button aria-pressed={view === "history"} onClick={() => setView("history")}>점심 기록</button>
+          </nav>
+          <time dateTime={getDateKey()}>{new Date().toLocaleDateString("ko-KR", {month:"long", day:"numeric", weekday:"long"})}</time>
+          <button className="profile-button" type="button" aria-label="내 기록 설정" title="내 기록 설정" onClick={() => openProfileSettings()}>
+            <CircleUserRound size={24} aria-hidden="true" /><span>{profile?.nickname || "설정"}</span>
+          </button>
         </header>
 
         {undoChange && (
@@ -1454,290 +1112,245 @@ import {
             <button className="icon-button" aria-label="되돌리기 안내 닫기" title="닫기" onClick={() => setUndoChange(null)}><X size={18} aria-hidden="true" /></button>
           </aside>
         )}
-        <nav className="mobile-view-switch" aria-label="화면 선택">
-          <button aria-pressed={mobileView === "pick"} onClick={() => setMobileView("pick")}><Utensils size={17} aria-hidden="true" />오늘 고르기</button>
-          <button aria-pressed={mobileView === "history"} onClick={() => setMobileView("history")}><CalendarDays size={17} aria-hidden="true" />내 기록</button>
-        </nav>
-        <div className="decision-layout" data-mobile-view={mobileView}>
-          <section className={`state-guide ${hasFilters ? "is-active" : ""} ${isTasteStep ? "is-current-step" : "is-past-step"}`} aria-label="추천 조건">
-            <div className="state-copy">
-              <div className="state-heading">
-                <span className="state-eyebrow">{flowCopy.eyebrow}</span>
-                <span className="state-count">{lunchMenuCount}개 메뉴</span>
-              </div>
-              <h2>{flowCopy.heading}</h2>
-              {budgetRelaxationNotice && (
-                <p className="filter-relaxation-note" role="status">
-                  {budgetRelaxationNotice}
-                </p>
-              )}
-              {activeLabels.length ? (
-                <div className="chip-row selected-chip-row">
-                  {activeLabels.map((label) => (
-                    <span className="chip is-active" key={label}>
-                      {label}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-            <div className="state-panel">
-              <div className="state-actions">
-                <button
-                  className={`btn ${isTasteStep ? "btn-primary btn-next-action" : "btn-step-muted"}`}
-                  type="button"
-                  onClick={() => {
-                    setDraftFilters(filters);
-                    setIsFilterOpen(true);
-                  }}
-                >
-                  <SlidersHorizontal size={17} aria-hidden="true" />
-                  {isTasteStep ? "입맛 맞추기" : "입맛 바꾸기"}
+        <div className="decision-layout">
+          {view === "pick" ? (
+            <>
+              <section className="state-guide" aria-label="추천 조건">
+                <button className="btn taste-button" type="button" onClick={editTaste}>
+                  <SlidersHorizontal size={17} aria-hidden="true" />입맛 맞추기
                 </button>
-                <button className="btn btn-ghost" type="button" onClick={resetFilters} disabled={isDeciding} aria-label="아무거나: 조건 초기화">
-                  아무거나
-                </button>
-              </div>
-            </div>
-            {!activeLabels.length && <PresetStrip presets={presetOptions} onSelect={applyPreset} />}
-          </section>
-
-          {featured ? (
-            <section className={`verdict-card ${isDecisionStep ? "is-current-step" : ""} ${isTasteStep ? "is-waiting-step" : ""}`} aria-label="오늘의 추천 메뉴">
-              <MenuPhoto menu={featured} imageSeed={stampKey} className="verdict-photo" eager />
-              <div className="verdict-copy">
-                <div className="verdict-card-head">
-                  <span className="recommend-pop">오늘의 픽 <span className="verdict-stamp">PICK</span></span>
-                  <span className="verdict-mode">{hasFilters ? `${activeLabels.length}개 조건 반영` : "아무거나 모드"}</span>
-                </div>
-                <div className={`verdict-machine ${isDeciding ? "is-deciding" : ""}`}>
-                  <h1 className={`verdict-name ${getMenuNameSizeClass(isDeciding ? rollingName : featured.name)}`}>
-                    {isDeciding ? rollingName : featured.name}
-                  </h1>
-                </div>
-                <p className="verdict-reason" role={isDeciding ? "status" : undefined}>
-                  {isDeciding ? "다른 메뉴 고르는 중..." : getMenuCatchphrase(featured)}
-                </p>
-                <div className={`spotlight-meta ${isDeciding ? "is-deciding" : ""}`} aria-hidden={isDeciding || undefined}>
-                  {getDisplayKeywords(featured).map((keyword) => (
-                    <span className="meta-pill" key={keyword}>{keyword}</span>
-                  ))}
-                </div>
-                <div className="button-row action-row">
-                  {isFeaturedSaved ? <span className="decision-saved"><Check size={18} aria-hidden="true" />오늘 점심 저장됨</span> : <button
-                    className="btn btn-accent btn-next-action"
-                    type="button"
-                    onClick={() => decideMenu(featured)}
-                    disabled={isDeciding}
-                  >
-                    <Check size={18} aria-hidden="true" />이걸로 결정!
-                  </button>}
-                  <button className="btn reroll-button" type="button" onClick={() => recommend()} disabled={isDeciding} aria-label="다른 메뉴 돌리기"><RotateCw size={18} aria-hidden="true" />다른 메뉴</button>
-                </div>
-                <div className="secondary-actions">
-                  <button className="text-btn reject-action" type="button" onClick={() => rejectMenu(featured)} disabled={isDeciding}>
-                    오늘은 아님
-                  </button>
-                  <button
-                    className={`btn ${isFeaturedSaved ? "btn-primary btn-route-action" : "btn-ghost"}`}
-                    type="button"
-                    onClick={() => findNearby(featured)}
-                    disabled={isDeciding || isFindingNearby}
-                  >
-                    <MapPin size={16} aria-hidden="true" />
-                    {isFindingNearby ? "위치 확인 중" : isNearbyStep ? "근처 식당 찾기" : "근처에서 찾기"}
-                  </button>
-                </div>
-                {showProfileNudge && !profile && (
-                  <aside className="profile-nudge" aria-label="점심로그 이름 설정 안내">
-                    <div>
-                      <strong>내 점심로그로 남겨둘까요?</strong>
-                      <span>닉네임을 정하면 이 브라우저에서 내 기록을 구분해 볼 수 있어요.</span>
-                    </div>
-                    <div className="profile-nudge-actions">
-                      <button className="btn btn-primary" type="button" onClick={() => openProfileSettings("afterDecision")}>
-                        이름 정하기
-                      </button>
-                      <button className="btn" type="button" onClick={() => setShowProfileNudge(false)}>
-                        나중에
-                      </button>
-                    </div>
-                  </aside>
+                <PresetStrip presets={PRESET_OPTIONS} onSelect={applyPreset} filters={filters} />
+                {(activeLabels.length > 0 || skippedIds.length > 0) && (
+                  <div className="filter-summary">
+                    <span>{activeLabels.join(" · ")}{activeLabels.length ? "  /  " : ""}{visibleMenus.length}개 메뉴</span>
+                    <button className="text-btn" onClick={resetFilters} title="조건과 오늘 제외한 메뉴 초기화"><RotateCcw size={15} />아무거나</button>
+                  </div>
                 )}
-                {nearbyStatus && (
-                  <p className="nearby-status" role="status">
-                    {nearbyStatus}
-                  </p>
-                )}
-                {restaurantPrompt && (
-                  <section className={`restaurant-prompt ${isRestaurantStep ? "is-current-step" : ""}`} aria-label="식당 기록">
-                    <div className="restaurant-prompt-copy">
-                      <span>내 식당 기록</span>
-                      <h3>어디로 정했나요?</h3>
-                      <p>
-                        {restaurantPrompt.menuName} 먹을 식당을 내 점심로그에 남겨두세요.
+              </section>
+              {featured ? (
+                <section ref={resultRef} className="verdict" aria-label="오늘의 추천 메뉴">
+                  <MenuPhoto menu={featured} className="verdict-photo" eager onOpen={() => setSelectedMenu(featured)} />
+                  <div className="verdict-copy">
+                    <div className="verdict-label"><strong>{isFeaturedSaved ? "오늘의 점심" : "오늘의 픽"}</strong><span>{featured.category}</span></div>
+                    <div aria-live="polite" aria-atomic="true" className="dish-text">
+                      <h1 className={getMenuNameSizeClass(featured.name)}>{featured.name}</h1>
+                      <p>{getMenuCatchphrase(featured)}</p>
+                    </div>
+                    <div className="traits">
+                      {getDisplayKeywords(featured).map((word) => <span key={word}>{word}</span>)}
+                    </div>
+                    <div className="action-row">
+                      {isFeaturedSaved ? (
+                        <button className="btn btn-primary" onClick={() => findNearby()} disabled={isFindingNearby}>
+                          <MapPin size={19} />{isFindingNearby ? "위치 확인 중" : "근처 식당 찾기"}
+                        </button>
+                      ) : (
+                        <button className="btn btn-primary" onClick={() => decideMenu()}>
+                          <Check size={20} />이걸로 결정!
+                        </button>
+                      )}
+                      <button className="btn reroll-button" onClick={() => recommend()} aria-label="다른 메뉴 돌리기"><Shuffle size={18} />다른 메뉴</button>
+                    </div>
+                    <div className="secondary-actions">
+                      {isFeaturedSaved ? (
+                        <button className="text-btn" onClick={() => setView("history")}><Check size={16} />기록 보기</button>
+                      ) : (
+                        <button className="text-btn" onClick={() => findNearby()} disabled={isFindingNearby}>
+                          <MapPin size={16} />{isFindingNearby ? "위치 확인 중" : "근처에서 찾기"}
+                        </button>
+                      )}
+                      <button className="text-btn" onClick={() => setSelectedMenu(featured)}><Info size={16} />메뉴 정보</button>
+                      {!isFeaturedSaved && <button className="text-btn" onClick={() => rejectMenu()}><Ban size={15} />오늘은 아님</button>}
+                    </div>
+                    {isFeaturedSaved && showProfileNudge && !profile && !restaurantPrompt && (
+                      <aside className="profile-nudge" aria-label="점심로그 이름 설정 안내">
+                        <div>
+                          <strong>점심 기록에 이름을 붙일까요?</strong>
+                        </div>
+                        <div className="profile-nudge-actions">
+                          <button className="btn btn-primary" type="button" onClick={() => openProfileSettings("afterDecision")}>
+                            이름 정하기
+                          </button>
+                          <button className="btn" type="button" onClick={() => setShowProfileNudge(false)}>
+                            나중에
+                          </button>
+                        </div>
+                      </aside>
+                    )}
+                    {nearbyStatus && (
+                      <p className="nearby-status" role="status">
+                        {nearbyStatus}
                       </p>
-                    </div>
-                    <div className="restaurant-record-row">
-                      <input
-                        type="text"
-                        value={restaurantName}
-                        placeholder="예: 회사 앞 김치찜집"
-                        aria-label="오늘 먹을 식당 이름"
-                        onChange={(event) => setRestaurantName(event.target.value)}
-                        onKeyDown={(event) => {
-                          if (event.key === "Enter") saveRestaurantChoice();
-                        }}
-                      />
-                      <button className="btn btn-accent btn-next-action" type="button" onClick={saveRestaurantChoice}>
-                        기록
-                      </button>
-                      <button className="btn" type="button" onClick={() => closeRestaurantPrompt()}>
-                        건너뛰기
-                      </button>
-                    </div>
-                  </section>
-                )}
-              </div>
-            </section>
+                    )}
+                    {restaurantPrompt && (
+                      <section className="restaurant-prompt" aria-label="식당 기록">
+                        <div className="restaurant-prompt-copy">
+                          <span>내 식당 기록</span>
+                          <h3>어디로 정했나요?</h3>
+                          <p>
+                            {restaurantPrompt.menuName} 먹을 식당을 내 점심로그에 남겨두세요.
+                          </p>
+                        </div>
+                        <div className="restaurant-record-row">
+                          <input
+                            type="text"
+                            value={restaurantName}
+                            placeholder="예: 회사 앞 김치찜집"
+                            aria-label="오늘 먹을 식당 이름"
+                            onChange={(event) => setRestaurantName(event.target.value)}
+                            onKeyDown={(event) => {
+                              if (event.key === "Enter" && !event.nativeEvent.isComposing) saveRestaurantChoice();
+                            }}
+                          />
+                          <button className="btn btn-accent btn-next-action" type="button" onClick={saveRestaurantChoice}>
+                            기록
+                          </button>
+                          <button className="btn" type="button" onClick={() => closeRestaurantPrompt()}>
+                            건너뛰기
+                          </button>
+                        </div>
+                      </section>
+                    )}
+                  </div>
+                </section>
+              ) : (
+                <section className="empty-state" aria-label="추천 후보 없음">
+                  <h2>지금 조건에는 남은 메뉴가 없어요</h2>
+                  <p>입맛을 조금 바꾸거나, 오늘 제외한 메뉴까지 다시 골라보세요.</p>
+                  <div className="button-row">
+                    <button className="btn btn-primary" onClick={() => { setDraftFilters(filters); setIsFilterOpen(true); }}>입맛 바꾸기</button>
+                    <button className="btn" onClick={resetFilters}>조건과 제외 목록 초기화</button>
+                  </div>
+                </section>
+              )}
+
+              <ResultList
+                menus={similarMenus}
+                onOpen={setSelectedMenu}
+                onPick={pickSpecificMenu}
+                getReason={getMenuCatchphrase}
+              />
+            </>
           ) : (
-            <section className="empty-state" aria-label="추천 후보 없음">
-              <h2>지금 조건에는 남은 메뉴가 없어요</h2>
-              <p>입맛을 조금 바꾸거나, 오늘 제외한 메뉴까지 다시 골라보세요.</p>
-              <div className="button-row">
-                <button className="btn btn-primary" onClick={() => { setDraftFilters(filters); setIsFilterOpen(true); }}>입맛 바꾸기</button>
-                <button className="btn" onClick={resetFilters}>조건과 제외 목록 초기화</button>
+            <aside className="popular-band history-band" aria-label="내 점심 기록">
+              <div className="band-title-row">
+                <div>
+                  <h2>내 점심로그</h2>
+                  <p className="muted small">최근 2일은 추천에서 살짝 피해요.</p>
+                </div>
+                <button className="icon-button download-action" type="button" onClick={exportHistoryCsv} aria-label="점심 기록 파일 내려받기" title="점심 기록 내려받기">
+                  <Download size={19} aria-hidden="true" />
+                </button>
               </div>
-            </section>
-          )}
 
-          <ResultList
-            featured={featured}
-            menus={similarMenus}
-            onOpen={setSelectedMenu}
-            onPick={pickSpecificMenu}
-            getReason={getMenuCatchphrase}
-            imageSeed={stampKey}
-          />
+              <section className="recent-avoid">
+                <h3>최근 먹은 것</h3>
+                {recentAvoidRecords.length ? (
+                  <ol className="popular-list history-list">
+                    {recentAvoidRecords.map((record) => (
+                      <li className="popular-item" key={record.id}>
+                        <span className="rank history-date">{getHistoryOffsetLabel(record)}</span>
+                        <button className="popular-name" type="button" onClick={() => selectCalendarDate(getRecordDateKey(record))}>
+                          {record.name}
+                        </button>
+                        <span className="popular-vibe">{record.category || formatHistoryTime(record)}</span>
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  <p className="muted small">어제와 그제 기록이 아직 없어요.</p>
+                )}
+              </section>
 
-          <aside className="popular-band history-band" aria-label="내 점심 기록">
-            <div className="band-title-row">
-              <div>
-                <h2>내 점심로그</h2>
-                <p className="muted small">최근 2일은 추천에서 살짝 피해요.</p>
-              </div>
-              <button className="icon-button download-action" type="button" onClick={exportHistoryCsv} aria-label="점심 기록 파일 내려받기" title="점심 기록 내려받기">
-                <Download size={19} aria-hidden="true" />
-              </button>
-            </div>
-
-            <section className="recent-avoid">
-              <h3>최근 먹은 것</h3>
-              {recentAvoidRecords.length ? (
-                <ol className="popular-list history-list">
-                  {recentAvoidRecords.map((record) => (
-                    <li className="popular-item" key={record.id}>
-                      <span className="rank history-date">{getHistoryOffsetLabel(record)}</span>
-                      <button className="popular-name" type="button" onClick={() => selectCalendarDate(getRecordDateKey(record))}>
-                        {record.name}
+              <section className="history-calendar" aria-label={`${historyCalendar.title} 점심 캘린더`}>
+                <div className="calendar-head">
+                  <button className="calendar-nav" type="button" onClick={() => setCalendarCursor((date) => shiftMonth(date, -1))} aria-label="이전 달">
+                    <ChevronLeft size={19} aria-hidden="true" />
+                  </button>
+                  <h3>{historyCalendar.title}</h3>
+                  <button className="calendar-nav" type="button" onClick={() => setCalendarCursor((date) => shiftMonth(date, 1))} aria-label="다음 달">
+                    <ChevronRight size={19} aria-hidden="true" />
+                  </button>
+                </div>
+                <div className="calendar-weekdays" aria-hidden="true">
+                  {["일", "월", "화", "수", "목", "금", "토"].map((day) => (
+                    <span key={day}>{day}</span>
+                  ))}
+                </div>
+                <div className="calendar-grid">
+                  {historyCalendar.cells.map((cell, index) => {
+                    if (!cell) return <span className="calendar-cell is-empty" key={`empty-${index}`} />;
+                    const firstRecord = cell.records[0];
+                    return (
+                      <button
+                        className={`calendar-cell ${cell.records.length ? "has-record" : ""} ${cell.isToday ? "is-today" : ""} ${cell.dateKey === selectedCalendarDate ? "is-selected" : ""}`}
+                        type="button"
+                        key={cell.dateKey}
+                        onClick={() => selectCalendarDate(cell.dateKey)}
+                        aria-label={firstRecord ? `${cell.day}일 ${firstRecord.name}` : `${cell.day}일 기록 없음`}
+                      >
+                        <span className="calendar-day">{cell.day}</span>
+                        {firstRecord && <span className="calendar-menu">{firstRecord.name}</span>}
+                        {cell.records.length > 1 && <span className="calendar-more">+{cell.records.length - 1}</span>}
                       </button>
-                      <span className="popular-vibe">{record.category || formatHistoryTime(record)}</span>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p className="muted small">어제와 그제 기록이 아직 없어요.</p>
-              )}
-            </section>
-
-            <section className="history-calendar" aria-label={`${historyCalendar.title} 점심 캘린더`}>
-              <div className="calendar-head">
-                <button className="calendar-nav" type="button" onClick={() => setCalendarCursor((date) => shiftMonth(date, -1))} aria-label="이전 달">
-                  <ChevronLeft size={19} aria-hidden="true" />
-                </button>
-                <h3>{historyCalendar.title}</h3>
-                <button className="calendar-nav" type="button" onClick={() => setCalendarCursor((date) => shiftMonth(date, 1))} aria-label="다음 달">
-                  <ChevronRight size={19} aria-hidden="true" />
-                </button>
-              </div>
-              <div className="calendar-weekdays" aria-hidden="true">
-                {["일", "월", "화", "수", "목", "금", "토"].map((day) => (
-                  <span key={day}>{day}</span>
-                ))}
-              </div>
-              <div className="calendar-grid">
-                {historyCalendar.cells.map((cell, index) => {
-                  if (!cell) return <span className="calendar-cell is-empty" key={`empty-${index}`} />;
-                  const firstRecord = cell.records[0];
-                  return (
-                    <button
-                      className={`calendar-cell ${cell.records.length ? "has-record" : ""} ${cell.isToday ? "is-today" : ""} ${cell.dateKey === selectedCalendarDate ? "is-selected" : ""}`}
-                      type="button"
-                      key={cell.dateKey}
-                      onClick={() => selectCalendarDate(cell.dateKey)}
-                      aria-label={firstRecord ? `${cell.day}일 ${firstRecord.name}` : `${cell.day}일 기록 없음`}
-                    >
-                      <span className="calendar-day">{cell.day}</span>
-                      {firstRecord && <span className="calendar-menu">{firstRecord.name}</span>}
-                      {cell.records.length > 1 && <span className="calendar-more">+{cell.records.length - 1}</span>}
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section className="calendar-detail" aria-label="선택한 날짜 점심 기록">
-              <div className="calendar-detail-head">
-                <strong>{formatDateKey(selectedCalendarDate)}</strong>
-                <span className="muted small">{selectedCalendarRecords.length ? "기록 있음" : "비어 있음"}</span>
-              </div>
-              {selectedCalendarRecords.length ? (
-                <div className="calendar-record-list">
-                  {selectedCalendarRecords.map((record) => (
-                    <div className="calendar-record" key={record.id}>
-                      <span>{record.name}</span>
-                      <small>{record.restaurantName ? `${record.restaurantName} · ${record.category || formatHistoryTime(record)}` : record.category || formatHistoryTime(record)}</small>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
-              ) : (
-                <p className="muted small">먹었던 음식을 적어두면 점심 캘린더를 쉽게 관리할 수 있어요.</p>
-              )}
-              <div className="manual-record-row">
-                <input
-                  type="text"
-                  list="menu-name-options"
-                  value={manualMenuName}
-                  aria-label={selectedCalendarRecords.length ? "다른 메뉴를 드셨다면 메뉴 이름을 고쳐주세요" : "먹었던 메뉴 이름을 적어주세요"}
-                  placeholder={selectedCalendarRecords.length ? "다른 걸 드셨으면 고쳐주세요" : "먹었던 메뉴 이름을 적어주세요"}
-                  onChange={(event) => setManualMenuName(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") saveManualHistory();
-                  }}
-                />
-                <button className="btn btn-primary" type="button" onClick={saveManualHistory}>
-                  {selectedCalendarRecords.length ? "수정" : "추가"}
-                </button>
-              </div>
-              <datalist id="menu-name-options">
-                {menuNameOptions.map((menuName) => (
-                  <option value={menuName} key={menuName} />
-                ))}
-              </datalist>
-              {selectedCalendarRecords.length > 0 && (
-                <div className="record-delete-actions">
-                  {pendingDeleteDate === selectedCalendarDate ? (
-                    <React.Fragment>
-                      <span>이 날짜의 기록을 삭제할까요?</span>
-                      <button className="text-btn" onClick={() => deleteHistory(selectedCalendarDate)}>삭제하기</button>
-                      <button className="text-btn" onClick={() => setPendingDeleteDate("")}>취소</button>
-                    </React.Fragment>
-                  ) : <button className="text-btn" onClick={() => setPendingDeleteDate(selectedCalendarDate)}><Trash2 size={15} aria-hidden="true" />기록 삭제</button>}
+              </section>
+
+              <section className="calendar-detail" aria-label="선택한 날짜 점심 기록">
+                <div className="calendar-detail-head">
+                  <strong>{formatDateKey(selectedCalendarDate)}</strong>
+                  <span className="muted small">{selectedCalendarRecords.length ? "기록 있음" : "비어 있음"}</span>
                 </div>
-              )}
-            </section>
-            <p className="storage-note">이 브라우저에 저장돼요. 기기를 바꾸기 전 기록을 내려받아 주세요.</p>
-          </aside>
+                {selectedCalendarRecords.length ? (
+                  <div className="calendar-record-list">
+                    {selectedCalendarRecords.map((record) => (
+                      <div className="calendar-record" key={record.id}>
+                        <span>{record.name}</span>
+                        <small>{record.restaurantName ? `${record.restaurantName} · ${record.category || formatHistoryTime(record)}` : record.category || formatHistoryTime(record)}</small>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="muted small">먹었던 음식을 적어두면 점심 캘린더를 쉽게 관리할 수 있어요.</p>
+                )}
+                <div className="manual-record-row">
+                  <input
+                    type="text"
+                    list="menu-name-options"
+                    value={manualMenuName}
+                    aria-label={selectedCalendarRecords.length ? "다른 메뉴를 드셨다면 메뉴 이름을 고쳐주세요" : "먹었던 메뉴 이름을 적어주세요"}
+                    placeholder={selectedCalendarRecords.length ? "다른 걸 드셨으면 고쳐주세요" : "먹었던 메뉴 이름을 적어주세요"}
+                    onChange={(event) => setManualMenuName(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" && !event.nativeEvent.isComposing) saveManualHistory();
+                    }}
+                  />
+                  <button className="btn btn-primary" type="button" onClick={saveManualHistory}>
+                    {selectedCalendarRecords.length ? "수정" : "추가"}
+                  </button>
+                </div>
+                <datalist id="menu-name-options">
+                  {menuNameOptions.map((menuName) => (
+                    <option value={menuName} key={menuName} />
+                  ))}
+                </datalist>
+                {selectedCalendarRecords.length > 0 && (
+                  <div className="record-delete-actions">
+                    {pendingDeleteDate === selectedCalendarDate ? (
+                      <React.Fragment>
+                        <span>이 날짜의 기록을 삭제할까요?</span>
+                        <button className="text-btn" onClick={() => deleteHistory(selectedCalendarDate)}>삭제하기</button>
+                        <button className="text-btn" onClick={() => setPendingDeleteDate("")}>취소</button>
+                      </React.Fragment>
+                    ) : <button className="text-btn" onClick={() => setPendingDeleteDate(selectedCalendarDate)}><Trash2 size={15} aria-hidden="true" />기록 삭제</button>}
+                  </div>
+                )}
+              </section>
+              <p className="storage-note">이 브라우저에 저장돼요. 기기를 바꾸기 전 기록을 내려받아 주세요.</p>
+            </aside>
+          )}
         </div>
 
         {isFilterOpen && (
@@ -1747,7 +1360,8 @@ import {
             filters={draftFilters}
             onChange={setDraftFilters}
             onClose={() => setIsFilterOpen(false)}
-            onApply={applyFilters}
+            count={draftCount}
+            onApply={() => applyFilters()}
             onReset={resetFilters}
           />
         )}
@@ -1764,16 +1378,13 @@ import {
         {selectedMenu && (
           <DetailModal
             menu={selectedMenu}
-            feedback={selectedFeedback}
             reason={buildReason(selectedMenu, filters)}
-            officeLine={getOfficeLine(selectedMenu, filters)}
             hasActiveFilters={hasActiveFilters(filters)}
             onClose={() => setSelectedMenu(null)}
             onFeedback={handleFeedback}
-            onNearbySearch={() => findNearby(selectedMenu)}
+            onNearbySearch={() => { pickSpecificMenu(selectedMenu); findNearby(selectedMenu); }}
             isFindingNearby={isFindingNearby}
             nearbyStatus={nearbyStatus}
-            imageSeed={stampKey}
           />
         )}
 

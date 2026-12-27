@@ -1,11 +1,9 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { gsap } from "gsap";
 import "../styles.css";
 
 window.React = React;
 window.ReactDOM = ReactDOM;
-window.gsap = gsap;
 
 async function startApp() {
   await import("./mockApi.js");

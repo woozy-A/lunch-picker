@@ -8,6 +8,7 @@ function copyRuntimeImages() {
     name: "copy-runtime-images",
     async writeBundle() {
       const menus = JSON.parse(await readFile(resolve("src/data/menus.json"), "utf8"));
+      await cp(resolve("node_modules/@fontsource/noto-serif-kr/LICENSE"), resolve("dist/assets/noto-serif-kr-LICENSE.txt"));
       const imagePaths = new Set(["assets/lunch-spread.png"]);
 
       menus.forEach((menu) => {

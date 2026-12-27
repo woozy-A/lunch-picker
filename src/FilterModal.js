@@ -7,7 +7,7 @@ import { X } from "lucide-react";
     return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
   }
 
-  function FilterModal({ categories, moodOptions, filters, onChange, onClose, onApply, onReset }) {
+  function FilterModal({ categories, moodOptions, filters, count, onChange, onClose, onApply, onReset }) {
     const draft = filters;
     const modalRef = app.modal.useModalFocus({ onClose });
 
@@ -29,7 +29,6 @@ import { X } from "lucide-react";
           <header className="modal-head">
             <div>
               <h2 id="filter-title">입맛 맞추기</h2>
-              <p className="muted small">입맛, 상황, 지갑 상태를 골라주세요.</p>
             </div>
             <button className="close-btn" type="button" onClick={onClose} aria-label="닫기">
               <X size={20} aria-hidden="true" />
@@ -38,7 +37,7 @@ import { X } from "lucide-react";
 
           <div className="modal-body">
             <section className="filter-section">
-              <h3>지금 상황</h3>
+              <h3>오늘은 어떤 점심이 좋아요?</h3>
               <div className="option-grid mood-grid">
                 {moodOptions.map((option) => (
                   <button
@@ -55,7 +54,7 @@ import { X } from "lucide-react";
             </section>
 
             <section className="filter-section">
-              <h3>대충 먹고 싶은 계열</h3>
+              <h3>음식 종류</h3>
               <div className="option-grid">
                 {categories.map((category) => (
                   <button
@@ -72,7 +71,7 @@ import { X } from "lucide-react";
             </section>
 
             <section className="filter-section">
-              <h3>지갑 상태</h3>
+              <h3>점심 예산</h3>
               <div className="option-grid budget-grid">
                 {["상관없음", "월급 전", "월급날", "법카"].map((budget) => (
                   <button
@@ -88,14 +87,17 @@ import { X } from "lucide-react";
               </div>
             </section>
 
-            <div className="modal-actions filter-modal-actions">
+          </div>
+          <div className="modal-actions filter-modal-actions">
+              <span aria-live="polite" className="filter-count">
+                {count ? `조건에 맞는 메뉴 ${count}개` : "조건에 맞는 메뉴 0개. 조건을 줄여보세요."}
+              </span>
               <button className="btn" type="button" onClick={onReset}>
                 아무거나
               </button>
-              <button className="btn btn-primary" type="button" onClick={onApply}>
+              <button className="btn btn-primary" type="button" disabled={!count} onClick={onApply}>
                 이 입맛으로 뽑기
               </button>
-            </div>
           </div>
         </section>
       </div>

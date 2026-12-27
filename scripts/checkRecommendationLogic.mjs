@@ -71,11 +71,21 @@ const spicyCandidates = getCandidateMenus(menus, spicyFilters);
 for (const name of ["순대", "타코", "비빔밥", "미고랭", "김치말이국수", "치킨티카마살라", "인도커리세트"]) {
   assert(!spicyCandidates.some((menu) => menu.name === name), `${name}: 기본 조리 기준 매운맛이 아닌 메뉴가 포함됐습니다.`);
 }
-const spicyTopIds = new Set(spicyCandidates.slice(0, 8).map((menu) => menu.id));
-for (let index = 0; index < 100; index += 1) {
-  const random = () => (index + 0.5) / 100;
-  const picked = pickRecommendation(spicyCandidates, spicyFilters, { random });
-  assert(spicyTopIds.has(picked.id), `조건 추천이 상위 8개 밖에서 선택됐습니다: ${picked.name}`);
+// Sweep fixed probability intervals rather than use a flaky random sample.
+for (const mood of ["spicy", "soup", "solo", "noTime", "hangover", "diet", "team", "comfort", "meeting", "safe", "rainy"]) {
+  const active = filters({ moods: [mood] });
+  const pool = getCandidateMenus(menus, active);
+  const counts = new Map();
+  const samples = 10000;
+  for (let index = 0; index < samples; index += 1) {
+    const picked = pickRecommendation(pool, active, { random: () => (index + 0.5) / samples });
+    counts.set(picked.id, (counts.get(picked.id) || 0) + 1);
+  }
+  assert(counts.size > 8, `${mood}: 상위 메뉴에만 추천이 집중됩니다.`);
+  assert(Math.max(...counts.values()) / samples < 0.1, `${mood}: 한 메뉴가 첫 추천의 10% 이상을 차지합니다.`);
+  if (mood === "spicy" || mood === "soup" || mood === "noTime") {
+    assert(counts.size === pool.length, `${mood}: 조건을 통과했지만 뽑히지 않는 메뉴가 있습니다.`);
+  }
 }
 
 const chineseFilters = filters({ categories: ["중식"], moods: ["hangover", "spicy", "soup"] });

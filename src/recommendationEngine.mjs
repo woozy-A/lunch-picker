@@ -131,8 +131,8 @@ export function scoreMenu(menu, filters, options = {}) {
     if (mood === "rainy") score += menu.soupLevel * 28 + (hasTag(menu, ["noodle"]) ? 18 : 0) + (menu.spiceLevel >= 2 ? 8 : 0) - (isColdMenu(menu) ? 64 : 0);
   });
 
-  // Editorial lunch suitability is separate from food/mood compatibility.
-  return score + Math.log(getLunchWeight(menu, filters) || 0.01) * 12;
+  // Lunch frequency is applied once, when drawing, not as a second taste penalty.
+  return score;
 }
 
 export function hasActiveFilters(filters) {
@@ -156,12 +156,19 @@ export function getCandidateMenus(menus, filters, options = {}) {
 export function getAvailableCandidates(candidates, { skippedIds = [], recentIds = [], historyIds = [], currentId } = {}) {
   const skipped = new Set(skippedIds);
   const eligible = candidates.filter((menu) => !skipped.has(menu.id));
-  const recent = new Set([...recentIds, ...historyIds, currentId]);
-  const fresh = eligible.filter((menu) => !recent.has(menu.id));
+  const others = eligible.filter((menu) => menu.id !== currentId);
+  if (!others.length) return eligible;
+  const eaten = new Set(historyIds);
+  const notEaten = others.filter((menu) => !eaten.has(menu.id));
+  const pool = notEaten.length ? notEaten : others;
+  const recent = new Set(recentIds);
+  const fresh = pool.filter((menu) => !recent.has(menu.id));
   if (fresh.length) return fresh;
-  // Repetition avoidance may relax; an explicit rejection never does.
-  const otherMenus = eligible.filter((menu) => menu.id !== currentId);
-  return otherMenus.length ? otherMenus : eligible;
+
+  // Small pools eventually run out. Reopen the oldest half, not yesterday's
+  // lunch or the most recent rerolls. recentIds is ordered newest first.
+  const byAge = [...pool].sort((a, b) => recentIds.indexOf(b.id) - recentIds.indexOf(a.id));
+  return byAge.slice(0, Math.ceil(byAge.length / 2));
 }
 
 export function pickRecommendation(candidates, activeFilters, options = {}) {
@@ -170,12 +177,13 @@ export function pickRecommendation(candidates, activeFilters, options = {}) {
   const random = options.random || Math.random;
   // Category, budget and collection already limit the pool. Only rank for a taste preference.
   const ranked = activeFilters.moods.some((mood) => mood !== "classic");
-  const recommendationPool = ranked ? eligible.slice(0, 8) : eligible;
-  const minScore = Math.min(...recommendationPool.map((menu) => menu.decisionScore || 0));
-  const weightedMenus = recommendationPool.map((menu) => ({
-    menu,
-    weight: (ranked ? Math.max(4, (menu.decisionScore || 0) - minScore + 12) : 1) * getLunchWeight(menu, activeFilters),
-  }));
+  const bestScore = ranked ? Math.max(...eligible.map((menu) => menu.decisionScore || 0)) : 0;
+  // About one explicit mood match (48 points) gives four times the odds.
+  // Hard constraints have already been applied; similar fits get similar chances.
+  const weightedMenus = eligible.map((menu) => {
+    const affinity = ranked ? 2 ** (((menu.decisionScore || 0) - bestScore) / 24) : 1;
+    return { menu, weight: affinity * getLunchWeight(menu, activeFilters) };
+  });
   const totalWeight = weightedMenus.reduce((sum, item) => sum + item.weight, 0);
   let cursor = random() * totalWeight;
 
@@ -183,7 +191,7 @@ export function pickRecommendation(candidates, activeFilters, options = {}) {
     cursor -= item.weight;
     if (cursor < 0) return item.menu;
   }
-  return recommendationPool[recommendationPool.length - 1];
+  return eligible[eligible.length - 1];
 }
 
 function countSharedValues(left = [], right = []) {

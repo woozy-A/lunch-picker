@@ -65,6 +65,29 @@ test("the two alternatives offer variety without reviving a recent or skipped ch
   assert.ok(next.every((item) => ![pick.id, recent.id, skipped.id].includes(item.id)));
 });
 
+test("narrow rerolls return older options before repeating a recent draw or meal", () => {
+  const ids = ["curr", "last", "older", "oldest", "yesterday", "rejected"];
+  const pool = ids.map((id) => ({ id }));
+  const options = {
+    currentId: "curr", recentIds: ids.slice(0, 4),
+    historyIds: ["yesterday"], skippedIds: ["rejected"],
+  };
+  assert.deepEqual(getAvailableCandidates(pool, options).map((item) => item.id), ["oldest", "older"]);
+  assert.deepEqual(getAvailableCandidates([...pool, { id: "fresh" }], options), [{ id: "fresh" }]);
+  assert.deepEqual(getAvailableCandidates([pool[0], pool[4]], options), [pool[4]]);
+});
+
+test("equal mood scores have equal odds, even beyond eight, and a stronger match is favored", () => {
+  const pool = Array.from({ length: 10 }, (_, i) => ({ id: i, decisionScore: i === 0 ? 48 : 0 }));
+  const filters = { categories: [], moods: ["solo"], budget: "상관없음" };
+  const counts = Array(pool.length).fill(0);
+  for (let i = 0; i < 130; i++) {
+    const choice = pickRecommendation(pool, filters, { random: () => (i + 0.5) / 130 });
+    counts[choice.id]++;
+  }
+  assert.deepEqual(counts, [40, ...Array(9).fill(10)]);
+});
+
 test("explicit rejections survive every repetition fallback", () => {
   const pool = [{ id: "a" }, { id: "b" }, { id: "c" }];
   assert.deepEqual(getAvailableCandidates(pool, { skippedIds: ["a"], recentIds: ["a", "b", "c"], currentId: "b" }), [{ id: "c" }]);

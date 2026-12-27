@@ -1,10 +1,11 @@
-(function attachMockApi(global) {
-  const app = (global.LunchApp = global.LunchApp || {});
+// Bind every read and write to the same owner, even in delayed location callbacks.
+function createLunchApi(global, uid = "") {
+  const suffix = uid ? `:account:${uid}` : "";
   const POPULAR_REFRESH_MS = 60 * 60 * 1000;
-  const FEEDBACK_KEY = "lunch-solver-feedback-v1";
-  const HISTORY_KEY = "lunch-solver-history-v1";
-  const PROFILE_KEY = "lunch-solver-profile-v1";
-  const SKIPPED_KEY = "babpick-skipped-menus-v1";
+  const FEEDBACK_KEY = "lunch-solver-feedback-v1" + suffix;
+  const HISTORY_KEY = "lunch-solver-history-v1" + suffix;
+  const PROFILE_KEY = "lunch-solver-profile-v1" + suffix;
+  const SKIPPED_KEY = "babpick-skipped-menus-v1" + suffix;
   const MENU_DATA_URL = new URL("./data/menus.json", import.meta.url);
 
   let menuCache = null;
@@ -163,6 +164,19 @@
     return `${year}-${month}-${day}`;
   }
 
+  function importGuestMeals() {
+    if (!uid) return 0;
+    const history = getLunchHistory();
+    const existing = new Set(history.map((record) => record.date));
+    const meals = global.LunchApp.api.getLunchHistory()
+      .filter((record) => !existing.has(record.date))
+      .map(({ date, menuId, name, category, decidedAt }) => ({
+        id: `import-${date}`, date, menuId, name, category, decidedAt, source: "guest-import",
+      }));
+    if (meals.length) global.localStorage.setItem(HISTORY_KEY, JSON.stringify([...meals, ...history]));
+    return meals.length;
+  }
+
   function getLocalStats() {
     return getLunchHistory().reduce((stats, record) => {
       const regionName = record.location ? record.locationLabel || "현재 위치" : "위치 미설정";
@@ -267,7 +281,8 @@
     return record;
   }
 
-  app.api = {
+  return {
+    importGuestMeals,
     getMenus,
     getPopularMenus,
     saveFeedback,
@@ -283,4 +298,8 @@
     getSkippedMenuIds,
     saveSkippedMenuIds,
   };
-})(window);
+}
+
+window.LunchApp = window.LunchApp || {};
+window.LunchApp.api = createLunchApi(window);
+window.LunchApp.forAccount = (uid) => createLunchApi(window, uid);

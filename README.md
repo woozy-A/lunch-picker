@@ -29,6 +29,8 @@ npm run build
 
 [검색 등록과 방문·메뉴 통계 설정](docs/search-and-analytics.md): 사이트맵은 기본 제공하며, Google Analytics는 측정 ID 설정과 방문자 동의 전까지 꺼져 있습니다.
 
+[선택형 Google 로그인 설정](docs/firebase-auth.md): 비회원으로도 메뉴 추천과 기록을 사용할 수 있습니다. 로그인하면 이 브라우저에서 계정별로 기록을 나눕니다. 기기 간 동기화는 제공하지 않습니다.
+
 ## 메뉴 사진 캐시
 
 외부 이미지 요청을 한 번에 많이 보내면 이미지 제공처에서 제한될 수 있습니다. 새 이미지는 소량씩 받아서 `assets/menu-cache/`에 로컬 캐시로 저장합니다.
@@ -60,6 +62,7 @@ node scripts/cacheMenuImages.js --limit=8 --per-menu=3 --delay=1600
 - `index.html`: SPA 진입점
 - `src/main.jsx`: Vite 앱 부팅 진입점
 - `src/App.js`: 추천 로직과 전체 화면 흐름
+- `src/firebaseAuth.mjs`: Firebase Authentication 세션, Google 로그인 팝업 및 로그아웃
 - `src/FilterModal.js`: 필터 오버레이
 - `src/ResultList.js`: 결과 목록
 - `src/MenuCard.js`: 메뉴 카드

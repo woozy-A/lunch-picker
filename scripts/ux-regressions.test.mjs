@@ -21,9 +21,69 @@ function fixture() {
     },
   } };
   vm.runInNewContext(source, { window, URL });
-  return { api: window.LunchApp.api, store, failWrites: () => { failWrites = true; } };
+  return { api: window.LunchApp.api, forAccount: window.LunchApp.forAccount, store, failWrites: () => { failWrites = true; } };
 }
 const menu = { id: "kimchi", name: "김치찌개", category: "한식" };
+
+test("Google accounts and guests keep separate profiles, choices, skips and feedback", () => {
+  const { api, forAccount, store } = fixture();
+  api.saveProfile({ nickname: "비회원" });
+  api.saveLunchDecision(menu);
+  api.saveFeedback(menu.id, { verdict: "accepted" });
+  api.saveSkippedMenuIds(["udon"]);
+  const guest = store.get(HISTORY_KEY);
+  const first = forAccount("one");
+  const second = forAccount("two");
+  first.saveProfile({ nickname: "첫째" });
+  first.saveFeedback(menu.id, { verdict: "rejected" });
+  first.saveSkippedMenuIds([menu.id]);
+  first.saveLunchDecision({ id: "udon", name: "우동", category: "일식" });
+  assert.equal(second.getLunchHistory().length, 0);
+  assert.equal(second.getProfile(), null);
+  assert.equal(second.getFeedback(menu.id).verdict, "");
+  assert.equal(second.getSkippedMenuIds().length, 0);
+  const restored = forAccount("one");
+  assert.equal(restored.getProfile().nickname, "첫째");
+  assert.equal(restored.getFeedback(menu.id).verdict, "rejected");
+  assert.deepEqual([...restored.getSkippedMenuIds()], [menu.id]);
+  assert.equal(restored.getLunchHistory()[0].name, "우동");
+  assert.equal(store.get(HISTORY_KEY), guest);
+  assert.equal(api.getProfile().nickname, "비회원");
+  assert.equal(api.getFeedback(menu.id).verdict, "accepted");
+  assert.deepEqual([...api.getSkippedMenuIds()], ["udon"]);
+});
+
+test("guest import only copies meals on missing dates, without profile, restaurant or location", () => {
+  const { api, forAccount, store } = fixture();
+  api.saveProfile({ nickname: "비회원", location: { latitude: 35, longitude: 129 } });
+  api.saveRestaurantSelection(menu, { restaurantName: "테스트", date: "2026-06-01" });
+  api.saveLunchDecision(menu, { date: "2026-06-02" });
+  const guest = store.get(HISTORY_KEY);
+  const account = forAccount("one");
+  account.saveLunchDecision({ id: "udon", name: "우동", category: "일식" }, { date: "2026-06-02" });
+  assert.equal(account.importGuestMeals(), 1);
+  assert.equal(account.importGuestMeals(), 0);
+  const history = account.getLunchHistory();
+  assert.equal(history.length, 2);
+  assert.equal(history.find((r) => r.date === "2026-06-02").name, "우동");
+  const imported = history.find((r) => r.date === "2026-06-01");
+  assert.equal(imported.name, menu.name);
+  assert.deepEqual(Object.keys(imported).sort(), ["category", "date", "decidedAt", "id", "menuId", "name", "source"]);
+  assert.equal(account.getProfile(), null);
+  assert.equal(store.get(HISTORY_KEY), guest);
+  assert.equal(forAccount("two").getLunchHistory().length, 0);
+});
+
+test("a failed import preserves both the guest and the signed-in history", () => {
+  const { api, forAccount, store, failWrites } = fixture();
+  api.saveLunchDecision(menu, { date: "2026-06-01" });
+  const account = forAccount("one");
+  account.saveLunchDecision(menu, { date: "2026-06-02" });
+  const before = new Map(store);
+  failWrites();
+  assert.throws(() => account.importGuestMeals());
+  assert.deepEqual(store, before);
+});
 
 test("category, budget and classics allow every matching dish, even past rank eight", () => {
   const menus = JSON.parse(fs.readFileSync(new URL("../src/data/menus.json", import.meta.url), "utf8"));

@@ -1,6 +1,7 @@
 import MenuPhoto from "./MenuPhoto.jsx";
+import googleIcon from "./google-signin.svg";
 import { createLunchAnalytics } from "./analytics.mjs";
-import { RefreshCw, ChevronLeft, ChevronRight, Download, Check, MapPin, SlidersHorizontal, CircleUserRound, Soup, X, Undo2, Trash2, Ban, Info, RotateCcw, Flame, Leaf, UserRound, Utensils, Wallet, CookingPot, UsersRound } from "lucide-react";
+import { RefreshCw, ChevronLeft, ChevronRight, Download, Check, MapPin, SlidersHorizontal, CircleUserRound, Soup, X, Undo2, Trash2, Ban, Info, RotateCcw, Flame, Leaf, UserRound, Utensils, Wallet, CookingPot, UsersRound, LogOut } from "lucide-react";
 import {
   findRecordedMenu,
   getAvailableCandidates,
@@ -301,8 +302,7 @@ import {
     return `https://map.naver.com/p/search/${query}`;
   }
 
-  function getFeedbackAdjustment(menu) {
-    const feedback = app.api?.getFeedback(menu.id);
+  function getFeedbackAdjustment(feedback) {
     if (!feedback?.verdict) return 0;
 
     const updatedAt = feedback.updatedAt ? new Date(feedback.updatedAt) : null;
@@ -318,18 +318,6 @@ import {
       return 3;
     }
     return 0;
-  }
-
-  function scoreMenu(menu, filters) {
-    return calculateMenuScore(menu, filters, {
-      feedbackAdjustment: getFeedbackAdjustment(menu),
-    });
-  }
-
-  function getCandidateMenus(menus, filters) {
-    return buildCandidateMenus(menus, filters, {
-      scoreMenu: (menu) => scoreMenu(menu, filters),
-    });
   }
 
   function getMenuNameSizeClass(name) {
@@ -450,7 +438,7 @@ import {
     );
   }
 
-  function ProfileModal({ profile, promptContext = "", onSave, onClose }) {
+  function ProfileModal({ profile, account, onToggleAccount, guestCount, onImport, promptContext = "", onSave, onClose }) {
     const [nickname, setNickname] = React.useState(profile?.nickname || "");
     const isAfterDecision = promptContext === "afterDecision";
     const modalRef = app.modal.useModalFocus({ onClose });
@@ -489,6 +477,34 @@ import {
           </header>
 
           <div className="modal-body">
+            <section className="account-access" aria-label="Google 계정">
+              {account.user ? (
+                <div className="account-row">
+                  <div>
+                    <strong>{account.user.name || "Google 계정"}</strong>
+                    <p className="muted small">{account.user.email}</p>
+                  </div>
+                  <button className="btn" type="button" disabled={account.busy} onClick={onToggleAccount}>
+                    <LogOut size={16} aria-hidden="true" />{account.busy ? "로그아웃 중" : "로그아웃"}
+                  </button>
+                </div>
+              ) : (
+                <button className="btn google-login" type="button" disabled={account.busy || account.unavailable} onClick={onToggleAccount}>
+                  <img src={googleIcon} width="20" height="20" alt="" />
+                  {account.busy ? "로그인 중…" : "Google 계정으로 로그인"}
+                </button>
+              )}
+              {account.error && <p className="account-error" role="alert">{account.error}</p>}
+              <p className="muted small">
+                {account.user ? "계정별 점심 기록은 이 브라우저에만 저장돼요." : "로그인하지 않아도 돼요. 점심 기록은 로그인 여부와 관계없이 이 브라우저에만 남아요."}
+              </p>
+              {guestCount > 0 && (
+                <div className="guest-import">
+                  <p className="muted small">비어 있는 날짜에 이 브라우저의 비회원 메뉴만 복사해요. 식당과 위치 정보는 제외해요.</p>
+                  <button type="button" className="text-btn" onClick={onImport}>비회원 기록 {guestCount}개 가져오기</button>
+                </div>
+              )}
+            </section>
             <label className="field-group">
               <span>닉네임</span>
               <input
@@ -506,11 +522,6 @@ import {
                 <strong>{getProfileLocationLabel(profile) || "필요할 때만 확인"}</strong>
                 <p className="muted small">처음 들어올 때는 묻지 않고, 근처에서 찾기를 누를 때 브라우저 위치 권한을 요청합니다.</p>
               </div>
-            </div>
-
-            <div className="privacy-note">
-              <strong>저장 방식</strong>
-              <p className="muted small">이 브라우저에만 저장돼요. 다른 기기와 동기화되지 않아요.</p>
             </div>
 
             <div className="modal-actions">
@@ -551,20 +562,31 @@ import {
     );
   }
 
-  function App() {
+  function App({ account }) {
+    const uid = account.user?.uid;
+    const previousPick = account.user?.previousPick;
+    const api = React.useMemo(() => uid ? app.forAccount(uid) : app.api, [uid]);
+    function getCandidateMenus(menus, filters) {
+      return buildCandidateMenus(menus, filters, {
+        scoreMenu: (menu) => calculateMenuScore(menu, filters, {
+          feedbackAdjustment: getFeedbackAdjustment(api.getFeedback(menu.id)),
+        }),
+      });
+    }
+
     const [menus, setMenus] = React.useState([]);
     const [history, setHistory] = React.useState([]);
     const [profile, setProfile] = React.useState(null);
-    const [isProfileOpen, setIsProfileOpen] = React.useState(false);
+    const [isProfileOpen, setIsProfileOpen] = React.useState(Boolean(previousPick));
     const [profilePromptContext, setProfilePromptContext] = React.useState("");
     const [showProfileNudge, setShowProfileNudge] = React.useState(false);
-    const [filters, setFilters] = React.useState(DEFAULT_FILTERS);
+    const [filters, setFilters] = React.useState(previousPick?.filters || DEFAULT_FILTERS);
     const [draftFilters, setDraftFilters] = React.useState(DEFAULT_FILTERS);
     const [isFilterOpen, setIsFilterOpen] = React.useState(false);
     const [featured, setFeatured] = React.useState(null);
     const [outgoingPhoto, setOutgoingPhoto] = React.useState(null);
     const [recentIds, setRecentIds] = React.useState([]);
-    const [skippedIds, setSkippedIds] = React.useState(() => [...new Set(app.api.getSkippedMenuIds().map(lunchChoiceId))]);
+    const [skippedIds, setSkippedIds] = React.useState(() => [...new Set(api.getSkippedMenuIds().map(lunchChoiceId))]);
     const [selectedMenu, setSelectedMenu] = React.useState(null);
     const [toast, setToast] = React.useState("");
     const [feedbackVersion, setFeedbackVersion] = React.useState(0);
@@ -579,7 +601,7 @@ import {
     const [manualMenuName, setManualMenuName] = React.useState("");
     const [undoChange, setUndoChange] = React.useState(null);
     const [pendingDeleteDate, setPendingDeleteDate] = React.useState("");
-    const [view, setView] = React.useState("pick");
+    const [view, setView] = React.useState(previousPick?.view || "pick");
     const [consent, setConsent] = React.useState(analytics.readConsent);
     const resultRef = React.useRef(null);
     const currentMenuRef = React.useRef(null);
@@ -608,14 +630,30 @@ import {
     const menuNameOptions = React.useMemo(() => [...new Set(menus.filter(isLunchRecommendationEnabled).map(lunchChoiceName))]
       .sort((a, b) => a.localeCompare(b, "ko-KR")), [menus]);
     const profileLocationLabel = getProfileLocationLabel(profile);
+    const guestCount = React.useMemo(() => {
+      if (!uid || !isProfileOpen) return 0;
+      const dates = new Set(history.map((record) => record.date));
+      return app.api.getLunchHistory().filter((record) => !dates.has(record.date)).length;
+    }, [uid, history, isProfileOpen]);
     const isFeaturedSaved = Boolean(featured && history.some((record) => record.date === getDateKey() && recordedChoiceId(record, menus) === featured.id));
 
     function refreshHistory() {
-      setHistory(app.api.getLunchHistory?.() || []);
+      setHistory(api.getLunchHistory());
+    }
+
+    function importGuestMeals() {
+      try {
+        const count = api.importGuestMeals();
+        refreshHistory();
+        setToast(`비회원 점심 기록 ${count}개를 가져왔어요.`);
+      } catch {
+        setToast("기록을 가져오지 못했어요. 브라우저 저장 공간을 확인해 주세요.");
+      }
+      closeProfileSettings();
     }
 
     function mutateHistory(date, write, message) {
-      const previousRecord = app.api.getLunchHistory().find((record) => record.date === date) || null;
+      const previousRecord = api.getLunchHistory().find((record) => record.date === date) || null;
       try {
         write();
       } catch {
@@ -637,7 +675,7 @@ import {
     function undoHistoryChange() {
       if (!undoChange) return;
       try {
-        app.api.replaceLunchRecord(undoChange.date, undoChange.previousRecord);
+        api.replaceLunchRecord(undoChange.date, undoChange.previousRecord);
       } catch {
         setToast("되돌리지 못했어요. 저장 공간을 확인하고 다시 눌러주세요.");
         return;
@@ -654,14 +692,14 @@ import {
     }
 
     function deleteHistory(date) {
-      if (mutateHistory(date, () => app.api.replaceLunchRecord(date, null), `${formatDateKey(date)} 기록을 삭제했어요.`)) {
+      if (mutateHistory(date, () => api.replaceLunchRecord(date, null), `${formatDateKey(date)} 기록을 삭제했어요.`)) {
         if (date === getDateKey()) closeRestaurantPrompt();
       }
     }
 
     function saveOptionalFeedback(menuId, feedback) {
       try {
-        app.api.saveFeedback(menuId, feedback);
+        api.saveFeedback(menuId, feedback);
       } catch {
         // Feedback is optional; a saved meal or current exclusion must still work.
       }
@@ -670,7 +708,7 @@ import {
     function saveProfile(nextProfile) {
       let savedProfile;
       try {
-        savedProfile = app.api.saveProfile(nextProfile);
+        savedProfile = api.saveProfile(nextProfile);
       } catch {
         setIsProfileOpen(false);
         setToast("닉네임을 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.");
@@ -684,6 +722,7 @@ import {
     }
 
     function openProfileSettings(promptContext = "") {
+      account.clearError();
       setShowProfileNudge(false);
       setProfilePromptContext(promptContext);
       setIsProfileOpen(true);
@@ -804,7 +843,7 @@ import {
           const locationLabel = getApproxLocationLabel(location);
           let savedProfile = { ...profile, regionName: "", locationLabel, location };
           try {
-            savedProfile = app.api.saveProfile(savedProfile);
+            savedProfile = api.saveProfile(savedProfile);
             setProfile(savedProfile);
           } catch {
             // Searching is still possible when browser storage is unavailable.
@@ -870,7 +909,7 @@ import {
       recommend(getCandidateMenus(menus, nextFilters), { nextFilters, resetSkipped });
       if (resetSkipped) {
         setSkippedIds([]);
-        try { app.api.saveSkippedMenuIds([]); } catch { setToast("이 화면에서만 제외 목록을 초기화했어요."); }
+        try { api.saveSkippedMenuIds([]); } catch { setToast("이 화면에서만 제외 목록을 초기화했어요."); }
       }
     }
 
@@ -923,7 +962,7 @@ import {
         category: "직접 입력",
       };
 
-      mutateHistory(selectedCalendarDate, () => app.api.saveLunchDecision(manualMenu, {
+      mutateHistory(selectedCalendarDate, () => api.saveLunchDecision(manualMenu, {
         profile,
         selectedCategories: matchedMenu ? [matchedMenu.category] : [],
         selectedMoods: [],
@@ -989,7 +1028,7 @@ import {
 
     function decideMenu(menu = featured) {
       if (!menu) return;
-      const saved = mutateHistory(getDateKey(), () => app.api.saveLunchDecision(menu, {
+      const saved = mutateHistory(getDateKey(), () => api.saveLunchDecision(menu, {
         profile,
         selectedCategories: filters.categories,
         selectedMoods: filters.moods,
@@ -1006,7 +1045,7 @@ import {
       saveOptionalFeedback(menu.id, { verdict: "accepted" });
       if (selectedMenu?.id === menu.id) setSelectedMenu(null);
       if (featured?.id !== menu.id) pickSpecificMenu(menu);
-      if (!profile) {
+      if (!profile && !uid) {
         setShowProfileNudge(true);
       }
     }
@@ -1026,7 +1065,7 @@ import {
         ? { id: today.menuId, name: today.name, category: today.category }
         : { id: restaurantPrompt.menuId, name: restaurantPrompt.menuName, category: restaurantPrompt.category };
 
-      const saved = mutateHistory(getDateKey(), () => app.api.saveRestaurantSelection(promptMenu, {
+      const saved = mutateHistory(getDateKey(), () => api.saveRestaurantSelection(promptMenu, {
         profile,
         restaurantName: trimmedRestaurantName,
         selectedCategories: filters.categories,
@@ -1047,7 +1086,7 @@ import {
       saveOptionalFeedback(menu.id, { verdict: "rejected" });
       const nextSkippedIds = [menu.id, ...skippedIds.filter((id) => id !== menu.id)];
       setSkippedIds(nextSkippedIds);
-      try { app.api.saveSkippedMenuIds(nextSkippedIds); } catch { /* Keep this session's exclusions even if storage is unavailable. */ }
+      try { api.saveSkippedMenuIds(nextSkippedIds); } catch { /* Keep this session's exclusions even if storage is unavailable. */ }
       if (selectedMenu?.id === menu.id) setSelectedMenu(null);
       setFeedbackVersion((version) => version + 1);
 
@@ -1077,18 +1116,17 @@ import {
         try {
           const menuData = await app.api.getMenus();
           if (!isMounted) return;
-          const savedHistory = app.api.getLunchHistory?.() || [];
-          const initialCandidates = getCandidateMenus(menuData, DEFAULT_FILTERS);
-          analytics.setCatalog(initialCandidates);
+          const savedHistory = api.getLunchHistory();
+          const initialCandidates = getCandidateMenus(menuData, filters);
+          analytics.setCatalog(hasActiveFilters(filters) ? buildCandidateMenus(menuData, DEFAULT_FILTERS) : initialCandidates);
           const initialPool = getAvailableCandidates(initialCandidates, {
             historyIds: getRecentMealIds(savedHistory, menuData), skippedIds,
           });
-          const savedProfile = app.api.getProfile?.();
+          const savedProfile = api.getProfile();
           setMenus(menuData);
           setHistory(savedHistory);
           setProfile(savedProfile);
-          setIsProfileOpen(false);
-          const initial = pickRecommendation(initialPool, DEFAULT_FILTERS);
+          const initial = initialPool.find((menu) => menu.id === previousPick?.id) || pickRecommendation(initialPool, filters);
           setFeatured(initial);
           if (initial) setRecentIds([initial.id]);
         } catch (loadError) {
@@ -1148,8 +1186,8 @@ import {
             <button aria-pressed={view === "history"} onClick={() => setView("history")}>점심 기록</button>
           </nav>
           <time dateTime={getDateKey()}>{new Date().toLocaleDateString("ko-KR", {month:"long", day:"numeric", weekday:"long"})}</time>
-          <button className="profile-button" type="button" aria-label="내 기록 설정" title="내 기록 설정" onClick={() => openProfileSettings()}>
-            <CircleUserRound size={24} aria-hidden="true" /><span>{profile?.nickname || "설정"}</span>
+          <button className="profile-button" type="button" aria-label={uid ? "내 기록 설정" : "로그인 및 내 기록 설정"} title={uid ? "내 기록 설정" : "로그인 및 내 기록 설정"} onClick={() => openProfileSettings()}>
+            <CircleUserRound size={24} aria-hidden="true" /><span>{profile?.nickname || account.user?.name || (uid ? "내 계정" : "로그인")}</span>
           </button>
         </header>
 
@@ -1429,6 +1467,10 @@ import {
         {isProfileOpen && (
           <ProfileModal
             profile={profile}
+            account={account}
+            onToggleAccount={() => account.toggle({ id: featured?.id, filters, view })}
+            guestCount={guestCount}
+            onImport={importGuestMeals}
             promptContext={profilePromptContext}
             onSave={saveProfile}
             onClose={closeProfileSettings}
@@ -1457,6 +1499,80 @@ import {
     );
   }
 
+  function authMessage(error) {
+    switch (error?.code) {
+      case "auth/popup-closed-by-user":
+      case "auth/cancelled-popup-request":
+        return "로그인을 취소했어요. 비회원으로 계속 이용할 수 있어요.";
+      case "auth/popup-blocked":
+        return "로그인 창이 차단됐어요. 브라우저에서 밥픽 팝업을 허용해 주세요.";
+      case "auth/unauthorized-domain":
+      case "auth/operation-not-allowed":
+      case "auth/configuration-not-found":
+        return "이 주소에서는 아직 Google 로그인을 사용할 수 없어요. 비회원으로 이용해 주세요.";
+      case "auth/network-request-failed":
+        return "인터넷 연결을 확인한 뒤 다시 시도해 주세요.";
+      default:
+        return "Google 로그인을 완료하지 못했어요. 잠시 후 다시 시도해 주세요.";
+    }
+  }
+
+  function Session() {
+    const [user, setUser] = React.useState(undefined);
+    const [busy, setBusy] = React.useState(false);
+    const [error, setError] = React.useState("");
+    const client = React.useRef(null);
+    const pendingPick = React.useRef(null);
+
+    React.useEffect(() => {
+      let active = true;
+      let unsubscribe;
+      import("./firebaseAuth.mjs").then((auth) => {
+        if (!active) return;
+        client.current = auth;
+        unsubscribe = auth.watchAccount((next) => {
+          if (!active) return;
+          setError("");
+          // Only an explicit guest sign-in carries a pick, never account restoration or logout.
+          setUser(next ? { ...next, previousPick: pendingPick.current } : null);
+          pendingPick.current = null;
+        });
+      }).catch(() => {
+        if (!active) return;
+        client.current = null;
+        setError("로그인 기능을 불러오지 못했어요. 비회원으로 계속 이용할 수 있어요.");
+        setUser(null);
+      });
+      return () => {
+        active = false;
+        unsubscribe?.();
+      };
+    }, []);
+
+    async function toggle(pick) {
+      if (!client.current || busy) return;
+      pendingPick.current = user ? null : pick;
+      setBusy(true);
+      setError("");
+      try {
+        if (user) await client.current.logout();
+        else await client.current.login();
+      } catch (reason) {
+        pendingPick.current = null;
+        setError(user ? "로그아웃하지 못했어요. 다시 시도해 주세요." : authMessage(reason));
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    if (user === undefined) return <main className="app-shell empty-state" role="status">오늘의 메뉴를 준비하고 있어요.</main>;
+    // Reset transient state (undo, calendar selection, open dialogs) on account switches.
+    return <App key={user ? `account:${user.uid}` : "guest"} account={{
+      user, busy, error, toggle, unavailable: !client.current,
+      clearError: () => { if (client.current) setError(""); },
+    }} />;
+  }
+
   const root = ReactDOM.createRoot(document.getElementById("root"));
-  root.render(<App />);
+  root.render(<Session />);
 })(window);

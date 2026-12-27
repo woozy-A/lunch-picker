@@ -275,7 +275,15 @@ input::placeholder { color: #72736f; font-size: 14px; }
 .ingredient-list { display: flex; gap: 8px; flex-wrap: wrap; }
 .ingredient-list li { padding: 3px 8px; background: var(--wash); color: var(--forest); border-radius: 4px; font-size: 14px; }
 .field-title { display: block; color: var(--forest); }
-.privacy-note strong, .location-box strong { display: block; margin-bottom: 5px; }
+.location-box strong { display: block; margin-bottom: 5px; }
+.profile-modal .modal-body { grid-template-columns: minmax(0, 1fr); }
+.account-access { display: grid; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.account-row { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.account-row > div { min-width: 0; }
+.account-row .btn { flex: none; font-size: 14px; padding-inline: 12px; }
+.google-login { color: #1f1f1f; border-color: #747775; font-size: 15px; font-weight: 500; gap: 12px; }
+.account-error { color: var(--accent); font-size: 14px; }
+.guest-import .text-btn { color: var(--forest); }
 
 @media (max-width: 1050px) {
   .app-shell { width: 92%; }
